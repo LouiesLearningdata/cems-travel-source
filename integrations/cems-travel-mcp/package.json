@@ -1,0 +1,11 @@
+{
+ "name":"cems-travel-mcp",
+ "version":"0.1.0",
+ "description":"Account-authorized CEMS Travel MCP connector and Agent Skill",
+ "type":"module",
+ "private":true,
+ "engines":{"node":">=20.18"},
+ "bin":{"cems-travel-mcp":"bin/cems-travel.mjs"},
+ "scripts":{"test":"node --test test/*.test.mjs","login":"node bin/cems-travel.mjs login","mcp":"node bin/cems-travel.mjs stdio"},
+ "dependencies":{"@modelcontextprotocol/sdk":"1.32.2"}
+}

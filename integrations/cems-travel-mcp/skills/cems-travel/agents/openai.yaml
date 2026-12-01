@@ -1,0 +1,4 @@
+interface:
+  display_name: "CEMS Travel"
+  short_description: "Connect exchange plans and group trips to your AI"
+  default_prompt: "Use $cems-travel to read my latest travel plans and help me save a reviewed itinerary candidate."

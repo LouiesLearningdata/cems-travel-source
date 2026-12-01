@@ -1,0 +1,22 @@
+{
+  "envId": "your-cloudbase-env-id",
+  "region": "ap-shanghai",
+  "version": "2.0",
+  "functions": [
+    {
+      "name": "matchFreeTime",
+      "config": {
+        "runtime": "Nodejs18.15",
+        "handler": "index.main",
+        "memorySize": 256,
+        "timeout": 10,
+        "installDependency": true
+      },
+      "source": "functions/matchFreeTime"
+    }
+  ],
+  "database": {
+    "type": "postgresql",
+    "migrations": "cloudbase/migrations"
+  }
+}

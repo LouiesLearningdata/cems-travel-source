@@ -1,0 +1,2751 @@
+{
+  "version": 1,
+  "canton": {
+    "code": "GR",
+    "nameZh": "格劳宾登",
+    "nameLocal": "Graubünden",
+    "country": "瑞士"
+  },
+  "updatedAt": "2026-10-16",
+  "sources": {
+    "trails": "格劳宾登州官方旅游局 graubuenden.ch（里程/时长/爬升/难度/坐标/轨迹文件）",
+    "resorts": "各缆车公司官方网站（天气页与运营信息点位，均已验证可访问）",
+    "weatherFallback": "Open-Meteo（官方页面无法解析时的兜底）"
+  },
+  "stats": {
+    "resorts": 18,
+    "trails": 53,
+    "excluded": 1,
+    "noMetaName": []
+  },
+  "resorts": [
+    {
+      "id": "oberalp-sedrun",
+      "nameZh": "上阿尔卑山口 - 塞德龙",
+      "nameLocal": "Oberalppass - Sedrun (Andermatt Sedrun Disentis)",
+      "townZh": "塞德龙 / 迪森蒂斯",
+      "townLocal": "Sedrun / Disentis",
+      "canton": "Graubünden",
+      "lat": 46.65981,
+      "lon": 8.67116,
+      "altBaseM": 2046,
+      "altTopM": 2345,
+      "official": {
+        "siteUrl": "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/de/",
+        "weatherUrl": "https://www.andermatt-sedrun-disentis.ch/de/journey/weather/group/wetter-alle",
+        "liftsUrl": null,
+        "weatherParseable": false
+      },
+      "accessZh": "冰川快车（Glacier Express）经上阿尔卑山口；或乘 RhB 至 Sedrun / Disentis 后转邮政巴士。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "tags": [
+        "莱茵河源头",
+        "高山湖",
+        "火车直达",
+        "家庭友好"
+      ],
+      "introZh": "托马湖（Tomasee / Lai da Tuma）被视作莱茵河的源头，从上阿尔卑山口步行约 30-40 分钟可达，是瑞士最容易抵达的「大江源头」。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "oberalp-sedrun-trail",
+          "resortId": "oberalp-sedrun",
+          "nameZh": "上阿尔卑 - 塞德龙步道",
+          "nameEn": "Oberalp - Sedrun - Trail",
+          "url": "https://www.graubuenden.ch/en/tours/oberalp-sedrun-trail",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 15.1,
+          "durationHours": 3.0,
+          "elevationGainM": 417.0,
+          "elevationLossM": 1016.0,
+          "highestPointM": 2151.0,
+          "lowestPointM": 1437.0,
+          "startLat": 46.659925,
+          "startLon": 8.671107,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "从山口下到塞德龙",
+            "沿线有高山牧场",
+            "可接驳火车"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/76852d5.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/76852d5.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/oberalp-sedrun-trail",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "zur-rheinquelle-oberalppass-tomasee",
+          "resortId": "oberalp-sedrun",
+          "nameZh": "上阿尔卑山口 - 托马湖（莱茵河源头）",
+          "nameEn": "Zur Rheinquelle: Oberalppass -Tomasee",
+          "url": "https://www.graubuenden.ch/en/tours/zur-rheinquelle-oberalppass-tomasee",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 4.2,
+          "durationHours": 1.67,
+          "elevationGainM": 401.0,
+          "elevationLossM": 88.0,
+          "highestPointM": 2368.0,
+          "lowestPointM": 1981.0,
+          "startLat": 46.659909,
+          "startLon": 8.671039,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "莱茵河源头 Tomasee",
+            "2046 米起步的平缓高原",
+            "适合家庭"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/f9b1b4d.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/f9b1b4d.kml",
+          "status": "closed",
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/zur-rheinquelle-oberalppass-tomasee",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "valley-hike-oberalp-pass-sedrun-disentis",
+          "resortId": "oberalp-sedrun",
+          "nameZh": "上阿尔卑山口 - 塞德龙 - 迪森蒂斯谷地徒步",
+          "nameEn": "Valley hike Oberalp Pass - Sedrun - Disentis",
+          "url": "https://www.graubuenden.ch/en/tours/valley-hike-oberalp-pass-sedrun-disentis",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 20.2,
+          "durationHours": 5.75,
+          "elevationGainM": 186.0,
+          "elevationLossM": 1098.0,
+          "highestPointM": 2158.0,
+          "lowestPointM": 1130.0,
+          "startLat": 46.659583,
+          "startLon": 8.671323,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "前莱茵河谷地长线",
+            "经过迪森蒂斯修道院",
+            "可分段乘火车"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/1cb52a4.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/1cb52a4.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/valley-hike-oberalp-pass-sedrun-disentis",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lenzerheide",
+      "nameZh": "伦策海德",
+      "nameLocal": "Lenzerheide (Arosa Lenzerheide Bergbahnen)",
+      "townZh": "伦策海德",
+      "townLocal": "Lenzerheide",
+      "canton": "Graubünden",
+      "lat": 46.73556,
+      "lon": 9.56166,
+      "altBaseM": 1470,
+      "altTopM": 2865,
+      "official": {
+        "siteUrl": "https://arosalenzerheide.swiss/de/Lenzerheide",
+        "weatherUrl": "https://arosalenzerheide.swiss/de/Lenzerheide/Aktuell/Wetter",
+        "liftsUrl": "https://arosalenzerheide.swiss/de/Lenzerheide/Aktuell/Heute-offen",
+        "weatherParseable": true
+      },
+      "accessZh": "库尔乘邮政巴士约 40 分钟到伦策海德；与阿罗萨之间有缆车直通（Urdenbahn）。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "家庭友好",
+        "海蒂主题",
+        "湖泊",
+        "缆车直达"
+      ],
+      "introZh": "海蒂故事的背景地之一，有专为家庭设计的海蒂步道；Rothorn 山顶可俯瞰整个中格劳宾登。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "heidi-gigi-trail-lenzerheide",
+          "resortId": "lenzerheide",
+          "nameZh": "伦策海德海蒂·吉吉主题步道",
+          "nameEn": "Heidi & Gigi Trail Lenzerheide",
+          "url": "https://www.graubuenden.ch/en/tours/heidi-gigi-trail-lenzerheide",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 1,
+          "fitness": 1,
+          "distanceKm": 5.2,
+          "durationHours": 3.67,
+          "elevationGainM": 1077.0,
+          "elevationLossM": 13.0,
+          "highestPointM": 2570.0,
+          "lowestPointM": 1494.0,
+          "startLat": 46.740214,
+          "startLon": 9.556475,
+          "liftStation": "Lenzerheide 缆车站",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "海蒂故事主题装置",
+            "孩子友好",
+            "坡度平缓"
+          ],
+          "note": "官方标注的累计爬升含缆车上升段，步道本体平缓",
+          "gpx": "https://media-v2.discover.swiss/tourfiles/307d15a.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/307d15a.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/heidi-gigi-trail-lenzerheide",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "waterfall-lenzerheide",
+          "resortId": "lenzerheide",
+          "nameZh": "伦策海德瀑布步道",
+          "nameEn": "Waterfall Lenzerheide",
+          "url": "https://www.graubuenden.ch/en/tours/waterfall-lenzerheide",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 6,
+          "fitness": 0,
+          "distanceKm": 2.8,
+          "durationHours": 0.25,
+          "elevationGainM": 24.0,
+          "elevationLossM": 276.0,
+          "highestPointM": 1844.0,
+          "lowestPointM": 1568.0,
+          "startLat": 46.739047,
+          "startLon": 9.570702,
+          "liftStation": "Scharmoin",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "瀑布沿线",
+            "下坡为主",
+            "短途可加塞"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/2b9a2fb.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/2b9a2fb.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/waterfall-lenzerheide",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "lenzerheide-creusen-scalottas",
+          "resortId": "lenzerheide",
+          "nameZh": "伦策海德 - 克罗伊森 - 斯卡洛塔斯",
+          "nameEn": "Lenzerheide - Creusen - Scalottas",
+          "url": "https://www.graubuenden.ch/en/tours/lenzerheide-creusen-scalottas",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 5,
+          "distanceKm": 14.3,
+          "durationHours": 5.67,
+          "elevationGainM": 1131.0,
+          "elevationLossM": 283.0,
+          "highestPointM": 2322.0,
+          "lowestPointM": 1315.0,
+          "startLat": 46.72741,
+          "startLon": 9.557795,
+          "liftStation": "Lenzerheide → Rothorn / Scalottas",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "斯卡洛塔斯山脊视野",
+            "可俯瞰 Heidsee",
+            "缆车可缩短行程"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/1af68a3.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/1af68a3.kml",
+          "status": "open",
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/lenzerheide-creusen-scalottas",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brambruesch",
+      "nameZh": "布拉姆布吕施（库尔城市山）",
+      "nameLocal": "Brambrüesch (Chur Bergbahnen)",
+      "townZh": "库尔",
+      "townLocal": "Chur",
+      "canton": "Graubünden",
+      "lat": 46.82883,
+      "lon": 9.5158,
+      "altBaseM": 590,
+      "altTopM": 2172,
+      "official": {
+        "siteUrl": "https://www.churbergbahnen.ch/",
+        "weatherUrl": "https://www.churbergbahnen.ch/",
+        "liftsUrl": "https://www.siscontrol.ch/report/chur?header=false&footer=true&legend=true&columns=1",
+        "weatherParseable": false
+      },
+      "accessZh": "库尔火车站步行约 10 分钟到城市缆车山谷站，10 分钟直达布拉姆布吕施，是格劳宾登首府最方便的城市山。",
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "城市近郊",
+        "缆车直达",
+        "全景",
+        "短途"
+      ],
+      "introZh": "从库尔市中心直接坐缆车上山，10 分钟即可俯瞰莱茵河谷与阿尔卑斯坦群峰，是最容易安排半天行程的山区点。",
+      "trailCount": 2,
+      "trails": [
+        {
+          "id": "brambruesch-kanzeli-pleasure-hike",
+          "resortId": "brambruesch",
+          "nameZh": "布拉姆布吕施 - 坎策利轻松步道",
+          "nameEn": "Brambrüesch - Känzeli pleasure hike",
+          "url": "https://www.graubuenden.ch/en/tours/brambruesch-kanzeli-pleasure-hike",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 1,
+          "distanceKm": 5.4,
+          "durationHours": 1.25,
+          "elevationGainM": 21.0,
+          "elevationLossM": 426.0,
+          "highestPointM": 1605.0,
+          "lowestPointM": 1179.0,
+          "startLat": 46.828999,
+          "startLon": 9.516007,
+          "liftStation": "Chur → Brambrüesch 缆车",
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "以下坡为主几乎不爬升",
+            "俯瞰库尔与莱茵河谷",
+            "半天可完成"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/cb16a74.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/cb16a74.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/brambruesch-kanzeli-pleasure-hike",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "dreibundenstein-circular-hike-brambruesch",
+          "resortId": "brambruesch",
+          "nameZh": "三同盟石环线",
+          "nameEn": "Dreibündenstein circular hike Brambrüesch",
+          "url": "https://www.graubuenden.ch/en/tours/dreibundenstein-circular-hike-brambruesch",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 5,
+          "fitness": 4,
+          "distanceKm": 12.5,
+          "durationHours": 5.17,
+          "elevationGainM": 588.0,
+          "elevationLossM": 590.0,
+          "highestPointM": 2172.0,
+          "lowestPointM": 1588.0,
+          "startLat": 46.828665,
+          "startLon": 9.515585,
+          "liftStation": "Chur → Brambrüesch 缆车",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "库尔地标三同盟石",
+            "阿尔卑斯坦群峰全景",
+            "环线约 12.5 公里"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/e8e1897.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/e8e1897.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/dreibundenstein-circular-hike-brambruesch",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flims-laax",
+      "nameZh": "弗利姆斯 - 拉克斯",
+      "nameLocal": "Flims Laax Falera (Weisse Arena)",
+      "townZh": "弗利姆斯 / 拉克斯",
+      "townLocal": "Flims / Laax",
+      "canton": "Graubünden",
+      "lat": 46.83089,
+      "lon": 9.28449,
+      "altBaseM": 1100,
+      "altTopM": 3018,
+      "official": {
+        "siteUrl": "https://www.laax.com/",
+        "weatherUrl": "https://www.laax.com/de/weather",
+        "liftsUrl": null,
+        "weatherParseable": false
+      },
+      "accessZh": "库尔乘邮政巴士约 30-40 分钟到 Flims 或 Laax；各缆车站之间有免费巴士接驳。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "莱茵峡谷",
+        "碧绿湖",
+        "世界遗产",
+        "家庭友好"
+      ],
+      "introZh": "考马湖（Caumasee）的碧绿湖水与莱茵峡谷（Ruinaulta，瑞士大峡谷）是这里的招牌，同时身处 UNESCO Sardona 世界遗产构造区。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "caumasee-circular-hike-flims-caumasee-conn-flims",
+          "resortId": "flims-laax",
+          "nameZh": "弗利姆斯考马湖环线",
+          "nameEn": "Caumasee circular hike: Flims - Caumasee - Conn - Flims",
+          "url": "https://www.graubuenden.ch/en/tours/caumasee-circular-hike-flims-caumasee-conn-flims",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 8.0,
+          "durationHours": 2.33,
+          "elevationGainM": 225.0,
+          "elevationLossM": 225.0,
+          "highestPointM": 1099.0,
+          "lowestPointM": 959.0,
+          "startLat": 46.82516,
+          "startLon": 9.290288,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "碧绿色考马湖",
+            "森林浴",
+            "可游泳"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/6c6e1f5.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/6c6e1f5.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/caumasee-circular-hike-flims-caumasee-conn-flims",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "upper-high-path-flims-foppa-scheia-fidaz-flims-1f",
+          "resortId": "flims-laax",
+          "nameZh": "弗利姆斯高山步道（Foppa - Scheia - Fidaz）",
+          "nameEn": "Upper high path: Flims - Foppa - Scheia - Fidaz - Flims 1F",
+          "url": "https://www.graubuenden.ch/en/tours/upper-high-path-flims-foppa-scheia-fidaz-flims-1f",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 9.4,
+          "durationHours": 2.0,
+          "elevationGainM": 392.0,
+          "elevationLossM": 391.0,
+          "highestPointM": 1420.0,
+          "lowestPointM": 1074.0,
+          "startLat": 46.83372,
+          "startLon": 9.281455,
+          "liftStation": "Flims → Foppa",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "UNESCO Sardona 构造区视角",
+            "可俯瞰莱茵峡谷",
+            "缆车接驳方便"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/b5fb6dc.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/b5fb6dc.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/upper-high-path-flims-foppa-scheia-fidaz-flims-1f",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "trutg-dil-flem-circular-route-2-flims-cable-cars-punt-da-max-flims-cable-cars",
+          "resortId": "flims-laax",
+          "nameZh": "特鲁特格·迪尔·弗莱姆峡谷环线",
+          "nameEn": "Trutg dil Flem: Circular route 2. | Flims cable cars - Punt da Max - Flims cable cars",
+          "url": "https://www.graubuenden.ch/en/tours/trutg-dil-flem-circular-route-2-flims-cable-cars-punt-da-max-flims-cable-cars",
+          "sac": "T2",
+          "difficultyOfficial": null,
+          "technique": 0,
+          "fitness": 0,
+          "distanceKm": 7.1,
+          "durationHours": 3.08,
+          "elevationGainM": 371.0,
+          "elevationLossM": 370.0,
+          "highestPointM": 1457.0,
+          "lowestPointM": 1087.0,
+          "startLat": 46.833784,
+          "startLon": 9.281736,
+          "liftStation": "Flims 缆车站",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "峡谷与瀑布",
+            "湿润岩壁与苔藓",
+            "阴天也好看"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/ec62d52.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/ec62d52.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/trutg-dil-flem-circular-route-2-flims-cable-cars-punt-da-max-flims-cable-cars",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scuol",
+      "nameZh": "斯库奥尔（下恩加丁）",
+      "nameLocal": "Scuol - Motta Naluns",
+      "townZh": "斯库奥尔",
+      "townLocal": "Scuol",
+      "canton": "Graubünden",
+      "lat": 46.80225,
+      "lon": 10.29043,
+      "altBaseM": 1290,
+      "altTopM": 2785,
+      "official": {
+        "siteUrl": "https://www.engadin.com/de",
+        "weatherUrl": "https://www.engadin.com/de/wetter",
+        "liftsUrl": "https://www.engadin.com/de/erlebnisse/sommer/bergbahnen-scuol",
+        "weatherParseable": false
+      },
+      "accessZh": "兰德克（奥地利）或库尔方向乘 RhB 至 Scuol-Tarasp，镇内步行至缆车站。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "温泉",
+        "下恩加丁",
+        "罗曼什文化",
+        "家庭友好"
+      ],
+      "introZh": "下恩加丁的中心村镇，有温泉浴场（Bogn Engiadina）与保存完好的恩加丁式民居，徒步后可泡温泉。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "scuol-brentsch-nairs-cuturaplana-circular-route",
+          "resortId": "scuol",
+          "nameZh": "斯库奥尔 - 布伦奇 - 奈尔斯 - 库图拉普拉纳环线",
+          "nameEn": "Scuol – Brentsch – Nairs – Cutüraplana (circular route)",
+          "url": "https://www.graubuenden.ch/en/tours/scuol-brentsch-nairs-cuturaplana-circular-route",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 4,
+          "fitness": 1,
+          "distanceKm": 3.3,
+          "durationHours": 1.0,
+          "elevationGainM": 100.0,
+          "elevationLossM": 48.0,
+          "highestPointM": 1300.0,
+          "lowestPointM": 1188.0,
+          "startLat": 46.793432,
+          "startLon": 10.293134,
+          "liftStation": "Scuol → Motta Naluns",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "下恩加丁村庄全景",
+            "传统恩加丁民居",
+            "环线不重复"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/8df3511.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/8df3511.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/scuol-brentsch-nairs-cuturaplana-circular-route",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "scuol-tuffarolas-circular-route",
+          "resortId": "scuol",
+          "nameZh": "斯库奥尔 - 图法拉拉斯环线",
+          "nameEn": "Scuol – Tuffarolas (circular route)",
+          "url": "https://www.graubuenden.ch/en/tours/scuol-tuffarolas-circular-route",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 5.9,
+          "durationHours": 2.5,
+          "elevationGainM": 369.0,
+          "elevationLossM": 368.0,
+          "highestPointM": 1660.0,
+          "lowestPointM": 1342.0,
+          "startLat": 46.802305,
+          "startLon": 10.305393,
+          "liftStation": "Scuol",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "369 米爬升的中等环线",
+            "视野开向因河河谷",
+            "人少"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/6e476fa.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/6e476fa.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/scuol-tuffarolas-circular-route",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "motta-naluns-ftan-scuol-barrier-free-swisstrack",
+          "resortId": "scuol",
+          "nameZh": "莫塔纳伦斯 - 富坦 - 斯库奥尔无障碍步道",
+          "nameEn": "Motta Naluns – Ftan – Scuol (Barrier-free / Swisstrack)",
+          "url": "https://www.graubuenden.ch/en/tours/motta-naluns-ftan-scuol-barrier-free-swisstrack",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 10.3,
+          "durationHours": 3.5,
+          "elevationGainM": 15.0,
+          "elevationLossM": 880.0,
+          "highestPointM": 2161.0,
+          "lowestPointM": 1282.0,
+          "startLat": 46.81102,
+          "startLon": 10.272759,
+          "liftStation": "Scuol → Motta Naluns",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "无障碍设计适合婴儿车与轮椅",
+            "一路下坡到富坦",
+            "家庭首选"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/4d52879.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/4d52879.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/motta-naluns-ftan-scuol-barrier-free-swisstrack",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vals",
+      "nameZh": "瓦尔斯",
+      "nameLocal": "Vals",
+      "townZh": "瓦尔斯",
+      "townLocal": "Vals",
+      "canton": "Graubünden",
+      "lat": 46.62596,
+      "lon": 9.48112,
+      "altBaseM": 1252,
+      "altTopM": 2900,
+      "official": {
+        "siteUrl": "https://vals.ch/",
+        "weatherUrl": "https://vals.ch/aktuell/wetter/",
+        "liftsUrl": null,
+        "weatherParseable": true
+      },
+      "accessZh": "库尔乘邮政巴士经 Ilanz 到 Vals，约 1.5 小时；镇内有温泉。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "温泉",
+        "水库湖",
+        "小众",
+        "国家公园"
+      ],
+      "introZh": "以建筑师卒姆托设计的瓦尔斯温泉（Therme Vals）闻名，山谷深处的采尔夫赖拉水库与通往国家公园的线路人少景深。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "panoramaweg-gadastatt-zervreila",
+          "resortId": "vals",
+          "nameZh": "加达施塔特 - 采尔夫赖拉全景步道",
+          "nameEn": "Panoramaweg Gadastatt–Zervreila",
+          "url": "https://www.graubuenden.ch/en/tours/panoramaweg-gadastatt-zervreila",
+          "sac": "T2",
+          "difficultyOfficial": null,
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 5.0,
+          "durationHours": 2.0,
+          "elevationGainM": 240.0,
+          "elevationLossM": 220.0,
+          "highestPointM": null,
+          "lowestPointM": null,
+          "startLat": 46.605955,
+          "startLon": 9.151083,
+          "liftStation": "Vals → Gadastatt",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "采尔夫赖拉水库",
+            "山谷深处人少",
+            "缆车可缩短爬升"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/4947f68.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/4947f68.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/panoramaweg-gadastatt-zervreila",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "circular-hike-vals-gadastatt-stafelti-hangelahutte-vals",
+          "resortId": "vals",
+          "nameZh": "瓦尔斯 - 加达施塔特 - 施塔费尔蒂 - 亨格拉小屋环线",
+          "nameEn": "Circular hike Vals - Gadastatt - Stafelti - Hängelahütte - Vals",
+          "url": "https://www.graubuenden.ch/en/tours/circular-hike-vals-gadastatt-stafelti-hangelahutte-vals",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 11.2,
+          "durationHours": 4.0,
+          "elevationGainM": 684.0,
+          "elevationLossM": 684.0,
+          "highestPointM": 1942.0,
+          "lowestPointM": 1263.0,
+          "startLat": 46.609089,
+          "startLon": 9.174709,
+          "liftStation": "Vals → Gadastatt",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "11 公里环线",
+            "亨格拉小屋可补给",
+            "高山牧场"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/150dfe2.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/150dfe2.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/circular-hike-vals-gadastatt-stafelti-hangelahutte-vals",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "national-park-piz-quattervals",
+          "resortId": "vals",
+          "nameZh": "国家公园：皮兹夸特瓦尔斯",
+          "nameEn": "National Park: Piz Quattervals",
+          "url": "https://www.graubuenden.ch/en/tours/national-park-piz-quattervals",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 6,
+          "distanceKm": 10.9,
+          "durationHours": 7.5,
+          "elevationGainM": 1408.0,
+          "elevationLossM": 1408.0,
+          "highestPointM": 3163.0,
+          "lowestPointM": 1835.0,
+          "startLat": 46.662845,
+          "startLon": 10.117562,
+          "liftStation": null,
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "3163 米高点",
+            "1408 米爬升的长线",
+            "瑞士国家公园边界"
+          ],
+          "note": "官方标注 7.5 小时，需整日且体力充足",
+          "gpx": "https://media-v2.discover.swiss/tourfiles/230db62.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/230db62.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/national-park-piz-quattervals",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pizol",
+      "nameZh": "皮佐尔",
+      "nameLocal": "Pizol (Pizolbahnen AG)",
+      "townZh": "巴德拉加茨 / 旺格斯",
+      "townLocal": "Bad Ragaz / Wangs",
+      "canton": "St. Gallen（紧邻格劳宾登州界，属 Heidiland 旅游区）",
+      "lat": 46.98263,
+      "lon": 9.43927,
+      "altBaseM": 1633,
+      "altTopM": 2222,
+      "official": {
+        "siteUrl": "https://www.pizol.com/",
+        "weatherUrl": "https://pizol.com/aktuell/wetter/",
+        "liftsUrl": "https://pizol.com/planen-buchen/betriebszeiten-sommer/",
+        "weatherParseable": true
+      },
+      "accessZh": "苏黎世乘火车约 1 小时到 Sargans 或 Bad Ragaz，转邮政巴士至 Wangs 缆车山谷站；自驾走 A3 高速 Bad Ragaz 出口。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "高山湖泊",
+        "缆车直达",
+        "家庭友好",
+        "全景"
+      ],
+      "introZh": "以「五湖徒步」闻名的高原徒步区，缆车从旺格斯直达 1633 米的 Pardiel，再换吊厢上到 2222 米的 Pizolhütte。步道大多在林线以上，可俯瞰 UNESCO 世界遗产 Sardona 构造区。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "pizol-panoramaweg",
+          "resortId": "pizol",
+          "nameZh": "皮佐尔全景步道",
+          "nameEn": "Pizol-Panoramaweg",
+          "url": "https://www.graubuenden.ch/en/tours/pizol-panoramaweg",
+          "sac": "T1",
+          "difficultyOfficial": null,
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 4.0,
+          "durationHours": 1.33,
+          "elevationGainM": 150.0,
+          "elevationLossM": 150.0,
+          "highestPointM": null,
+          "lowestPointM": null,
+          "startLat": 46.97963669998,
+          "startLon": 9.4359434416374,
+          "liftStation": "Laufböden",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "缆车站出发的轻松环线",
+            "高原全景",
+            "适合热身或时间紧的半天"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/f9d9e3f.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/f9d9e3f.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/pizol-panoramaweg",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "2-lake-hike-pizol",
+          "resortId": "pizol",
+          "nameZh": "皮佐尔双湖徒步",
+          "nameEn": "2-Lake Hike Pizol",
+          "url": "https://www.graubuenden.ch/en/tours/2-lake-hike-pizol",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 6.3,
+          "durationHours": 2.5,
+          "elevationGainM": 640.0,
+          "elevationLossM": 19.0,
+          "highestPointM": 2243.0,
+          "lowestPointM": 1622.0,
+          "startLat": 46.989125,
+          "startLon": 9.464671,
+          "liftStation": "Pardiel / Gaffia",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "五湖路线的精简版",
+            "爬升集中在前段",
+            "适合体力一般的同行者"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/d321490.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/d321490.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/2-lake-hike-pizol",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "5-seen-wanderung-pizol",
+          "resortId": "pizol",
+          "nameZh": "皮佐尔五湖徒步",
+          "nameEn": "5-Seen-Wanderung Pizol",
+          "url": "https://www.graubuenden.ch/en/tours/5-seen-wanderung-pizol",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 6,
+          "distanceKm": 10.0,
+          "durationHours": 3.83,
+          "elevationGainM": 640.0,
+          "elevationLossM": 1000.0,
+          "highestPointM": null,
+          "lowestPointM": null,
+          "startLat": 46.979134199982,
+          "startLon": 9.4171899697188,
+          "liftStation": "Pardiel → Laufböden 缆车",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "五个颜色各异的高山湖",
+            "Wildsee 倒影 Pizol 冰川",
+            "俯瞰 UNESCO Sardona 构造区"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/f1c6804.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/f1c6804.kml",
+          "status": "open",
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/5-seen-wanderung-pizol",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corvatsch",
+      "nameZh": "科尔瓦奇",
+      "nameLocal": "Corvatsch (Corvatsch-Diavolezza-Lagalb)",
+      "townZh": "苏尔莱 / 席尔瓦普拉纳",
+      "townLocal": "Surlej / Silvaplana",
+      "canton": "Graubünden",
+      "lat": 46.42867,
+      "lon": 9.81056,
+      "altBaseM": 1862,
+      "altTopM": 3303,
+      "official": {
+        "siteUrl": "https://www.corvatsch-diavolezza.ch/berge/corvatsch",
+        "weatherUrl": "https://www.corvatsch-diavolezza.ch/aktuelles/wetter",
+        "liftsUrl": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten",
+        "weatherParseable": true
+      },
+      "accessZh": "圣莫里茨或席尔瓦普拉纳乘巴士到 Surlej 缆车站，约 15 分钟。",
+      "bestMonths": [
+        7,
+        8,
+        9
+      ],
+      "tags": [
+        "高海拔",
+        "冰川",
+        "湖群",
+        "缆车直达"
+      ],
+      "introZh": "恩加丁最高观景点（3303 米），从 Murtèl 中级站出发的 Fuorcla Surlej 是俯瞰伯尔尼纳山群与湖区的经典短途路线。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "corvatsch-lake-trail",
+          "resortId": "corvatsch",
+          "nameZh": "科尔瓦奇湖泊步道",
+          "nameEn": "Corvatsch Lake Trail",
+          "url": "https://www.graubuenden.ch/en/tours/corvatsch-lake-trail",
+          "sac": "T2",
+          "difficultyOfficial": null,
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 4.0,
+          "durationHours": 2.0,
+          "elevationGainM": 260.0,
+          "elevationLossM": 260.0,
+          "highestPointM": null,
+          "lowestPointM": null,
+          "startLat": 46.421806,
+          "startLon": 9.78347,
+          "liftStation": "Surlej / Murtèl",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "一串高山湖",
+            "地形起伏小",
+            "适合拍照"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/3b65883.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/3b65883.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/corvatsch-lake-trail",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "corvatsch-murtel-fuorcla-surlej",
+          "resortId": "corvatsch",
+          "nameZh": "科尔瓦奇 - 穆尔特尔 - 苏尔莱山口",
+          "nameEn": "Corvatsch Murtèl - Fuorcla Surlej",
+          "url": "https://www.graubuenden.ch/en/tours/corvatsch-murtel-fuorcla-surlej",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 4.6,
+          "durationHours": 1.33,
+          "elevationGainM": 141.0,
+          "elevationLossM": 141.0,
+          "highestPointM": 2754.0,
+          "lowestPointM": 2655.0,
+          "startLat": 46.432104,
+          "startLon": 9.82411,
+          "liftStation": "Surlej → Murtèl",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "2754 米山口正对伯尔尼纳山群",
+            "短途高回报",
+            "可俯瞰上恩加丁湖链"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/230074f.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/230074f.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/corvatsch-murtel-fuorcla-surlej",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "corvatsch-hahnensee-stmoritz",
+          "resortId": "corvatsch",
+          "nameZh": "科尔瓦奇 - 哈嫩湖 - 圣莫里茨",
+          "nameEn": "Corvatsch - Hahnensee - St.Moritz",
+          "url": "https://www.graubuenden.ch/en/tours/corvatsch-hahnensee-stmoritz",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 10.5,
+          "durationHours": 3.17,
+          "elevationGainM": 115.0,
+          "elevationLossM": 1042.0,
+          "highestPointM": 2698.0,
+          "lowestPointM": 1772.0,
+          "startLat": 46.432114,
+          "startLon": 9.824104,
+          "liftStation": "Surlej → Corvatsch / Murtèl",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "1042 米长下坡",
+            "哈嫩湖畔",
+            "终点圣莫里茨可直接逛街"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/92a1e41.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/92a1e41.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/corvatsch-hahnensee-stmoritz",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "corviglia",
+      "nameZh": "科尔维利亚（圣莫里茨）",
+      "nameLocal": "Corviglia / Piz Nair (St. Moritzer Bergbahnen)",
+      "townZh": "圣莫里茨",
+      "townLocal": "St. Moritz",
+      "canton": "Graubünden",
+      "lat": 46.50854,
+      "lon": 9.82158,
+      "altBaseM": 1856,
+      "altTopM": 3057,
+      "official": {
+        "siteUrl": "https://www.stmoritz.com/",
+        "weatherUrl": "https://www.stmoritz.com/live/wetter",
+        "liftsUrl": "https://www.stmoritz.com/live/anlagen-pisten",
+        "weatherParseable": false
+      },
+      "accessZh": "圣莫里茨火车站转本地巴士或步行至 Chantarella / Signal 缆车站，亦可从切莱里纳 Marguns 上山。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "tags": [
+        "高端度假",
+        "冰川景观",
+        "全景",
+        "缆车直达"
+      ],
+      "introZh": "圣莫里茨的门户山，缆车可上到 3057 米的 Piz Nair，能看到恩加丁湖链与伯尔尼纳山群的冰川。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "piz-nair-corviglia-chantarella",
+          "resortId": "corviglia",
+          "nameZh": "皮兹奈尔 - 科尔维利亚 - 尚塔雷拉",
+          "nameEn": "Piz Nair - Corviglia - Chantarella",
+          "url": "https://www.graubuenden.ch/en/tours/piz-nair-corviglia-chantarella",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 8.3,
+          "durationHours": 2.58,
+          "elevationGainM": 32.0,
+          "elevationLossM": 1049.0,
+          "highestPointM": 3024.0,
+          "lowestPointM": 2005.0,
+          "startLat": 46.505621,
+          "startLon": 9.787578,
+          "liftStation": "St. Moritz → Corviglia → Piz Nair",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "3057 米起点几乎全程下坡",
+            "恩加丁湖链全景",
+            "可俯瞰伯尔尼纳山群"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/c000380.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/c000380.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/piz-nair-corviglia-chantarella",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "corviglia-silvaplana-st-moritz",
+          "resortId": "corviglia",
+          "nameZh": "科尔维利亚 - 席尔瓦普拉纳 - 圣莫里茨",
+          "nameEn": "Corviglia-Silvaplana-St. Moritz",
+          "url": "https://www.graubuenden.ch/en/tours/corviglia-silvaplana-st-moritz",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 17.2,
+          "durationHours": 1.83,
+          "elevationGainM": 243.0,
+          "elevationLossM": 959.0,
+          "highestPointM": 2502.0,
+          "lowestPointM": 1772.0,
+          "startLat": 46.50804,
+          "startLon": 9.818859,
+          "liftStation": "Corviglia",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "长距离下降路线",
+            "席尔瓦普拉纳湖景",
+            "沿线多个湖可停留"
+          ],
+          "note": "官方标注时长疑似含缆车/骑行口径，请按实际体力预留更多时间",
+          "gpx": "https://media-v2.discover.swiss/tourfiles/c0495fc.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/c0495fc.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/corviglia-silvaplana-st-moritz",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "celerina-marguns-corviglia-lej-marsch-lej-da-staz-celerina",
+          "resortId": "corviglia",
+          "nameZh": "切莱里纳 - 马贡斯 - 科尔维利亚 - 施塔茨湖环线",
+          "nameEn": "Celerina - Marguns - Corviglia - Lej Marsch - Lej da Staz - Celerina",
+          "url": "https://www.graubuenden.ch/en/tours/celerina-marguns-corviglia-lej-marsch-lej-da-staz-celerina",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 5,
+          "fitness": 5,
+          "distanceKm": 29.3,
+          "durationHours": 3.58,
+          "elevationGainM": 961.0,
+          "elevationLossM": 961.0,
+          "highestPointM": 2490.0,
+          "lowestPointM": 1714.0,
+          "startLat": 46.511968,
+          "startLon": 9.858289,
+          "liftStation": "Celerina → Marguns",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "961 米累计爬升的长线",
+            "Lej Marsch 与 Lej da Staz 两湖",
+            "恩加丁经典硬核环线"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/babd003.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/babd003.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/celerina-marguns-corviglia-lej-marsch-lej-da-staz-celerina",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "muottas-muragl",
+      "nameZh": "穆奥塔斯穆拉尔",
+      "nameLocal": "Muottas Muragl",
+      "townZh": "蓬特穆拉尔 / 萨梅丹",
+      "townLocal": "Punt Muragl / Samedan",
+      "canton": "Graubünden",
+      "lat": 46.52192,
+      "lon": 9.90241,
+      "altBaseM": 1739,
+      "altTopM": 2456,
+      "official": {
+        "siteUrl": "https://www.muottasmuragl.ch/de",
+        "weatherUrl": "https://www.muottasmuragl.ch/de",
+        "liftsUrl": "https://www.muottasmuragl.ch/de/anlagen",
+        "weatherParseable": false
+      },
+      "accessZh": "萨梅丹或蓬特雷西纳乘火车至 Punt Muragl 站，站旁即缆车山谷站（1897 年建的齿轨缆车）。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "全景",
+        "日落",
+        "历史缆车",
+        "短途"
+      ],
+      "introZh": "恩加丁最著名的全景山，2456 米的山顶能一次看尽上恩加丁六湖，也是看日落与画家塞甘蒂尼取景地的地方。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "philosophenweg-muottas-muragl",
+          "resortId": "muottas-muragl",
+          "nameZh": "穆奥塔斯穆拉尔哲学家小径",
+          "nameEn": "Philosophenweg Muottas Muragl",
+          "url": "https://www.graubuenden.ch/en/tours/philosophenweg-muottas-muragl",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 3,
+          "fitness": 2,
+          "distanceKm": 2.4,
+          "durationHours": 0.75,
+          "elevationGainM": 112.0,
+          "elevationLossM": 109.0,
+          "highestPointM": 2567.0,
+          "lowestPointM": 2456.0,
+          "startLat": 46.52201,
+          "startLon": 9.902904,
+          "liftStation": "Punt Muragl → Muottas Muragl 缆车",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "沿途哲思铭牌",
+            "2.4 公里短途",
+            "适合全家"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/9afc5ad.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/9afc5ad.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/philosophenweg-muottas-muragl",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "panoramic-route-muottas-muragl",
+          "resortId": "muottas-muragl",
+          "nameZh": "穆奥塔斯穆拉尔全景步道",
+          "nameEn": "Panoramic route Muottas Muragl",
+          "url": "https://www.graubuenden.ch/en/tours/panoramic-route-muottas-muragl",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 6.8,
+          "durationHours": 2.0,
+          "elevationGainM": 104.0,
+          "elevationLossM": 230.0,
+          "highestPointM": 2454.0,
+          "lowestPointM": 2229.0,
+          "startLat": 46.521783,
+          "startLon": 9.902075,
+          "liftStation": "Punt Muragl → Muottas Muragl 缆车",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "一次看尽上恩加丁六湖",
+            "日落名所",
+            "缆车站出发难度低"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/20fcb24.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/20fcb24.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/panoramic-route-muottas-muragl",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "muottas-muragl-segantini-hut-pontresina",
+          "resortId": "muottas-muragl",
+          "nameZh": "穆奥塔斯穆拉尔 - 塞甘蒂尼小屋 - 蓬特雷西纳",
+          "nameEn": "Muottas Muragl - Segantini hut - Pontresina",
+          "url": "https://www.graubuenden.ch/en/tours/muottas-muragl-segantini-hut-pontresina",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 6.5,
+          "durationHours": 2.5,
+          "elevationGainM": 389.0,
+          "elevationLossM": 516.0,
+          "highestPointM": 2732.0,
+          "lowestPointM": 2328.0,
+          "startLat": 46.521967,
+          "startLon": 9.902246,
+          "liftStation": "Muottas Muragl",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "画家塞甘蒂尼最后居所",
+            "下坡至蓬特雷西纳",
+            "恩加丁文化线"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/3cab6ca.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/3cab6ca.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/muottas-muragl-segantini-hut-pontresina",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "viamala",
+      "nameZh": "维亚马拉峡谷",
+      "nameLocal": "Viamala (Thusis)",
+      "townZh": "图西斯",
+      "townLocal": "Thusis",
+      "canton": "Graubünden",
+      "lat": 46.69705,
+      "lon": 9.44068,
+      "altBaseM": 700,
+      "altTopM": 1000,
+      "official": {
+        "siteUrl": "https://viamala.ch/",
+        "weatherUrl": "https://viamala.ch/informieren/aktuelles/wetter.html",
+        "liftsUrl": null,
+        "weatherParseable": false
+      },
+      "accessZh": "库尔乘 RhB 火车约 25 分钟到 Thusis，游客中心步行可达峡谷入口。",
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "峡谷",
+        "吊桥",
+        "低海拔",
+        "全年可走"
+      ],
+      "introZh": "后莱茵河切出的深峡，有 300 多级阶梯下到谷底与吊桥，海拔低、季节长，是格劳宾登少数春秋也能走的山区点。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "thusis-veia-traversina-viamala-visitor-center",
+          "resortId": "viamala",
+          "nameZh": "图西斯 - 特拉韦尔西纳吊桥 - 游客中心",
+          "nameEn": "Thusis - Veia Traversina - Viamala Visitor Center",
+          "url": "https://www.graubuenden.ch/en/tours/thusis-veia-traversina-viamala-visitor-center",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 7.7,
+          "durationHours": 3.0,
+          "elevationGainM": 550.0,
+          "elevationLossM": 350.0,
+          "highestPointM": 981.0,
+          "lowestPointM": 668.0,
+          "startLat": 46.698205,
+          "startLon": 9.440371,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "高空悬索桥",
+            "峡谷两岸往返",
+            "游客中心有展陈"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/c5c765f.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/c5c765f.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/thusis-veia-traversina-viamala-visitor-center",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "viamala-gorge-route",
+          "resortId": "viamala",
+          "nameZh": "维亚马拉峡谷路线",
+          "nameEn": "Viamala Gorge Route",
+          "url": "https://www.graubuenden.ch/en/tours/viamala-gorge-route",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 10.8,
+          "durationHours": 1.67,
+          "elevationGainM": 591.0,
+          "elevationLossM": 613.0,
+          "highestPointM": 1062.0,
+          "lowestPointM": 680.0,
+          "startLat": 46.698221,
+          "startLon": 9.440472,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "深峡与 300 多级阶梯",
+            "谷底吊桥",
+            "春夏秋都能走"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/7a54a31.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/7a54a31.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/viamala-gorge-route",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "viamala-discovery-route",
+          "resortId": "viamala",
+          "nameZh": "维亚马拉探索路线",
+          "nameEn": "Viamala discovery route",
+          "url": "https://www.graubuenden.ch/en/tours/viamala-discovery-route",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 20.2,
+          "durationHours": 3.25,
+          "elevationGainM": 1041.0,
+          "elevationLossM": 1041.0,
+          "highestPointM": 1143.0,
+          "lowestPointM": 698.0,
+          "startLat": 46.694738,
+          "startLon": 9.441186,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "20 公里长线",
+            "串联峡谷与山村",
+            "适合整日安排"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/bb2fe09.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/bb2fe09.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/viamala-discovery-route",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "samnaun",
+      "nameZh": "萨姆瑙恩",
+      "nameLocal": "Samnaun (Silvretta Arena)",
+      "townZh": "萨姆瑙恩",
+      "townLocal": "Samnaun",
+      "canton": "Graubünden",
+      "lat": 46.96184,
+      "lon": 10.36813,
+      "altBaseM": 1840,
+      "altTopM": 2900,
+      "official": {
+        "siteUrl": "https://www.samnaun.ch/de",
+        "weatherUrl": "https://www.samnaun.ch/de/wetter",
+        "liftsUrl": "https://www.samnaun.ch/de/aktivitaeten-erlebnisse/sommer/bergbahnen",
+        "weatherParseable": false
+      },
+      "accessZh": "从兰德克（Landeck）经奥地利境内公路进入，或从 Scuol 方向；无铁路直达，需邮政巴士或自驾。",
+      "bestMonths": [
+        7,
+        8,
+        9
+      ],
+      "tags": [
+        "免税购物",
+        "吊桥",
+        "高山地形",
+        "边境"
+      ],
+      "introZh": "瑞士的免税村落，同时是 Silvretta Arena 的一部分，高山地形与吊桥路线适合寻找刺激感的徒步者。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "samnaun-dorf-stammerjoch-circular-route",
+          "resortId": "samnaun",
+          "nameZh": "萨姆瑙恩 - 施塔默约赫环线",
+          "nameEn": "Samnaun Dorf – Stammerjoch (circular route)",
+          "url": "https://www.graubuenden.ch/en/tours/samnaun-dorf-stammerjoch-circular-route",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 10.6,
+          "durationHours": 4.75,
+          "elevationGainM": 818.0,
+          "elevationLossM": 818.0,
+          "highestPointM": 2651.0,
+          "lowestPointM": 1827.0,
+          "startLat": 46.94528,
+          "startLon": 10.362446,
+          "liftStation": "Samnaun 缆车站",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "818 米爬升",
+            "约赫山口视野",
+            "可俯瞰萨姆瑙恩"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/3ed29c8.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/3ed29c8.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/samnaun-dorf-stammerjoch-circular-route",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "alpine-terrain-and-suspension-bridges-samnaun-val-sinestra",
+          "resortId": "samnaun",
+          "nameZh": "萨姆瑙恩 - 西内斯特拉谷（高山地形与吊桥）",
+          "nameEn": "Alpine terrain and suspension bridges: Samnaun – Val Sinestra",
+          "url": "https://www.graubuenden.ch/en/tours/alpine-terrain-and-suspension-bridges-samnaun-val-sinestra",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 24.1,
+          "durationHours": 4.0,
+          "elevationGainM": 770.0,
+          "elevationLossM": 2049.0,
+          "highestPointM": 2847.0,
+          "lowestPointM": 1473.0,
+          "startLat": 46.980123,
+          "startLon": 10.339906,
+          "liftStation": "Samnaun 缆车站",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "多座吊桥",
+            "2049 米长下坡",
+            "24 公里整日路线"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/ae3bf46.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/ae3bf46.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/alpine-terrain-and-suspension-bridges-samnaun-val-sinestra",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "samnaun-compatsch-alp-bella-alp-trida-circular-route",
+          "resortId": "samnaun",
+          "nameZh": "萨姆瑙恩 - 孔帕奇 - 阿尔卑贝拉 - 阿尔卑特里达环线",
+          "nameEn": "Samnaun-Compatsch – Alp Bella – Alp Trida (circular route)",
+          "url": "https://www.graubuenden.ch/en/tours/samnaun-compatsch-alp-bella-alp-trida-circular-route",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 5,
+          "distanceKm": 12.5,
+          "durationHours": 2.0,
+          "elevationGainM": 675.0,
+          "elevationLossM": 675.0,
+          "highestPointM": 2386.0,
+          "lowestPointM": 1711.0,
+          "startLat": 46.960124,
+          "startLon": 10.40203,
+          "liftStation": "Samnaun → Alp Trida",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "675 米爬升",
+            "Silvretta 群峰",
+            "边境高地形"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/c3e0e30.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/c3e0e30.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/samnaun-compatsch-alp-bella-alp-trida-circular-route",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safiental",
+      "nameZh": "萨菲恩谷",
+      "nameLocal": "Safiental",
+      "townZh": "萨菲恩 / 特纳",
+      "townLocal": "Safien / Tenna",
+      "canton": "Graubünden",
+      "lat": 46.70296,
+      "lon": 9.30586,
+      "altBaseM": 1000,
+      "altTopM": 1962,
+      "official": {
+        "siteUrl": "https://safiental.ch/DE/home.html",
+        "weatherUrl": "https://safiental.ch/DE/wetter.html",
+        "liftsUrl": null,
+        "weatherParseable": false
+      },
+      "accessZh": "库尔方向邮政巴士至 Versam 或 Safien，谷内村落分散，建议自驾或乘邮政巴士。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "小众",
+        "岩洞隧道",
+        "传说小径",
+        "人少"
+      ],
+      "introZh": "格劳宾登最安静的山谷之一，岩洞隧道与传说小径（Sagenweg）很适合带孩子，几乎遇不到旅行团。",
+      "trailCount": 2,
+      "trails": [
+        {
+          "id": "sagenweg-safiental",
+          "resortId": "safiental",
+          "nameZh": "萨菲恩谷传说小径",
+          "nameEn": "Sagenweg Safiental",
+          "url": "https://www.graubuenden.ch/en/tours/sagenweg-safiental",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 3,
+          "distanceKm": 12.6,
+          "durationHours": 4.0,
+          "elevationGainM": 299.0,
+          "elevationLossM": 721.0,
+          "highestPointM": 1962.0,
+          "lowestPointM": 1315.0,
+          "startLat": 46.611493,
+          "startLon": 9.278785,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "沿途传说故事牌",
+            "孩子友好",
+            "谷地村落风光"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/a734f8e.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/a734f8e.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/sagenweg-safiental",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "safiental-rock-tunnel-route",
+          "resortId": "safiental",
+          "nameZh": "萨菲恩谷岩洞隧道路线",
+          "nameEn": "Safiental Rock Tunnel Route",
+          "url": "https://www.graubuenden.ch/en/tours/safiental-rock-tunnel-route",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 25.2,
+          "durationHours": 2.83,
+          "elevationGainM": 663.0,
+          "elevationLossM": 663.0,
+          "highestPointM": 1312.0,
+          "lowestPointM": 731.0,
+          "startLat": 46.794429,
+          "startLon": 9.332937,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "穿岩洞隧道",
+            "谷内村落串联",
+            "极少游客"
+          ],
+          "note": "官方标注时长偏短，建议按更长预留",
+          "gpx": "https://media-v2.discover.swiss/tourfiles/78aa9a4.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/78aa9a4.kml",
+          "status": "open",
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/safiental-rock-tunnel-route",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pontresina",
+      "nameZh": "蓬特雷西纳（上恩加丁）",
+      "nameLocal": "Pontresina",
+      "townZh": "蓬特雷西纳",
+      "townLocal": "Pontresina",
+      "canton": "Graubünden",
+      "lat": 46.49045,
+      "lon": 9.90701,
+      "altBaseM": 1800,
+      "altTopM": 2540,
+      "official": {
+        "siteUrl": "https://www.pontresina.ch/de",
+        "weatherUrl": "https://www.pontresina.ch/de/berichte/wetter",
+        "liftsUrl": null,
+        "weatherParseable": true
+      },
+      "accessZh": "圣莫里茨乘火车 10 分钟或本地巴士到蓬特雷西纳；莫特拉奇站也在伯尔尼纳线上。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "冰川",
+        "谷地",
+        "世界遗产铁路",
+        "家庭友好"
+      ],
+      "introZh": "莫特拉奇冰川步道是全瑞士最容易走到冰川末端的家庭路线，沿途标尺记录了百余年来冰川的退缩位置。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "alp-languard-paradis-hut-pontresina",
+          "resortId": "pontresina",
+          "nameZh": "阿尔普兰瓜德 - 帕拉迪斯小屋 - 蓬特雷西纳",
+          "nameEn": "Alp Languard - Paradis Hut - Pontresina",
+          "url": "https://www.graubuenden.ch/en/tours/alp-languard-paradis-hut-pontresina",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 7.1,
+          "durationHours": 2.42,
+          "elevationGainM": 212.0,
+          "elevationLossM": 711.0,
+          "highestPointM": 2540.0,
+          "lowestPointM": 1829.0,
+          "startLat": 46.487659,
+          "startLon": 9.922122,
+          "liftStation": "Pontresina → Alp Languard",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "2540 米高点",
+            "711 米下坡回镇",
+            "伯尔尼纳山群视角"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/db60069.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/db60069.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/alp-languard-paradis-hut-pontresina",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "pontresina-morteratsch-pontresina",
+          "resortId": "pontresina",
+          "nameZh": "蓬特雷西纳 - 莫特拉奇冰川 - 蓬特雷西纳",
+          "nameEn": "Pontresina - Morteratsch - Pontresina",
+          "url": "https://www.graubuenden.ch/en/tours/pontresina-morteratsch-pontresina",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 12.0,
+          "durationHours": 3.08,
+          "elevationGainM": 111.0,
+          "elevationLossM": 94.0,
+          "highestPointM": 1897.0,
+          "lowestPointM": 1789.0,
+          "startLat": 46.492892,
+          "startLon": 9.902458,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "瑞士最容易走到冰川末端的路线",
+            "沿途标尺记录冰川退缩",
+            "平缓适合家庭"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/d09a763.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/d09a763.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/pontresina-morteratsch-pontresina",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "pontresina-val-roseg-pontresina-0",
+          "resortId": "pontresina",
+          "nameZh": "蓬特雷西纳 - 罗塞格谷 - 蓬特雷西纳",
+          "nameEn": "Pontresina - Val Roseg - Pontresina",
+          "url": "https://www.graubuenden.ch/en/tours/pontresina-val-roseg-pontresina-0",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 13.9,
+          "durationHours": 1.25,
+          "elevationGainM": 230.0,
+          "elevationLossM": 227.0,
+          "highestPointM": 2003.0,
+          "lowestPointM": 1774.0,
+          "startLat": 46.490807,
+          "startLon": 9.896461,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "上恩加丁最美侧谷之一",
+            "平缓谷底路",
+            "可徒步也可骑行"
+          ],
+          "note": "官方时长 1:15 疑为骑行口径，徒步实际约 3-4 小时",
+          "gpx": "https://media-v2.discover.swiss/tourfiles/d82f93f.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/d82f93f.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/pontresina-val-roseg-pontresina-0",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "davos-klosters",
+      "nameZh": "达沃斯 - 克洛斯特斯",
+      "nameLocal": "Davos Klosters (Davos Klosters Bergbahnen)",
+      "townZh": "达沃斯 / 克洛斯特斯",
+      "townLocal": "Davos / Klosters",
+      "canton": "Graubünden",
+      "lat": 46.81715,
+      "lon": 9.85593,
+      "altBaseM": 1560,
+      "altTopM": 2844,
+      "official": {
+        "siteUrl": "https://www.davos.ch/",
+        "weatherUrl": "https://www.davos.ch/informieren/news-aktuelles/wetterprognosen",
+        "liftsUrl": "https://dkb.ch/",
+        "weatherParseable": true
+      },
+      "accessZh": "苏黎世乘火车约 2 小时到 Davos Platz 或 Klosters；缆车山谷站多在镇内步行范围。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "tags": [
+        "高山步道",
+        "峡谷",
+        "缆车网络",
+        "长线"
+      ],
+      "introZh": "格劳宾登最大的缆车网络之一，六座山头各有性格：Jakobshorn 偏野、Parsenn 高原开阔、Gotschnagrat 俯瞰克洛斯特斯。",
+      "trailCount": 4,
+      "trails": [
+        {
+          "id": "high-altitude-trail-davos-klosters",
+          "resortId": "davos-klosters",
+          "nameZh": "达沃斯 - 克洛斯特斯高山步道",
+          "nameEn": "High-altitude trail Davos Klosters",
+          "url": "https://www.graubuenden.ch/en/tours/high-altitude-trail-davos-klosters",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 13.3,
+          "durationHours": 2.42,
+          "elevationGainM": 266.0,
+          "elevationLossM": 712.0,
+          "highestPointM": 2668.0,
+          "lowestPointM": 2200.0,
+          "startLat": 46.832813,
+          "startLon": 9.805465,
+          "liftStation": "Davos / Klosters 各缆车站",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "横贯达沃斯与克洛斯特斯的高线",
+            "多段缆车可缩短",
+            "视野开阔"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/f891879.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/f891879.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/high-altitude-trail-davos-klosters",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "panorama-route-gotschnagrat-davos-platz",
+          "resortId": "davos-klosters",
+          "nameZh": "戈奇纳格拉特全景路线 - 达沃斯",
+          "nameEn": "Panorama route (Gotschnagrat - Davos Platz)",
+          "url": "https://www.graubuenden.ch/en/tours/panorama-route-gotschnagrat-davos-platz",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 4,
+          "distanceKm": 16.0,
+          "durationHours": 4.5,
+          "elevationGainM": 249.0,
+          "elevationLossM": 1082.0,
+          "highestPointM": 2346.0,
+          "lowestPointM": 1558.0,
+          "startLat": 46.858871,
+          "startLon": 9.847196,
+          "liftStation": "Klosters → Gotschnagrat",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "俯瞰克洛斯特斯谷地",
+            "以下降为主",
+            "可一路走到达沃斯"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/12ca509.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/12ca509.kml",
+          "status": "open",
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/panorama-route-gotschnagrat-davos-platz",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "davos-monstein-zugen-gorge-davos-wiesen",
+          "resortId": "davos-klosters",
+          "nameZh": "达沃斯 - 蒙施泰因 - 楚根峡谷 - 维森",
+          "nameEn": "Davos Monstein - Zügen Gorge - Davos Wiesen",
+          "url": "https://www.graubuenden.ch/en/tours/davos-monstein-zugen-gorge-davos-wiesen",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 5,
+          "distanceKm": 4.9,
+          "durationHours": 1.17,
+          "elevationGainM": 40.0,
+          "elevationLossM": 190.0,
+          "highestPointM": 1347.0,
+          "lowestPointM": 1197.0,
+          "startLat": 46.716011,
+          "startLon": 9.759924,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "楚根峡谷",
+            "蒙施泰因高山牧场啤酒",
+            "爬升极小"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/cd7c2ee.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/cd7c2ee.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/davos-monstein-zugen-gorge-davos-wiesen",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "4-lake-hike-klosters",
+          "resortId": "davos-klosters",
+          "nameZh": "克洛斯特斯四湖徒步",
+          "nameEn": "4-Lake Hike Klosters",
+          "url": "https://www.graubuenden.ch/en/tours/4-lake-hike-klosters",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 5,
+          "distanceKm": 18.3,
+          "durationHours": 6.75,
+          "elevationGainM": 1083.0,
+          "elevationLossM": 1591.0,
+          "highestPointM": 2644.0,
+          "lowestPointM": 1144.0,
+          "startLat": 46.86092,
+          "startLon": 10.011129,
+          "liftStation": "Klosters 缆车站",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "四个高山湖",
+            "克洛斯特斯侧的经典线",
+            "比达沃斯侧安静"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/8debbfd.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/8debbfd.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/4-lake-hike-klosters",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diavolezza",
+      "nameZh": "迪亚沃莱扎",
+      "nameLocal": "Diavolezza (Corvatsch-Diavolezza-Lagalb)",
+      "townZh": "伯尔尼纳山口",
+      "townLocal": "Bernina Pass",
+      "canton": "Graubünden",
+      "lat": 46.41209,
+      "lon": 9.96519,
+      "altBaseM": 2093,
+      "altTopM": 2978,
+      "official": {
+        "siteUrl": "https://www.corvatsch-diavolezza.ch/berge/diavolezza",
+        "weatherUrl": "https://www.corvatsch-diavolezza.ch/aktuelles/wetter",
+        "liftsUrl": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten",
+        "weatherParseable": true
+      },
+      "accessZh": "伯尔尼纳快车（Bernina Express）在 Diavolezza 站停靠，出站即缆车山谷站；自驾走伯尔尼纳山口公路。",
+      "bestMonths": [
+        7,
+        8,
+        9
+      ],
+      "tags": [
+        "冰川",
+        "高海拔",
+        "火车直达",
+        "观景台"
+      ],
+      "introZh": "2978 米的观景平台正对 Piz Bernina 与 Pers 冰川，是恩加丁最容易抵达的高山冰川观景点，缆车站出来即是景。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "diavolezza-sass-queder",
+          "resortId": "diavolezza",
+          "nameZh": "迪亚沃莱扎 - 萨斯奎德",
+          "nameEn": "Diavolezza - Sass Queder",
+          "url": "https://www.graubuenden.ch/en/tours/diavolezza-sass-queder",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 1.5,
+          "durationHours": 0.58,
+          "elevationGainM": 123.0,
+          "elevationLossM": 123.0,
+          "highestPointM": 3066.0,
+          "lowestPointM": 2958.0,
+          "startLat": 46.411908,
+          "startLon": 9.965062,
+          "liftStation": "Diavolezza 缆车",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "1.5 公里的超短观景路线",
+            "3066 米观景台",
+            "适合转车等待的碎片时间"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/08bf8de.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/08bf8de.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/diavolezza-sass-queder",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "diavolezza-munt-pers",
+          "resortId": "diavolezza",
+          "nameZh": "迪亚沃莱扎 - 穆恩特佩尔斯",
+          "nameEn": "Diavolezza - Munt Pers",
+          "url": "https://www.graubuenden.ch/en/tours/diavolezza-munt-pers",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 3.9,
+          "durationHours": 1.58,
+          "elevationGainM": 240.0,
+          "elevationLossM": 240.0,
+          "highestPointM": 3206.0,
+          "lowestPointM": 2968.0,
+          "startLat": 46.411909,
+          "startLon": 9.965056,
+          "liftStation": "Diavolezza 缆车",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "3206 米高点",
+            "Pers 冰川近观",
+            "缆车站出发步行即达"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/73ead79.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/73ead79.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/diavolezza-munt-pers",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "diavolezza-lej-da-diavolezza",
+          "resortId": "diavolezza",
+          "nameZh": "迪亚沃莱扎湖环线",
+          "nameEn": "Diavolezza - Lej da Diavolezza",
+          "url": "https://www.graubuenden.ch/en/tours/diavolezza-lej-da-diavolezza",
+          "sac": "T2",
+          "difficultyOfficial": "Medium",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 6.2,
+          "durationHours": 2.08,
+          "elevationGainM": 32.0,
+          "elevationLossM": 932.0,
+          "highestPointM": 3002.0,
+          "lowestPointM": 2082.0,
+          "startLat": 46.41244,
+          "startLon": 9.96544,
+          "liftStation": "Diavolezza 缆车",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "932 米下降",
+            "高山湖 Lej da Diavolezza",
+            "冰川末端视角"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/58dad2a.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/58dad2a.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/diavolezza-lej-da-diavolezza",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "albula-filisur",
+      "nameZh": "阿尔布拉 - 菲利苏尔",
+      "nameLocal": "Albula / Filisur (Bergün Filisur)",
+      "townZh": "贝尔金 / 菲利苏尔",
+      "townLocal": "Bergün / Filisur",
+      "canton": "Graubünden",
+      "lat": 46.66659,
+      "lon": 9.75099,
+      "altBaseM": 1080,
+      "altTopM": 1919,
+      "official": {
+        "siteUrl": "https://www.berguen-filisur.graubuenden.ch/de",
+        "weatherUrl": "https://www.berguen-filisur.graubuenden.ch/de/wetter",
+        "liftsUrl": "https://www.berguen-filisur.graubuenden.ch/de/sportbahnen/sesselbahn-hoehe",
+        "weatherParseable": false
+      },
+      "accessZh": "库尔乘 RhB 阿尔布拉线约 1 小时到 Filisur 或 Bergün，伯尔尼纳快车与冰川快车均经此。",
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "世界遗产铁路",
+        "高架桥",
+        "峡谷",
+        "低海拔"
+      ],
+      "introZh": "阿尔布拉铁路（UNESCO 世界遗产）的心脏地带，兰德瓦瑟高架桥与维森纳高架桥都在这一带，看火车穿山比徒步本身更出名。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "preda-palpuogna-lake-lai-da-palpuogna",
+          "resortId": "albula-filisur",
+          "nameZh": "普雷达 - 帕尔普奥尼亚湖",
+          "nameEn": "Preda - Palpuogna Lake / Lai da Palpuogna",
+          "url": "https://www.graubuenden.ch/en/tours/preda-palpuogna-lake-lai-da-palpuogna",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 2,
+          "fitness": 2,
+          "distanceKm": 1.7,
+          "durationHours": 0.67,
+          "elevationGainM": 142.0,
+          "elevationLossM": 11.0,
+          "highestPointM": 1919.0,
+          "lowestPointM": 1778.0,
+          "startLat": 46.588621,
+          "startLon": 9.776509,
+          "liftStation": null,
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "1919 米的高山湖",
+            "一小时内的短途",
+            "普雷达火车站旁"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/1925942.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/1925942.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/preda-palpuogna-lake-lai-da-palpuogna",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "wiesner-viaduct-filisur",
+          "resortId": "albula-filisur",
+          "nameZh": "维森纳高架桥 - 菲利苏尔",
+          "nameEn": "Wiesner Viaduct - Filisur",
+          "url": "https://www.graubuenden.ch/en/tours/wiesner-viaduct-filisur",
+          "sac": "T1",
+          "difficultyOfficial": "Simple",
+          "technique": 0,
+          "fitness": 0,
+          "distanceKm": 5.2,
+          "durationHours": 1.25,
+          "elevationGainM": 100.0,
+          "elevationLossM": 211.0,
+          "highestPointM": 1250.0,
+          "lowestPointM": 1066.0,
+          "startLat": 46.695877,
+          "startLon": 9.716962,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "阿尔布拉铁路地标高架桥",
+            "看火车穿行",
+            "短途低难度"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/e74f38f.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/e74f38f.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/wiesner-viaduct-filisur",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        },
+        {
+          "id": "schmelzboden-zugenschlucht-filisur",
+          "resortId": "albula-filisur",
+          "nameZh": "施梅尔茨博登 - 楚根峡谷 - 菲利苏尔",
+          "nameEn": "Schmelzboden – Zügenschlucht - Filisur",
+          "url": "https://www.graubuenden.ch/en/tours/schmelzboden-zugenschlucht-filisur",
+          "sac": "T2",
+          "difficultyOfficial": null,
+          "technique": 0,
+          "fitness": 0,
+          "distanceKm": 9.1,
+          "durationHours": 2.25,
+          "elevationGainM": 277.0,
+          "elevationLossM": 545.0,
+          "highestPointM": 1363.0,
+          "lowestPointM": 1077.0,
+          "startLat": 46.715275,
+          "startLon": 9.759511,
+          "liftStation": null,
+          "bestMonths": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "楚根峡谷",
+            "铁路与峡谷同框",
+            "春季融雪时水量大"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/598595c.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/598595c.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/schmelzboden-zugenschlucht-filisur",
+            "fetchedAt": "2026-10-16T20:24:23+0200"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arosa",
+      "nameZh": "阿罗萨",
+      "nameLocal": "Arosa (Arosa Lenzerheide Bergbahnen)",
+      "townZh": "阿罗萨",
+      "townLocal": "Arosa",
+      "canton": "Graubünden",
+      "lat": 46.76334,
+      "lon": 9.6403,
+      "altBaseM": 1739,
+      "altTopM": 2653,
+      "official": {
+        "siteUrl": "https://arosalenzerheide.swiss/de/Arosa",
+        "weatherUrl": "https://arosalenzerheide.swiss/de/Arosa/Aktuell/Wetter",
+        "liftsUrl": "https://arosalenzerheide.swiss/de/Skigebiet/Bergbahnen/Betriebszeiten",
+        "weatherParseable": true
+      },
+      "accessZh": "库尔乘 RhB 齿轨火车约 1 小时直达阿罗萨（Arosa Bahn），终点站即镇中心。",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tags": [
+        "高山湖",
+        "秋季配色",
+        "家庭友好",
+        "火车直达"
+      ],
+      "introZh": "海拔 1739 米的高山谷地，三湖路线与阿尔普利湖是秋季落叶松变色时的经典路线，镇内步行即可接驳缆车。",
+      "trailCount": 3,
+      "trails": [
+        {
+          "id": "autumn-hike-arosa-three-lakes-route",
+          "resortId": "arosa",
+          "nameZh": "阿罗萨三湖秋季徒步",
+          "nameEn": "Autumn hike Arosa - Three Lakes route",
+          "url": "https://www.graubuenden.ch/en/tours/autumn-hike-arosa-three-lakes-route",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 5,
+          "distanceKm": 12.6,
+          "durationHours": 5.5,
+          "elevationGainM": 1246.0,
+          "elevationLossM": 490.0,
+          "highestPointM": 2615.0,
+          "lowestPointM": 1731.0,
+          "startLat": 46.78374,
+          "startLon": 9.679312,
+          "liftStation": "Arosa 缆车站",
+          "bestMonths": [
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "秋季落叶松变色",
+            "三个高山湖",
+            "阿罗萨招牌路线"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/59255bb.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/59255bb.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/autumn-hike-arosa-three-lakes-route",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "arosa-ramozhutte-alplisee-arosa",
+          "resortId": "arosa",
+          "nameZh": "阿罗萨 - 拉莫兹小屋 - 阿尔普利湖环线",
+          "nameEn": "Arosa - Ramozhütte - Älplisee - Arosa",
+          "url": "https://www.graubuenden.ch/en/tours/arosa-ramozhutte-alplisee-arosa",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 6,
+          "distanceKm": 18.2,
+          "durationHours": 7.0,
+          "elevationGainM": 1156.0,
+          "elevationLossM": 1156.0,
+          "highestPointM": 2743.0,
+          "lowestPointM": 1617.0,
+          "startLat": 46.778823,
+          "startLon": 9.683787,
+          "liftStation": "Arosa 缆车站",
+          "bestMonths": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "highlightsZh": [
+            "阿尔普利湖倒影",
+            "拉莫兹小屋可补给",
+            "环线不重复"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/b883535.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/b883535.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/arosa-ramozhutte-alplisee-arosa",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        },
+        {
+          "id": "5401-lenzerheide-arosa-central-grisons-panorama-trail-stage-1",
+          "resortId": "arosa",
+          "nameZh": "中格劳宾登全景步道第 1 段（伦策海德 - 阿罗萨）",
+          "nameEn": "54.01 Lenzerheide - Arosa, Central Grisons Panorama Trail Stage 1",
+          "url": "https://www.graubuenden.ch/en/tours/5401-lenzerheide-arosa-central-grisons-panorama-trail-stage-1",
+          "sac": "T3",
+          "difficultyOfficial": "Difficult",
+          "technique": 2,
+          "fitness": 6,
+          "distanceKm": 20.3,
+          "durationHours": 8.5,
+          "elevationGainM": 1417.0,
+          "elevationLossM": 1153.0,
+          "highestPointM": 2856.0,
+          "lowestPointM": 1474.0,
+          "startLat": 46.727446,
+          "startLon": 9.557789,
+          "liftStation": "Lenzerheide / Arosa 缆车站",
+          "bestMonths": [
+            7,
+            8,
+            9
+          ],
+          "highlightsZh": [
+            "跨谷经典段",
+            "可接 Urdenbahn 缆车",
+            "中格劳宾登全景"
+          ],
+          "note": null,
+          "gpx": "https://media-v2.discover.swiss/tourfiles/c4f139b.gpx",
+          "kml": "https://media-v2.discover.swiss/tourfiles/c4f139b.kml",
+          "status": null,
+          "source": {
+            "url": "https://www.graubuenden.ch/en/tours/5401-lenzerheide-arosa-central-grisons-panorama-trail-stage-1",
+            "fetchedAt": "2026-10-16T20:24:22+0200"
+          }
+        }
+      ]
+    }
+  ]
+}

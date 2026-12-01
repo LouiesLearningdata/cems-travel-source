@@ -1,0 +1,47 @@
+{
+  "name": "wondertravel-agent-server",
+  "version": "1.0.0",
+  "description": "WonderTravel（漫途）AI Agent 服务（pi-mono + LKEAP）：攻略解析 / 行程大纲生成 / 对话微调 / 全局助手 / 天气与图片工具",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "CEMS_PGLITE_PATH=${CEMS_PGLITE_PATH:-$PWD/node_modules/@electric-sql/pglite/dist/index.js} node --import ./node_modules/tsx/dist/loader.mjs --test --test-timeout=240000 tests/*.test.ts",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "smoke": "tsx scripts/smoke.ts",
+    "smoke:yuanbao": "tsx scripts/test-yuanbao.ts",
+    "smoke:yuanbao-travel": "tsx scripts/test-yuanbao-travel.ts",
+    "smoke:travel-crosscheck": "tsx scripts/test-travel-crosscheck.ts",
+    "smoke:travel-research": "tsx scripts/test-travel-research.ts",
+    "smoke:agent-models": "tsx scripts/check-agent-models.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev:test": "node --import ./node_modules/tsx/dist/loader.mjs scripts/local-test.ts",
+    "dev:test:stop": "node --import ./node_modules/tsx/dist/loader.mjs scripts/local-test.ts --stop",
+    "dev:local": "node --import ./node_modules/tsx/dist/loader.mjs local-preview/launcher.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "0.85.1",
+    "cors": "2.8.5",
+    "dotenv": "16.4.5",
+    "express": "4.21.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.16",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/cors": "2.8.17",
+    "@types/express": "4.17.21",
+    "@types/node": "20.14.0",
+    "tsx": "4.19.0",
+    "typescript": "5.5.4"
+  },
+  "overrides": {
+    "@modelcontextprotocol/sdk": {
+      "zod": "$zod"
+    }
+  }
+}

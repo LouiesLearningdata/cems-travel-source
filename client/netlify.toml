@@ -1,0 +1,50 @@
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# 地理编码：由 Netlify Function 代理 Google（云托管容器访问不到 Google）
+# 注意：具体规则必须排在下面的 SPA 通配规则之前
+[[redirects]]
+  from = "/api/geo/search"
+  to = "/.netlify/functions/geo"
+  status = 200
+
+# 行政区边界（地区板块）：geoBoundaries 也在境外，同样由 Netlify Function 代理
+[[redirects]]
+  from = "/api/geo/boundary"
+  to = "/.netlify/functions/boundary"
+  status = 200
+
+# 周边 POI 搜索 / POI 详情 / POI 照片：同城代理 Google Places（同上，容器访问不到 Google）
+# 注意：action 放在 query 里，避免不同 Netlify 版本的 query 合并行为差异
+[[redirects]]
+  from = "/api/places"
+  to = "/.netlify/functions/places"
+  status = 200
+
+# 瑞士山区天气：官方天气页在境外，由 Netlify Function 代理抓取（抓不到时内部降级 Open-Meteo）
+[[redirects]]
+  from = "/api/mountain/weather"
+  to = "/.netlify/functions/mountain-weather"
+  status = 200
+
+# 每日路线天气：坐标查询，避免把旅行偏好当作地名
+[[redirects]]
+  from = "/api/route-weather"
+  to = "/.netlify/functions/route-weather"
+  status = 200
+
+[[redirects]]
+  from = "/api/directions"
+  to = "/.netlify/functions/directions"
+  status = 200
+
+# SPA 路由：刷新子路由不 404
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

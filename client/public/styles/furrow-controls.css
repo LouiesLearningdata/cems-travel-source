@@ -1,0 +1,128 @@
+/* Hallmark · component: action button · genre: modern-minimal · theme: Furrow (by request) · states: 8 · contrast: checked light/dark · v2.0.0 */
+/* Critique: retain Dispatch layout and body face; use moulded keys and request-derived feedback. Copy: verbatim. No route, media control or menu changed. */
+:root {
+  --control-paper: var(--tt-surface, #FFFDF8);
+  --control-page: var(--tt-bg, #FAF8F1);
+  --control-ink: #20231E;
+  --control-text: var(--tt-ink, #16284B);
+  --control-muted: var(--tt-text-secondary, #5C677B);
+  --control-white: #FFFFFF;
+  --control-rule: #C9CCC5;
+  --control-secondary: #FFFFFF;
+  --control-secondary-hover: #F0EFE9;
+  --control-accent: oklch(70% .19 40);
+  --control-accent-hover: oklch(66% .19 40);
+  --control-accent-border: color-mix(in oklab, var(--control-accent) 78%, var(--control-ink));
+  --control-focus: #742A0E;
+  --control-lit: rgb(255 255 255 / .56);
+  --control-shade: rgb(32 35 30 / .17);
+  --control-clear: transparent;
+  --control-error: #A4382B;
+  --control-error-soft: #FFF2EC;
+  --control-success: #2A6647;
+  --control-success-soft: #EFF7F0;
+  --control-font: var(--tt-font-sans, ui-sans-serif, system-ui, sans-serif);
+  --control-radius: 6px;
+  --control-height: 48px;
+  --control-padding: 18px;
+  --control-gap: 9px;
+  --control-label-size: 13px;
+  --control-micro: 120ms;
+  --control-short: 220ms;
+  --control-ease: cubic-bezier(.2,.7,.25,1);
+  --control-edge: inset 0 1px 0 var(--control-lit), inset 0 -2px 0 var(--control-shade);
+}
+:root[data-theme='dark'] {
+  --control-page: var(--tt-bg, #141F2D);
+  --control-paper: var(--tt-surface, #1B293B);
+  --control-text: var(--tt-ink, #E7EDF5);
+  --control-muted: var(--tt-text-secondary, #B2BED0);
+  --control-rule: #677689;
+  --control-secondary: #25364A;
+  --control-secondary-hover: #30445B;
+  --control-accent: oklch(70% .19 40);
+  --control-accent-hover: oklch(74% .17 40);
+  --control-accent-border: color-mix(in oklab, var(--control-accent) 78%, var(--control-ink));
+  --control-focus: #FFD2B2;
+  --control-lit: rgb(255 255 255 / .18);
+  --control-shade: rgb(0 0 0 / .35);
+  --control-error: #FFAB98;
+  --control-error-soft: #4B302F;
+  --control-success: #A5D8B7;
+  --control-success-soft: #203E35;
+}
+html, body { overflow-x: clip; }
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)) {
+  box-sizing: border-box;
+  display: var(--control-display, inline-flex);
+  align-items: center;
+  justify-content: center;
+  gap: var(--control-gap);
+  min-height: var(--control-height);
+  height: auto;
+  min-width: 48px;
+  max-width: 100%;
+  padding: 12px var(--control-padding);
+  border: 1px solid var(--control-rule);
+  border-radius: var(--control-radius);
+  background: var(--control-secondary);
+  color: var(--control-text);
+  box-shadow: var(--control-edge);
+  font: 600 var(--control-label-size)/1.45 var(--control-font);
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transform: none;
+  transition: background-color var(--control-short) var(--control-ease), transform var(--control-micro) var(--control-ease);
+  -webkit-tap-highlight-color: var(--control-clear);
+}
+html body :is(.action-button[data-variant='primary'], .new-trip, .companion-primary, .team-page .btn.primary, .travel-page .btn.primary, .travel-page .btn.gold, .btn-primary, .btn-save, .btn-publish, .tp-btn-primary, .editorial-button:not(.secondary), .test-login button, .el-button--primary:not(.is-text):not(.is-link):not(.is-circle)) {
+  background: var(--control-accent);
+  color: var(--control-ink);
+  border-color: var(--control-accent-border);
+}
+html body :is(.action-button[data-variant='danger'], .travel-page .btn.danger, .el-button--danger:not(.is-text):not(.is-link):not(.is-circle)) {
+  color: var(--control-error);
+  border-color: var(--control-error);
+  background: var(--control-error-soft);
+}
+@media (hover: hover) {
+  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:hover, .is-hover) { background: var(--control-secondary-hover); }
+  html body :is(.action-button[data-variant='primary'], .new-trip, .companion-primary, .team-page .btn.primary, .travel-page .btn.primary, .travel-page .btn.gold, .btn-primary, .btn-save, .btn-publish, .tp-btn-primary, .editorial-button:not(.secondary), .test-login button, .el-button--primary:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:hover, .is-hover) { background: var(--control-accent-hover); }
+}
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:focus-visible, .is-focus) {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 3px;
+  box-shadow: var(--control-edge), 0 0 0 1px var(--control-ink);
+}
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:active, .is-active) { transform: translateY(1px); }
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:disabled, [aria-disabled='true']),
+html body fieldset:disabled .action-button { opacity: .55; cursor: not-allowed; transform: none; }
+html body .action-button[aria-busy='true'][data-state='loading']:disabled:not([aria-disabled='true']) { opacity: 1; cursor: progress; }
+html body .action-button.action-button[data-state='error']:not([aria-disabled='true']) { border-color: var(--control-error); box-shadow: var(--control-edge), inset 3px 0 0 var(--control-error); }
+html body .action-button.action-button[data-state='success']:not([aria-disabled='true']) { border-color: var(--control-success); box-shadow: var(--control-edge), inset 3px 0 0 var(--control-success); }
+.action-button__signal { display: inline-flex; width: 17px; height: 17px; flex: 0 0 17px; align-items: center; justify-content: center; }
+.action-button__signal svg { display: block; width: 17px; height: 17px; }
+.action-button__content { display: grid; min-width: 0; flex: 0 1 auto; }
+.action-button__original, .action-button__progress { grid-area: 1 / 1; }
+.action-button__original { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.action-button__original > svg { display: inline-block; vertical-align: middle; margin-inline-end: var(--control-gap); }
+.action-button__progress::after { content: attr(data-busy-label); visibility: hidden; pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.action-button.is-loading .action-button__original { opacity: 0; }
+.action-button.is-loading .action-button__progress::after { visibility: visible; }
+.action-button__spinner { animation: control-turn 800ms linear infinite; }
+@keyframes control-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)) { transition: none; }
+  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:active, .is-active) { transform: none; }
+  .action-button__spinner { animation: none; }
+}
+
+/* Forced states remain inspectable on touch-only preview devices. */
+html body .action-button.is-hover:not(:disabled):not([aria-disabled='true']) { background: var(--control-secondary-hover); }
+html body .action-button.is-hover[data-variant='primary']:not(:disabled):not([aria-disabled='true']) { background: var(--control-accent-hover); }
+
+@media (max-width: 760px) { html body .new-trip { --control-display: none; } }

@@ -1,0 +1,28 @@
+{
+ "places": 655,
+ "places_no_coord": 0,
+ "places_approx": 0,
+ "places_low": 635,
+ "festivals": 545,
+ "festivals_no_coord": 0,
+ "countries": 116,
+ "dataset_countries_not_mapped": [],
+ "no_coord_sample": [],
+ "low_sample": [
+  "不丹|布姆唐|布姆唐 Bumthang",
+  "不丹|帕罗|帕罗与虎穴寺 Paro & Tiger's Nest",
+  "不丹|廷布|廷布与普纳卡 Thimphu & Punakha",
+  "中国|上海|上海 Shanghai",
+  "中国|丽江|云南（丽江、大理、香格里拉） Yunnan",
+  "中国|北京|北京 Beijing",
+  "中国|北京|故宫与长城 Forbidden City & Great Wall",
+  "中国|台北|台北（中国台湾地区） Taipei, China",
+  "中国|哈尔滨|哈尔滨 Harbin",
+  "中国|张家界|张家界 Zhangjiajie",
+  "中国|成都|成都 Chengdu",
+  "中国|拉萨|拉萨与西藏 Lhasa & Tibet",
+  "中国|敦煌|丝绸之路与敦煌 Dunhuang & Silk Road",
+  "中国|杭州|杭州 Hangzhou",
+  "中国|澳门|澳门（中国澳门） Macao, China"
+ ]
+}

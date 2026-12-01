@@ -1,0 +1,3938 @@
+[
+  {
+    "id": "ch-gornergrat",
+    "destination": "swiss",
+    "name": "戈尔内格拉特",
+    "localName": "Gornergrat",
+    "region": "瓦莱州",
+    "base": "采尔马特",
+    "description": "乘山地铁路登高，观赏马特洪峰、周围群峰和戈尔内冰川。",
+    "tags": [
+      "山景",
+      "冰川",
+      "景观铁路",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 45.98333333,
+    "longitude": 7.78472222,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Gornergrat Bahn",
+      "url": "https://www.gornergrat.ch/en/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Gornergrat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Gornergrat.jpg",
+      "author": "Johnw",
+      "license": "Public domain"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-matterhorn-glacier-paradise",
+    "destination": "swiss",
+    "name": "马特洪峰冰川天堂",
+    "localName": "Matterhorn Glacier Paradise",
+    "region": "瓦莱州",
+    "base": "采尔马特",
+    "description": "通过缆车进入高山冰雪景观，体验山顶观景及冰川主题设施。",
+    "tags": [
+      "高山",
+      "冰雪",
+      "缆车",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 45.93833333,
+    "longitude": 7.72972222,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Zermatt Bergbahnen",
+      "url": "https://www.matterhornparadise.ch/en/experience/peaks/matterhorn-glacier-paradise",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/KleinMatterhorn_edit.jpg/960px-KleinMatterhorn_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:KleinMatterhorn_edit.jpg",
+      "author": "KleinMatterhorn.jpg: Cable1\nderivative work: Papa Lima Whiskey 2 (talk)",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-sunnegga",
+    "destination": "swiss",
+    "name": "苏内加",
+    "localName": "Sunnegga",
+    "region": "瓦莱州",
+    "base": "采尔马特",
+    "description": "在马特洪峰景观下选择高山观景、步道和 Leisee 周边体验。",
+    "tags": [
+      "山景",
+      "湖泊",
+      "步道",
+      "亲子资料可补"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": null,
+    "longitude": null,
+    "coordinateStatus": "missing",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Zermatt Bergbahnen",
+      "url": "https://www.matterhornparadise.ch/en/experience/peaks/sunnegga",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": null,
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片",
+      "坐标"
+    ]
+  },
+  {
+    "id": "ch-jungfraujoch",
+    "destination": "swiss",
+    "name": "少女峰山坳",
+    "localName": "Jungfraujoch – Top of Europe",
+    "region": "伯尔尼高地",
+    "base": "因特拉肯",
+    "description": "乘山地交通前往高山冰雪景观区，观看阿莱奇冰川及周围山峰。",
+    "tags": [
+      "高山",
+      "冰川",
+      "景观铁路",
+      "冰雪"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.54722222,
+    "longitude": 7.98055556,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Jungfrau Railways",
+      "url": "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Sphinx_et_Jungfrau_-_img_06980.jpg/960px-Sphinx_et_Jungfrau_-_img_06980.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Sphinx_et_Jungfrau_-_img_06980.jpg",
+      "author": "Pmau",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-grindelwald-first",
+    "destination": "swiss",
+    "name": "格林德瓦 First",
+    "localName": "Grindelwald-First",
+    "region": "少女峰地区",
+    "base": "格林德瓦",
+    "description": "在 First 山区结合悬崖步道、高山全景及按条件选择的户外活动。",
+    "tags": [
+      "山景",
+      "缆车",
+      "观景",
+      "户外活动"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.66055556,
+    "longitude": 8.05361111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Jungfrau Railways",
+      "url": "https://www.jungfrau.ch/en-gb/grindelwaldfirst/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Grindelwald_First.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Grindelwald_First.jpg",
+      "author": "Roland Zumbühl",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-harder-kulm",
+    "destination": "swiss",
+    "name": "哈德昆",
+    "localName": "Harder Kulm",
+    "region": "伯尔尼高地",
+    "base": "因特拉肯",
+    "description": "乘缆索铁路到观景区，俯瞰图恩湖、布里恩茨湖和少女峰地区群山。",
+    "tags": [
+      "双湖",
+      "山景",
+      "缆索铁路",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.7,
+    "longitude": 7.85,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Jungfrau Railways",
+      "url": "https://www.jungfrau.ch/en-gb/harder-kulm/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/14_Harder_Kulm_Lac_Thoune_Photo_by_Giles_Laurent.jpg/960px-14_Harder_Kulm_Lac_Thoune_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:14_Harder_Kulm_Lac_Thoune_Photo_by_Giles_Laurent.jpg",
+      "author": "Giles Laurent",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-schynige-platte",
+    "destination": "swiss",
+    "name": "施尼格普拉特",
+    "localName": "Schynige Platte",
+    "region": "少女峰地区",
+    "base": "维尔德斯维尔",
+    "description": "以怀旧山地铁路、高山植物园和山湖景观认识伯尔尼高地。",
+    "tags": [
+      "景观铁路",
+      "高山植物",
+      "山景",
+      "传统文化"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.65611111,
+    "longitude": 7.90694444,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Jungfrau Railways",
+      "url": "https://www.jungfrau.ch/en-gb/schynige-platte/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Schynige_Platte.jpg/960px-Schynige_Platte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Schynige_Platte.jpg",
+      "author": "Audrius Meskauskas (Audriusa)",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-lauterbrunnen-valley-walk",
+    "destination": "swiss",
+    "name": "劳特布龙嫩山谷漫步",
+    "localName": "Lauterbrunnental",
+    "region": "少女峰地区",
+    "base": "劳特布龙嫩",
+    "description": "在山谷村落及瀑布景观间漫步，认识山谷与周围高山的关系。",
+    "tags": [
+      "山谷",
+      "瀑布",
+      "村落",
+      "步行"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.595,
+    "longitude": 7.90745,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Switzerland Tourism：Lauterbrunnen",
+      "url": "https://www.myswitzerland.com/en-gb/destinations/lauterbrunnen/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/1_lauterbrunnen_valley_wengen_2022.jpg/960px-1_lauterbrunnen_valley_wengen_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:1_lauterbrunnen_valley_wengen_2022.jpg",
+      "author": "Chensiyuan",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-truemmelbach-falls",
+    "destination": "swiss",
+    "name": "特吕默尔巴赫瀑布",
+    "localName": "Trümmelbachfälle",
+    "region": "少女峰地区",
+    "base": "劳特布龙嫩",
+    "description": "通过山体内部的步道和观景平台观察冰川融水形成的瀑布。",
+    "tags": [
+      "瀑布",
+      "岩洞",
+      "冰川水",
+      "步行"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.56906944,
+    "longitude": 7.91498333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Switzerland Tourism",
+      "url": "https://www.myswitzerland.com/en-us/experiences/truemmelbach-falls/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Trummelbach.JPG/960px-Trummelbach.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Trummelbach.JPG",
+      "author": "Rafael.corvalan",
+      "license": "CC BY 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-schilthorn-piz-gloria",
+    "destination": "swiss",
+    "name": "雪朗峰",
+    "localName": "Schilthorn – Piz Gloria",
+    "region": "少女峰地区",
+    "base": "米伦",
+    "description": "登上雪朗峰观赏高山全景，并了解 Piz Gloria 的邦德电影关联。",
+    "tags": [
+      "山景",
+      "缆车",
+      "电影文化",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.55722222,
+    "longitude": 7.83527778,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Schilthorn Cableway",
+      "url": "https://schilthorn.ch/en/Info/Piz_Gloria_2970_m_._9744_ft",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Schilthorn_with_Bernese_Alps%2C_2012_August.jpg/960px-Schilthorn_with_Bernese_Alps%2C_2012_August.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Schilthorn_with_Bernese_Alps,_2012_August.jpg",
+      "author": "Ximonic (Simo Räsänen)",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-lake-brienz-cruise",
+    "destination": "swiss",
+    "name": "布里恩茨湖游船",
+    "localName": "Brienzersee cruise",
+    "region": "伯尔尼高地",
+    "base": "因特拉肯",
+    "description": "从湖上观看伯尔尼高地山景及沿湖村落，按所选航线组织停靠。",
+    "tags": [
+      "湖泊",
+      "游船",
+      "村落",
+      "山景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.71666667,
+    "longitude": 7.96666667,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Lake Brienz 旅游官方门户",
+      "url": "https://www.brienzersee.ch/en/experiences/lakes-waterfalls/lake-brienz/cruises-on-lake-brienz",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Aerial_image_of_Lake_Brienz_%28view_from_the_southwest%29.jpg/960px-Aerial_image_of_Lake_Brienz_%28view_from_the_southwest%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Brienz_(view_from_the_southwest).jpg",
+      "author": "Carsten Steger",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-oeschinensee",
+    "destination": "swiss",
+    "name": "厄希嫩湖",
+    "localName": "Oeschinensee",
+    "region": "伯尔尼高地",
+    "base": "坎德施泰格",
+    "description": "以前往湖岸的步行及湖边景观为核心，选择适合用户能力的游览版本。",
+    "tags": [
+      "高山湖",
+      "步道",
+      "山景",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.49833333,
+    "longitude": 7.72694444,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Oeschinensee 官方运营方",
+      "url": "https://www.oeschinensee.ch/en/sommer/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/20190725_Oeschinensee-Panorama%2C_Kandersteg_%2806540-42_stitch%29.jpg/960px-20190725_Oeschinensee-Panorama%2C_Kandersteg_%2806540-42_stitch%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:20190725_Oeschinensee-Panorama,_Kandersteg_(06540-42_stitch).jpg",
+      "author": "Günter Seggebäing, Coesfeld",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-lucerne-chapel-bridge-walk",
+    "destination": "swiss",
+    "name": "卢塞恩卡佩尔桥及老城漫步",
+    "localName": "Kapellbrücke & Altstadt Luzern",
+    "region": "卢塞恩",
+    "base": "卢塞恩",
+    "description": "以卡佩尔桥与水塔为核心，在罗伊斯河两岸认识卢塞恩的历史街景。",
+    "tags": [
+      "历史建筑",
+      "城市步行",
+      "河岸",
+      "摄影"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 47.05166667,
+    "longitude": 8.3075,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Lucerne Tourism：Chapel Bridge",
+      "url": "https://www.luzern.com/en/poi/chapel-bridge",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Kapellbruecke.JPG/960px-Kapellbruecke.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Kapellbruecke.JPG",
+      "author": "Simon Koopmann",
+      "license": "CC BY-SA 2.5"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-pilatus",
+    "destination": "swiss",
+    "name": "皮拉图斯山",
+    "localName": "Pilatus",
+    "region": "中瑞士",
+    "base": "卢塞恩",
+    "description": "结合登山交通与山顶观景，体验卢塞恩周边的阿尔卑斯山景。",
+    "tags": [
+      "山景",
+      "齿轨铁路",
+      "缆车",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.97388889,
+    "longitude": 8.24111111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Pilatus-Bahnen",
+      "url": "https://pilatus.ch/en",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Luzern_-_Mount_Pilatus_-_March_2019_%2801%29.jpg/960px-Luzern_-_Mount_Pilatus_-_March_2019_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Luzern_-_Mount_Pilatus_-_March_2019_(01).jpg",
+      "author": "Liridon",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-rigi",
+    "destination": "swiss",
+    "name": "瑞吉山",
+    "localName": "Rigi",
+    "region": "中瑞士",
+    "base": "卢塞恩",
+    "description": "通过山地铁路和步道观赏中瑞士的山湖景观。",
+    "tags": [
+      "山景",
+      "景观铁路",
+      "步道",
+      "湖景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 47.05666667,
+    "longitude": 8.48555556,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Rigi 官方",
+      "url": "https://www.rigi.ch/en",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Lauerzersee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Lauerzersee.jpg",
+      "author": "Roland Zumbühl",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-titlis",
+    "destination": "swiss",
+    "name": "铁力士山",
+    "localName": "Titlis",
+    "region": "中瑞士",
+    "base": "英格堡",
+    "description": "通过旋转缆车进入高山冰川景观，按条件选择冰洞及悬索桥等项目。",
+    "tags": [
+      "高山",
+      "冰川",
+      "缆车",
+      "冰雪"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.7725,
+    "longitude": 8.43722222,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "TITLIS Cableways",
+      "url": "https://www.titlis.ch/en",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Titlis_W.jpg/960px-Titlis_W.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Titlis_W.jpg",
+      "author": "CARLO FEDELE BARRI",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-lake-lucerne-cruise",
+    "destination": "swiss",
+    "name": "卢塞恩湖游船",
+    "localName": "Vierwaldstättersee cruise",
+    "region": "中瑞士",
+    "base": "卢塞恩",
+    "description": "从湖上观赏卢塞恩及周围群山，结合所选航线安排沿湖停靠。",
+    "tags": [
+      "湖泊",
+      "游船",
+      "山景",
+      "城市周边"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 47.0194,
+    "longitude": 8.4011,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Lake Lucerne Navigation Company",
+      "url": "https://www.lakelucerne.ch/en/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Vierwaldstaettersee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Vierwaldstaettersee.jpg",
+      "author": "Ttrainer",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-swiss-museum-of-transport",
+    "destination": "swiss",
+    "name": "瑞士交通博物馆",
+    "localName": "Verkehrshaus der Schweiz",
+    "region": "卢塞恩",
+    "base": "卢塞恩",
+    "description": "通过交通工具、技术与互动展览了解瑞士的交通和流动历史。",
+    "tags": [
+      "博物馆",
+      "交通文化",
+      "互动",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 47.05277778,
+    "longitude": 8.33583333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "Swiss Museum of Transport",
+      "url": "https://www.verkehrshaus.ch/en/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Logo_Verkehrshaus_pos_WEB_rgb.svg/960px-Logo_Verkehrshaus_pos_WEB_rgb.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Logo_Verkehrshaus_pos_WEB_rgb.svg",
+      "author": "Verkehrshaus der Schweiz",
+      "license": "Public domain"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-zurich-old-town-walk",
+    "destination": "swiss",
+    "name": "苏黎世老城漫步",
+    "localName": "Altstadt Zürich",
+    "region": "苏黎世",
+    "base": "苏黎世",
+    "description": "沿利马特河两岸的老城街巷，认识行会建筑、教堂和历史广场。",
+    "tags": [
+      "老城",
+      "历史建筑",
+      "城市步行",
+      "河岸"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 47.37,
+    "longitude": 8.542,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Zürich Tourism",
+      "url": "https://www.zuerich.com/en/sightseeing-activities/places-to-visit/zurichs-old-town",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Karte_Z%C3%BCrcher_Stadtkreis_1.png/960px-Karte_Z%C3%BCrcher_Stadtkreis_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Karte_Z%C3%BCrcher_Stadtkreis_1.png",
+      "author": "Tschubby ",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-uetliberg",
+    "destination": "swiss",
+    "name": "于特利山",
+    "localName": "Uetliberg",
+    "region": "苏黎世周边",
+    "base": "苏黎世",
+    "description": "登上苏黎世近郊山地，观看城市、苏黎世湖与远处群山。",
+    "tags": [
+      "近郊",
+      "山景",
+      "城市全景",
+      "步行"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 47.34944444,
+    "longitude": 8.49138889,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Zürich Tourism",
+      "url": "https://www.zuerich.com/en/visit/nature/uetliberg-zurichs-very-own-mountain",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Uetliberg_-_Wollishofen_-_Z%C3%BCrichhorn_2012-09-27_16-15-12.JPG/960px-Uetliberg_-_Wollishofen_-_Z%C3%BCrichhorn_2012-09-27_16-15-12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Uetliberg_-_Wollishofen_-_Z%C3%BCrichhorn_2012-09-27_16-15-12.JPG",
+      "author": "roland zh",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-lake-zurich-cruise",
+    "destination": "swiss",
+    "name": "苏黎世湖游船",
+    "localName": "Zürichsee cruise",
+    "region": "苏黎世湖区",
+    "base": "苏黎世",
+    "description": "选择湖上航程，从水面观看城市与沿湖景观。",
+    "tags": [
+      "湖泊",
+      "游船",
+      "城市周边",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 47.2475,
+    "longitude": 8.6775,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Zürich Tourism：ZSG cruises",
+      "url": "https://www.zuerich.com/en/visit/nature/round-trips-on-the-lake-lake-zurich-navigation-company",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Pfannenstiel_-_Z%C3%BCrichsee_-_Sihltal_-_Albis_Baldern_IMG_5316.jpg/960px-Pfannenstiel_-_Z%C3%BCrichsee_-_Sihltal_-_Albis_Baldern_IMG_5316.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Pfannenstiel_-_Z%C3%BCrichsee_-_Sihltal_-_Albis_Baldern_IMG_5316.jpg",
+      "author": "Roland zh",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-lindt-home-of-chocolate",
+    "destination": "swiss",
+    "name": "瑞士莲巧克力之家",
+    "localName": "Lindt Home of Chocolate",
+    "region": "苏黎世湖区",
+    "base": "基尔希贝格",
+    "description": "在互动巧克力博物馆了解可可、瑞士巧克力历史及制作过程。",
+    "tags": [
+      "巧克力",
+      "美食文化",
+      "互动",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 47.3184,
+    "longitude": 8.551,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "Lindt Chocolate Competence Foundation",
+      "url": "https://www.lindt-home-of-chocolate.com/en/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Two_story_chocolate_fountain_in_the_lobby_of_the_Lindt_factory_in_Zurich%2C_Switzerland_%2852167915483%29.jpg/960px-Two_story_chocolate_fountain_in_the_lobby_of_the_Lindt_factory_in_Zurich%2C_Switzerland_%2852167915483%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Two_story_chocolate_fountain_in_the_lobby_of_the_Lindt_factory_in_Zurich,_Switzerland_(52167915483).jpg",
+      "author": "Brian Shamblen from Danville, CA, USA",
+      "license": "CC BY 2.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-geneva-jet-deau-walk",
+    "destination": "swiss",
+    "name": "日内瓦大喷泉及湖岸漫步",
+    "localName": "Jet d’Eau & quais",
+    "region": "日内瓦",
+    "base": "日内瓦",
+    "description": "从日内瓦湖岸欣赏城市标志大喷泉与港湾景观。",
+    "tags": [
+      "城市地标",
+      "湖泊",
+      "城市步行",
+      "摄影"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": null,
+    "longitude": null,
+    "coordinateStatus": "missing",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Geneva Tourism",
+      "url": "https://www.geneve.com/en/see-do/attractions/the-jet-deau",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": null,
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片",
+      "坐标"
+    ]
+  },
+  {
+    "id": "ch-geneva-old-town-st-pierre",
+    "destination": "swiss",
+    "name": "日内瓦老城与圣皮埃尔大教堂",
+    "localName": "Vieille-Ville & Cathédrale Saint-Pierre",
+    "region": "日内瓦",
+    "base": "日内瓦",
+    "description": "漫步历史街巷并参观大教堂，理解日内瓦的历史与宗教改革关联。",
+    "tags": [
+      "老城",
+      "教堂",
+      "历史文化",
+      "城市步行"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 46.20111111,
+    "longitude": 6.14861111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Geneva Tourism：first-visit highlights",
+      "url": "https://www.geneve.com/en/see-do/attractions/top-10-things-to-do",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/St_Pierre_Cathedral_%2846717064755%29.jpg/960px-St_Pierre_Cathedral_%2846717064755%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:St_Pierre_Cathedral_(46717064755).jpg",
+      "author": "Torbjorn Toby Jorgensen",
+      "license": "CC BY-SA 2.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-cern-science-gateway",
+    "destination": "swiss",
+    "name": "CERN 科学门户展览",
+    "localName": "CERN Science Gateway",
+    "region": "日内瓦地区",
+    "base": "日内瓦",
+    "description": "通过互动展览探索粒子物理、宇宙与 CERN 的科学工作。",
+    "tags": [
+      "科学",
+      "博物馆",
+      "互动",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": null,
+    "longitude": null,
+    "coordinateStatus": "missing",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "CERN：Exhibitions",
+      "url": "https://visit.cern/exhibitions",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": null,
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片",
+      "坐标"
+    ]
+  },
+  {
+    "id": "ch-lavaux-terraces-walk",
+    "destination": "swiss",
+    "name": "拉沃葡萄园梯田步行",
+    "localName": "Terrasses de Lavaux",
+    "region": "沃州",
+    "base": "洛桑",
+    "description": "在葡萄园梯田与村落之间步行，结合莱芒湖景理解当地葡萄种植景观。",
+    "tags": [
+      "葡萄园",
+      "文化景观",
+      "湖景",
+      "步行"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 46.49194444,
+    "longitude": 6.74611111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Switzerland Tourism：Terrasses de Lavaux",
+      "url": "https://www.myswitzerland.com/en-us/experiences/route/lavaux-vineyard-terraces-the-swiss-wine-route/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Lavaux_Switzerland.jpg/960px-Lavaux_Switzerland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Lavaux_Switzerland.jpg",
+      "author": "Lorenz Poffet",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-chillon-castle",
+    "destination": "swiss",
+    "name": "西庸城堡",
+    "localName": "Château de Chillon",
+    "region": "沃州",
+    "base": "蒙特勒",
+    "description": "参观莱芒湖畔城堡的地下空间、厅堂及历史展陈。",
+    "tags": [
+      "城堡",
+      "历史",
+      "湖岸",
+      "建筑"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 46.41416667,
+    "longitude": 6.9275,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Chillon Castle Foundation",
+      "url": "https://www.chillon.ch/en/visit/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg/960px-001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg",
+      "author": "Giles Laurent",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-rochers-de-naye",
+    "destination": "swiss",
+    "name": "罗什德内山",
+    "localName": "Rochers-de-Naye",
+    "region": "沃州",
+    "base": "蒙特勒",
+    "description": "乘齿轨铁路登高，观看莱芒湖与周围山峰的全景。",
+    "tags": [
+      "景观铁路",
+      "山景",
+      "湖景",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.43194444,
+    "longitude": 6.97616667,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "MOB：Montreux–Rochers-de-Naye",
+      "url": "https://www.mob.ch/en/stories/rochers-de-naye",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Sumspic_Rochers_de_Naye_en_hiver.JPG/960px-Sumspic_Rochers_de_Naye_en_hiver.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Sumspic_Rochers_de_Naye_en_hiver.JPG",
+      "author": "Simon LEPÊTRE",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-bern-old-town-walk",
+    "destination": "swiss",
+    "name": "伯尔尼老城漫步",
+    "localName": "Altstadt Bern",
+    "region": "伯尔尼",
+    "base": "伯尔尼",
+    "description": "穿行砂岩建筑、拱廊和历史街巷，认识阿勒河弯中的老城。",
+    "tags": [
+      "老城",
+      "历史建筑",
+      "城市步行",
+      "文化遗产"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 46.94805556,
+    "longitude": 7.45027778,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Bern Welcome",
+      "url": "https://bern.com/en/explore/tourist-attractions/attractions/bern-s-old-city",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Bern_luftaufnahme.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Bern_luftaufnahme.png",
+      "author": "de:Benutzer:Reaast",
+      "license": "Public domain"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-kunstmuseum-basel",
+    "destination": "swiss",
+    "name": "巴塞尔艺术博物馆",
+    "localName": "Kunstmuseum Basel",
+    "region": "巴塞尔",
+    "base": "巴塞尔",
+    "description": "按兴趣选择馆藏和展览，了解从古典大师到现代与当代艺术的作品。",
+    "tags": [
+      "艺术",
+      "博物馆",
+      "文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 47.55416667,
+    "longitude": 7.59416667,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "Kunstmuseum Basel",
+      "url": "https://kunstmuseumbasel.ch/en",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": null,
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片"
+    ]
+  },
+  {
+    "id": "ch-rhine-falls",
+    "destination": "swiss",
+    "name": "莱茵瀑布",
+    "localName": "Rheinfall",
+    "region": "沙夫豪森地区",
+    "base": "沙夫豪森",
+    "description": "从瀑布两岸及选定观景平台观看莱茵河瀑布景观。",
+    "tags": [
+      "瀑布",
+      "河流",
+      "观景",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 47.67722222,
+    "longitude": 8.61583333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Rheinfall 官方",
+      "url": "https://rheinfall.ch/en/inform/journey/map",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/SBB_RABe_514_DTZ_Rheinfall.jpg/960px-SBB_RABe_514_DTZ_Rheinfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:SBB_RABe_514_DTZ_Rheinfall.jpg",
+      "author": "Kabelleger / David Gubler",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-st-gallen-abbey-library",
+    "destination": "swiss",
+    "name": "圣加仑修道院图书馆与展览",
+    "localName": "Stiftsbibliothek & Stiftsbezirk St.Gallen",
+    "region": "圣加仑",
+    "base": "圣加仑",
+    "description": "参观修道院图书馆及相关展览，了解当地的书籍与修道院文化。",
+    "tags": [
+      "图书馆",
+      "历史",
+      "文化遗产",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 47.4228,
+    "longitude": 9.3764,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "Abbey District of St.Gallen",
+      "url": "https://www.stiftsbezirk.ch/en/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/BibliothekSG.jpg/960px-BibliothekSG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:BibliothekSG.jpg",
+      "author": "Stiftsbibliothek St. Gallen",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-saentis",
+    "destination": "swiss",
+    "name": "森蒂斯山",
+    "localName": "Säntis",
+    "region": "阿尔普施泰因",
+    "base": "施韦格阿尔普",
+    "description": "从施韦格阿尔普乘缆车登山，观赏东瑞士山地与远方全景。",
+    "tags": [
+      "山景",
+      "缆车",
+      "高山",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 47.24936944,
+    "longitude": 9.34331111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Switzerland Tourism",
+      "url": "https://www.myswitzerland.com/en-us/destinations/saentis/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/S%C3%A4ntis_mountain_by_sunset.jpg/960px-S%C3%A4ntis_mountain_by_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_mountain_by_sunset.jpg",
+      "author": "B0rder",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-bernina-express",
+    "destination": "swiss",
+    "name": "伯尔尼纳快车",
+    "localName": "Bernina Express",
+    "region": "格劳宾登",
+    "base": "库尔",
+    "description": "乘全景列车穿越阿尔卑斯铁路景观，按所选区间体验山口、冰川和铁路工程。",
+    "tags": [
+      "景观铁路",
+      "山景",
+      "铁路遗产",
+      "跨境选项"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.40888889,
+    "longitude": 10.01972222,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Rhaetian Railway",
+      "url": "https://www.rhb.ch/en/panoramic-journeys/bernina-express/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/RhB_ABe_4-4_III_56_and_51_Lago_Bianco.jpg/960px-RhB_ABe_4-4_III_56_and_51_Lago_Bianco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:RhB_ABe_4-4_III_56_and_51_Lago_Bianco.jpg",
+      "author": "Kabelleger / David Gubler",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-muottas-muragl",
+    "destination": "swiss",
+    "name": "穆奥塔斯穆拉格",
+    "localName": "Muottas Muragl",
+    "region": "上恩加丁",
+    "base": "萨梅丹",
+    "description": "通过缆索铁路到达观景山地，观看上恩加丁湖区与伯尔尼纳群峰。",
+    "tags": [
+      "山景",
+      "湖区",
+      "缆索铁路",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.52166667,
+    "longitude": 9.9025,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Engadin Tourism",
+      "url": "https://www.engadin.ch/en/guide/mountains-railways/muottas-muragl",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Muottas_Murag2.jpg/960px-Muottas_Murag2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Muottas_Murag2.jpg",
+      "author": "Adrian Michael",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-national-park-margunet",
+    "destination": "swiss",
+    "name": "瑞士国家公园 Margunet 自然步道",
+    "localName": "Nature trail Margunet",
+    "region": "恩加丁／Pass dal Fuorn",
+    "base": "采尔内茨",
+    "description": "沿官方自然教育步道观察国家公园的生物与地貌，并阅读沿途解说。",
+    "tags": [
+      "国家公园",
+      "徒步",
+      "自然教育",
+      "野生动物观察"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.66666667,
+    "longitude": 10.2,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Swiss National Park",
+      "url": "https://nationalpark.ch/en/visit/educational-trails/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Swiss_National_Park_002.JPG/960px-Swiss_National_Park_002.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Swiss_National_Park_002.JPG",
+      "author": "Hansueli Krapf",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-monte-san-salvatore",
+    "destination": "swiss",
+    "name": "圣萨尔瓦托雷山",
+    "localName": "Monte San Salvatore",
+    "region": "提契诺",
+    "base": "卢加诺",
+    "description": "从山顶观景区俯瞰卢加诺湖及周围山地。",
+    "tags": [
+      "湖景",
+      "山景",
+      "缆索铁路",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 45.97702778,
+    "longitude": 8.94725,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Monte San Salvatore 官方",
+      "url": "https://www.montesansalvatore.ch/en/mount-san-salvatore/panorama/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Picswiss_TI-16-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Picswiss_TI-16-02.jpg",
+      "author": "Roland Zumbühl (Picswiss), Arlesheim (Commons:Picswiss project)",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-ascona-lakeside-walk",
+    "destination": "swiss",
+    "name": "阿斯科纳老街与湖岸漫步",
+    "localName": "Ascona Borgo & lungolago",
+    "region": "提契诺",
+    "base": "阿斯科纳",
+    "description": "在彩色老街和马焦雷湖岸步行，体验当地的湖畔与艺术文化氛围。",
+    "tags": [
+      "湖岸",
+      "老街",
+      "文化",
+      "城市步行"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": 46.155,
+    "longitude": 8.768,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Ascona-Locarno Tourism",
+      "url": "https://www.ascona-locarno.com/en/explore/ascona",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Ascona_IMG_1646.jpg/960px-Ascona_IMG_1646.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Ascona_IMG_1646.jpg",
+      "author": "Thomas Wenger",
+      "license": "CC BY-SA 2.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-verzasca-lavertezzo-walk",
+    "destination": "swiss",
+    "name": "韦尔扎斯卡河谷拉韦尔泰佐段",
+    "localName": "Lavertezzo & Ponte dei Salti",
+    "region": "提契诺",
+    "base": "洛迦诺",
+    "description": "以拉韦尔泰佐石桥、河流和石屋为核心组织河谷游览。",
+    "tags": [
+      "河谷",
+      "石桥",
+      "村落",
+      "步行"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.25,
+    "longitude": 8.83333333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Switzerland Tourism：Verzasca Valley",
+      "url": "https://www.myswitzerland.com/en-us/experiences/verzasca-valley/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Lavertezzo_TI_mit_Riale_Carecchio_%282010%29.jpg/960px-Lavertezzo_TI_mit_Riale_Carecchio_%282010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Lavertezzo_TI_mit_Riale_Carecchio_(2010).jpg",
+      "author": "JoachimKohler-HB",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-aletsch-eggishorn",
+    "destination": "swiss",
+    "name": "阿莱奇冰川埃吉斯峰观景",
+    "localName": "View Point Eggishorn",
+    "region": "瓦莱州",
+    "base": "菲施",
+    "description": "从埃吉斯峰观景点观看大阿莱奇冰川与周围高山。",
+    "tags": [
+      "冰川",
+      "高山",
+      "缆车",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.43138889,
+    "longitude": 8.09416667,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Aletsch Arena",
+      "url": "https://www.aletscharena.ch/en/aletsch-arena/poi/view-point-eggishorn",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Eggishorn%2C_Berner_Alpen%2C_Wallis%2C_Switzerland%2C_from_southwest.jpg/960px-Eggishorn%2C_Berner_Alpen%2C_Wallis%2C_Switzerland%2C_from_southwest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Eggishorn,_Berner_Alpen,_Wallis,_Switzerland,_from_southwest.jpg",
+      "author": "Christof Ellger",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-mittelallalin",
+    "destination": "swiss",
+    "name": "米特尔阿拉林观景",
+    "localName": "Mittelallalin",
+    "region": "瓦莱州",
+    "base": "萨斯费",
+    "description": "乘山地交通抵达萨斯费上方的高山观景区，观看周围阿尔卑斯群山。",
+    "tags": [
+      "高山",
+      "山景",
+      "缆车",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.04613889,
+    "longitude": 7.89480556,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Saas-Fee Tourism：excursion destinations",
+      "url": "https://www.saas-fee.ch/en/accessible-travel/excursions-cable-cars",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Allalin.jpg/960px-Allalin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Allalin.jpg",
+      "author": "Michal Jurosz",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-stoos-fronalpstock",
+    "destination": "swiss",
+    "name": "施图斯与弗罗纳尔普施托克观景",
+    "localName": "Stoos–Fronalpstock",
+    "region": "施维茨州",
+    "base": "施图斯",
+    "description": "结合缆索铁路和登山交通，从山顶全景区观看卢塞恩湖及周围山地。",
+    "tags": [
+      "山景",
+      "湖景",
+      "缆索铁路",
+      "观景"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.96808333,
+    "longitude": 8.63727778,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Stoosbahnen",
+      "url": "https://www.stoos.ch/en/stories/steilstes-winter-gipfel-erlebnisticket",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Fronalpstock_big.jpg/960px-Fronalpstock_big.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg",
+      "author": "Hannes Röst",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-gruyeres-castle",
+    "destination": "swiss",
+    "name": "格吕耶尔城堡",
+    "localName": "Château de Gruyères",
+    "region": "弗里堡州",
+    "base": "格吕耶尔",
+    "description": "通过城堡房间、藏品和展览了解中世纪以来的当地艺术与历史。",
+    "tags": [
+      "城堡",
+      "历史",
+      "艺术",
+      "建筑"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 46.584818,
+    "longitude": 7.083988,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Gruyères Castle",
+      "url": "https://www.chateau-gruyeres.ch/en/castle-visit/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/12_Chateau_de_Gruy%C3%A8res_Photo_by_Giles_Laurent.jpg/960px-12_Chateau_de_Gruy%C3%A8res_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:12_Chateau_de_Gruy%C3%A8res_Photo_by_Giles_Laurent.jpg",
+      "author": "Giles Laurent",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "ch-maison-cailler",
+    "destination": "swiss",
+    "name": "甘叶巧克力工坊博物馆",
+    "localName": "Maison Cailler",
+    "region": "弗里堡州",
+    "base": "布罗克",
+    "description": "通过巧克力主题参观了解 Cailler 的历史与制作文化。",
+    "tags": [
+      "巧克力",
+      "美食文化",
+      "互动",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": null,
+    "longitude": null,
+    "coordinateStatus": "missing",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "Maison Cailler",
+      "url": "https://www.cailler.ch/en/visit-maison-cailler",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Broc_Chocolaterie_Maison_Cailler-008.jpg/960px-Broc_Chocolaterie_Maison_Cailler-008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Broc_Chocolaterie_Maison_Cailler-008.jpg",
+      "author": "Fridolin freudenfett",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "坐标"
+    ]
+  },
+  {
+    "id": "ch-creux-du-van",
+    "destination": "swiss",
+    "name": "克勒杜万自然岩壁步道",
+    "localName": "Sentier du Creux du Van",
+    "region": "汝拉／纳沙泰尔地区",
+    "base": "Noiraigue",
+    "description": "沿选定步道观看大型天然环形岩壁与汝拉山地景观。",
+    "tags": [
+      "岩壁",
+      "徒步",
+      "地貌",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 46.9325,
+    "longitude": 6.72361111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实的交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "Switzerland Tourism：official route",
+      "url": "https://www.myswitzerland.com/fr/decouvrir/route/creux-du-van-circuit-dans-le-val-de-travers/",
+      "kind": "official",
+      "checkedAt": "2026-10-15"
+    },
+    "photo": null,
+    "price": "票种、优惠资格及适用日期待从官方购票入口核实",
+    "opening": "按旅行日期核实营业、季节及运营状态",
+    "transport": "交通站点、时刻及最后返程待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片"
+    ]
+  },
+  {
+    "id": "barcelona-sagrada-familia",
+    "googlePlaceId": "ChIJk_s92NyipBIRUMnDG8Kq2Js",
+    "destination": "barcelona",
+    "name": "圣家堂",
+    "localName": "Sagrada Família",
+    "region": "巴塞罗那城市",
+    "base": "Eixample",
+    "description": "从建筑、彩色玻璃与结构认识高迪的教堂设计。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.40369,
+    "longitude": 2.17433,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://sagradafamilia.org/en/home",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SF_maig_2_cropped.jpg/960px-SF_maig_2_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg",
+      "author": "Canaan",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-park-guell",
+    "destination": "barcelona",
+    "name": "古埃尔公园",
+    "localName": "Park Güell",
+    "region": "巴塞罗那城市",
+    "base": "Gràcia",
+    "description": "沿建筑、马赛克与坡地步道观察高迪的城市公园构想。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "culture",
+    "indoor": false,
+    "latitude": 41.41361111,
+    "longitude": 2.15277778,
+    "coordinateStatus": "verified",
+    "durationMinutes": 150,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://parkguell.barcelona/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Parc_guell_-_panoramio.jpg/960px-Parc_guell_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg",
+      "author": "essetefano",
+      "license": "CC BY 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-casa-batllo",
+    "destination": "barcelona",
+    "name": "巴特罗之家",
+    "localName": "Casa Batlló",
+    "region": "巴塞罗那城市",
+    "base": "Eixample",
+    "description": "通过住宅空间与建筑细节认识加泰罗尼亚现代主义。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.39158,
+    "longitude": 2.16492,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.casabatllo.es/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Casa_Batllo_Overview_Barcelona_Spain_cut.jpg/960px-Casa_Batllo_Overview_Barcelona_Spain_cut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Casa_Batllo_Overview_Barcelona_Spain_cut.jpg",
+      "author": "ChristianSchd",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-casa-mila",
+    "destination": "barcelona",
+    "name": "米拉之家",
+    "localName": "Casa Milà",
+    "region": "巴塞罗那城市",
+    "base": "Eixample",
+    "description": "参观现代主义住宅建筑与屋顶空间。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.39527778,
+    "longitude": 2.16166667,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.lapedrera.com/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Casa_Mil%C3%A0%2C_general_view.jpg/960px-Casa_Mil%C3%A0%2C_general_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0,_general_view.jpg",
+      "author": "Thomas Ledl",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-gothic-quarter",
+    "destination": "barcelona",
+    "name": "哥特区步行",
+    "localName": "Gothic Quarter, Barcelona",
+    "region": "巴塞罗那城市",
+    "base": "Ciutat Vella",
+    "description": "在老城街巷、广场和历史建筑之间安排一段步行。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.38277778,
+    "longitude": 2.17694444,
+    "coordinateStatus": "verified",
+    "durationMinutes": 150,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.barcelonaturisme.com/wv3/en/page/360/barri-gotic.html",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Barcelona_-_Carrer_del_Bisbe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Carrer_del_Bisbe.jpg",
+      "author": "Llull",
+      "license": "CC BY-SA 2.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-picasso-museum",
+    "destination": "barcelona",
+    "name": "毕加索博物馆",
+    "localName": "Museu Picasso",
+    "region": "巴塞罗那城市",
+    "base": "El Born",
+    "description": "从馆藏了解毕加索早期创作与巴塞罗那的联系。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.385216,
+    "longitude": 2.180893,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://museupicassobcn.cat/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Museu_Picasso_Barcelona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Museu_Picasso_Barcelona.jpg",
+      "author": "uayebt",
+      "license": "CC BY 2.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-palau-musica",
+    "destination": "barcelona",
+    "name": "加泰罗尼亚音乐宫",
+    "localName": "Palau de la Música Catalana",
+    "region": "巴塞罗那城市",
+    "base": "El Born",
+    "description": "参观现代主义音乐厅，演出与导览需分别选择。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.3875,
+    "longitude": 2.17555556,
+    "coordinateStatus": "verified",
+    "durationMinutes": 90,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.palaumusica.cat/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": null,
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片"
+    ]
+  },
+  {
+    "id": "barcelona-mnac",
+    "destination": "barcelona",
+    "name": "加泰罗尼亚国家艺术博物馆",
+    "localName": "Museu Nacional d’Art de Catalunya",
+    "region": "巴塞罗那城市",
+    "base": "Montjuïc",
+    "description": "按兴趣探索加泰罗尼亚艺术与馆内展览。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": null,
+    "longitude": null,
+    "coordinateStatus": "missing",
+    "durationMinutes": 150,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.museunacional.cat/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": null,
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片",
+      "坐标"
+    ]
+  },
+  {
+    "id": "barcelona-montjuic",
+    "destination": "barcelona",
+    "name": "蒙锥克山与花园",
+    "localName": "Montjuïc",
+    "region": "巴塞罗那城市",
+    "base": "Montjuïc",
+    "description": "结合山坡公园、观景空间与文化设施安排半日。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": 41.36416667,
+    "longitude": 2.16083333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.barcelonaturisme.com/wv3/en/page/442/montjuic.html",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Fale_-_Spain_-_Barcelona_-_8.jpg/960px-Fale_-_Spain_-_Barcelona_-_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_8.jpg",
+      "author": "Fabio Alessandro Locati",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-ciutadella",
+    "destination": "barcelona",
+    "name": "城堡公园",
+    "localName": "Parc de la Ciutadella",
+    "region": "巴塞罗那城市",
+    "base": "El Born",
+    "description": "在城市公园与步行道间留出休息和散步时间。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": 41.38805556,
+    "longitude": 2.1875,
+    "coordinateStatus": "verified",
+    "durationMinutes": 90,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.barcelona.cat/en/what-to-do-in-bcn/parks-and-gardens",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ciutadella_Park_fountain.jpg/960px-Ciutadella_Park_fountain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Ciutadella_Park_fountain.jpg",
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-barceloneta",
+    "destination": "barcelona",
+    "name": "巴塞罗内塔海滨",
+    "localName": "La Barceloneta, Barcelona",
+    "region": "巴塞罗那城市",
+    "base": "Barceloneta",
+    "description": "沿海滨与社区步行，结合当天风浪和天气选择活动。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": 41.37988889,
+    "longitude": 2.18936111,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.barcelonaturisme.com/wv3/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Barcelona_Barceloneta.svg/960px-Barcelona_Barceloneta.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Barcelona_Barceloneta.svg",
+      "author": "Sémhur for the original map. I (SMP) did the colourings",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "barcelona-sant-pau",
+    "destination": "barcelona",
+    "name": "圣保罗现代主义建筑群",
+    "localName": "Hospital de Sant Pau",
+    "region": "巴塞罗那城市",
+    "base": "Eixample",
+    "description": "通过建筑群认识医院历史与现代主义建筑。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 41.41277778,
+    "longitude": 2.17444444,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://santpaubarcelona.org/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Hospital_Sant_Pau%2C_main_facade.jpg/960px-Hospital_Sant_Pau%2C_main_facade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hospital_Sant_Pau,_main_facade.jpg",
+      "author": "Thomas Ledl",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-schonbrunn",
+    "googlePlaceId": "ChIJv3zAHAmobUcRyYvq5F26aU4",
+    "destination": "vienna",
+    "name": "美泉宫",
+    "localName": "Schönbrunn Palace",
+    "region": "维也纳与明确周边",
+    "base": "Hietzing",
+    "description": "按选择的参观线路认识宫殿与花园空间。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 48.184516,
+    "longitude": 16.311865,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.schoenbrunn.at/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Wien_-_Schloss_Sch%C3%B6nbrunn.JPG/960px-Wien_-_Schloss_Sch%C3%B6nbrunn.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+      "author": "C.Stadler/Bwag",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-belvedere",
+    "googlePlaceId": "ChIJpZ4LAn0HbUcRB3aToFL8ZUo",
+    "destination": "vienna",
+    "name": "美景宫",
+    "localName": "Belvedere, Vienna",
+    "region": "维也纳与明确周边",
+    "base": "Landstraße",
+    "description": "结合艺术馆藏与宫殿花园安排参观。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 48.19416667,
+    "longitude": 16.38027778,
+    "coordinateStatus": "verified",
+    "durationMinutes": 150,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.belvedere.at/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg/960px-Palacio_Belvedere%2C_Viena%2C_Austria%2C_2020-02-01%2C_DD_93-95_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg",
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-kunsthistorisches",
+    "googlePlaceId": "ChIJ8XfPY5oHbUcRQbimbLVSYG8",
+    "destination": "vienna",
+    "name": "艺术史博物馆",
+    "localName": "Kunsthistorisches Museum",
+    "region": "维也纳与明确周边",
+    "base": "Innere Stadt",
+    "description": "按兴趣探索欧洲绘画、古代艺术与馆内展览。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 48.20388056,
+    "longitude": 16.3616,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.khm.at/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": null,
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片"
+    ]
+  },
+  {
+    "id": "vienna-stephansdom",
+    "googlePlaceId": "ChIJz-w_Ip8HbUcRWTHc-vNXlxc",
+    "destination": "vienna",
+    "name": "圣斯蒂芬大教堂",
+    "localName": "St. Stephen’s Cathedral, Vienna",
+    "region": "维也纳与明确周边",
+    "base": "Innere Stadt",
+    "description": "认识维也纳老城的教堂建筑与周边历史街区。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 48.20842694,
+    "longitude": 16.37325611,
+    "coordinateStatus": "verified",
+    "durationMinutes": 90,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.stephanskirche.at/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": null,
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻",
+      "已授权照片"
+    ]
+  },
+  {
+    "id": "vienna-hofburg",
+    "googlePlaceId": "ChIJ3wYgv5kHbUcRX0LEFIAWhYY",
+    "destination": "vienna",
+    "name": "霍夫堡宫区域",
+    "localName": "Hofburg",
+    "region": "维也纳与明确周边",
+    "base": "Innere Stadt",
+    "description": "选择宫殿内具体展馆，并沿周边广场步行。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 48.20638889,
+    "longitude": 16.36527778,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.hofburg-wien.at/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Wien_-_Neue_Hofburg.JPG/960px-Wien_-_Neue_Hofburg.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Neue_Hofburg.JPG",
+      "author": "C.Stadler/Bwag",
+      "license": "CC BY-SA 3.0 at"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-albertina",
+    "googlePlaceId": "ChIJwVp-8psHbUcRuN43n5iK72Y",
+    "destination": "vienna",
+    "name": "阿尔贝蒂娜博物馆",
+    "localName": "Albertina",
+    "region": "维也纳与明确周边",
+    "base": "Innere Stadt",
+    "description": "按当前展览与个人兴趣选择艺术参观线路。",
+    "tags": [
+      "历史文化",
+      "室内"
+    ],
+    "category": "culture",
+    "indoor": true,
+    "latitude": 48.20472222,
+    "longitude": 16.36833333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 120,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": false,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.albertina.at/en/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Wien_-_Albertina.JPG/960px-Wien_-_Albertina.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Albertina.JPG",
+      "author": "C.Stadler/Bwag",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-prater",
+    "googlePlaceId": "ChIJY6GrTT8HbUcR9LGo6Zxp5_w",
+    "destination": "vienna",
+    "name": "普拉特公园",
+    "localName": "Prater",
+    "region": "维也纳与明确周边",
+    "base": "Leopoldstadt",
+    "description": "在城市绿地步行，游乐设施按实际开放分别选择。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": 48.21611111,
+    "longitude": 16.39555556,
+    "coordinateStatus": "verified",
+    "durationMinutes": 150,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.wien.info/en/see-do/prater",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Wien_02_Prater_a.jpg/960px-Wien_02_Prater_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Wien_02_Prater_a.jpg",
+      "author": "Gugerell",
+      "license": "CC0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-stadtpark",
+    "googlePlaceId": "ChIJQ0Ey03UHbUcRRcGuE0WeIL8",
+    "destination": "vienna",
+    "name": "维也纳城市公园",
+    "localName": "Stadtpark, Vienna",
+    "region": "维也纳与明确周边",
+    "base": "Innere Stadt",
+    "description": "沿绿地、河道与音乐人物雕像安排轻松散步。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "mixed",
+    "indoor": false,
+    "latitude": 48.20472222,
+    "longitude": 16.38055556,
+    "coordinateStatus": "verified",
+    "durationMinutes": 90,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.wien.info/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Stadtpark_station.JPG/960px-Stadtpark_station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Stadtpark_station.JPG",
+      "author": "KF at English Wikipedia",
+      "license": "Public domain"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-donauinsel",
+    "googlePlaceId": "ChIJqzGoJ9EGbUcRh16NyGtoyXw",
+    "destination": "vienna",
+    "name": "多瑙岛",
+    "localName": "Donauinsel",
+    "region": "维也纳与明确周边",
+    "base": "Donauinsel",
+    "description": "在多瑙河城市绿地选择步行或骑行区间。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 48.23333333,
+    "longitude": 16.4,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.wien.info/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Wien_-_Donauinsel_mit_den_Donaubr%C3%BCcken.JPG/960px-Wien_-_Donauinsel_mit_den_Donaubr%C3%BCcken.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Donauinsel_mit_den_Donaubr%C3%BCcken.JPG",
+      "author": "C.Stadler/Bwag",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-kahlenberg",
+    "googlePlaceId": "ChIJo-mbZjYPbUcRiLJwvXe0F8E",
+    "destination": "vienna",
+    "name": "卡伦山观景与步行",
+    "localName": "Kahlenberg",
+    "region": "维也纳与明确周边",
+    "base": "Döbling",
+    "description": "从城市近郊高地观察维也纳与多瑙河景观。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 48.28333333,
+    "longitude": 16.33333333,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.wien.info/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/D%C3%B6bling_%28Wien%29_-_Kahlenberg_%282%29.JPG/960px-D%C3%B6bling_%28Wien%29_-_Kahlenberg_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:D%C3%B6bling_(Wien)_-_Kahlenberg_(2).JPG",
+      "author": "C.Stadler/Bwag",
+      "license": "CC BY-SA 4.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-lainzer-tiergarten",
+    "googlePlaceId": "ChIJFfBjILOnbUcRBgloJS1gsaM",
+    "destination": "vienna",
+    "name": "莱因茨野生动物园步行",
+    "localName": "Lainzer Tiergarten",
+    "region": "维也纳与明确周边",
+    "base": "Hietzing",
+    "description": "在城市西侧自然区域选择适合体力的步行线路。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 48.17916667,
+    "longitude": 16.20722222,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.wien.gv.at/umwelt/wald/erholung/lainzertiergarten/",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lainzer_Tiergarten_Wiese.jpg/960px-Lainzer_Tiergarten_Wiese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Lainzer_Tiergarten_Wiese.jpg",
+      "author": "Xell",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  },
+  {
+    "id": "vienna-wienerwald",
+    "googlePlaceId": "ChIJ68kfdjCZbUcRcF5fRGARjes",
+    "destination": "vienna",
+    "name": "维也纳森林近郊步行",
+    "localName": "Vienna Woods",
+    "region": "维也纳与明确周边",
+    "base": "Wienerwald",
+    "description": "根据起点、季节和步道情况选择近郊森林线路。",
+    "tags": [
+      "城市自然",
+      "户外"
+    ],
+    "category": "nature",
+    "indoor": false,
+    "latitude": 48.16666667,
+    "longitude": 16,
+    "coordinateStatus": "verified",
+    "durationMinutes": 180,
+    "durationBasis": "平台初始用时估计，可修改；不含未核实交通",
+    "seasons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "weatherSensitive": true,
+    "source": {
+      "name": "当地旅游局或景点官方入口",
+      "url": "https://www.wienerwald.info/en",
+      "checkedAt": "2026-10-15",
+      "kind": "official"
+    },
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Wienerwald2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Wienerwald2.jpg",
+      "author": "The original uploader was Martg76 at English Wikipedia.",
+      "license": "CC BY-SA 3.0"
+    },
+    "price": "票种、优惠资格与适用日期待核实",
+    "opening": "按旅行日期核实营业、预约及季节条件",
+    "transport": "本次实际出发地到景点的交通待核实",
+    "photoSpots": [],
+    "status": "researched_candidate",
+    "missing": [
+      "旅行日期票价",
+      "运营与交通时刻"
+    ]
+  }
+]

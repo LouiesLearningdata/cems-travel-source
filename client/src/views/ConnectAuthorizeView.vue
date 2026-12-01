@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import {ref,onMounted} from 'vue'
+import {useRoute} from 'vue-router'
+import {connectionRequest} from '@/onboarding/connection'
+const route=useRoute(),details=ref<{clientName:string;scopes:{id:string;label:string}[];expiresAt:string}|null>(null),selected=ref<string[]>([]),error=ref(''),busy=ref(false)
+const requestId=String(route.query.request||'')
+onMounted(async()=>{try{details.value=await connectionRequest('/request/'+encodeURIComponent(requestId));selected.value=details.value!.scopes.filter(s=>!['budget:read','trips:write'].includes(s.id)).map(s=>s.id)}catch(e){error.value=e instanceof Error?e.message:'未能读取授权请求'}})
+async function decide(allow:boolean){if(busy.value)return;busy.value=true;error.value='';try{const r=await connectionRequest<{redirect:string}>('/approve',{requestId,scopes:selected.value,allow});const target=new URL(r.redirect);if(!['localhost','127.0.0.1'].includes(target.hostname)||target.protocol!=='http:')throw Error('回调地址无效');window.location.assign(r.redirect)}catch(e){error.value=e instanceof Error?e.message:'授权失败';busy.value=false}}
+</script>
+<template><main class="connect-authorize"><span class="eyebrow">CONNECT YOUR AI</span><h1>连接你的旅行账号</h1><template v-if="details"><p><strong>{{ details.clientName }}</strong> 请求访问你的本地测试资料。</p><fieldset><legend>允许这个工具：</legend><label v-for="scope in details.scopes" :key="scope.id"><input v-model="selected" type="checkbox" :value="scope.id"/>{{ scope.label }}</label></fieldset><p class="connection-note">正式行程仍需在网页确认应用。你可以在使用指南里随时撤销连接。</p><div class="actions"><button class="btn primary" :disabled="busy||!selected.length" @click="decide(true)">允许所选权限</button><button class="btn" :disabled="busy" @click="decide(false)">拒绝</button></div></template><p v-else-if="!error" role="status">正在读取请求…</p><p v-if="error" role="alert" class="error">{{ error }}</p><RouterLink to="/onboarding/guide">返回使用指南</RouterLink></main></template>
+<style scoped>.connect-authorize{max-width:680px;margin:50px auto;padding:24px;color:var(--tt-primary)}h1{font-size:34px;margin:20px 0}p{line-height:1.9}fieldset{border:1px solid var(--tt-border);border-radius:14px;padding:22px;margin:28px 0}legend{padding:0 10px}label{display:flex;gap:13px;align-items:center;padding:12px 0;font-size:14px}input{width:18px;height:18px;flex-shrink:0}.actions{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0}.connection-note{font-size:13px;color:var(--tt-text-secondary)}@media(max-width:600px){.connect-authorize{margin:10px auto}h1{font-size:27px}.actions .btn{flex:1}}
+</style>

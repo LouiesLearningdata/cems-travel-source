@@ -1,0 +1,5466 @@
+{
+ "不丹|各地": {
+  "lat": 26.9559294,
+  "lon": 90.1136693,
+  "display": "门德叻尔冈(拉米丹格拉)格窝, 奇朗宗, 不丹",
+  "query": "各地 不丹",
+  "matched": false
+ },
+ "不丹|布姆唐": {
+  "lat": 28.038383,
+  "lon": 90.5461351,
+  "display": "布姆塘本吉东错, Nangsiphel_Zangling_ Zhabjethang Chiwogs, 畴克格窝, 布姆唐宗, 不丹",
+  "query": "布姆唐 Bumthang 不丹",
+  "matched": false
+ },
+ "不丹|帕罗": {
+  "lat": 27.4307674,
+  "lon": 89.412987,
+  "display": "帕罗, Wangchang Gewog, 帕罗宗, 12001, 不丹",
+  "query": "帕罗 Paro 不丹",
+  "matched": false
+ },
+ "不丹|廷布": {
+  "lat": 27.4713546,
+  "lon": 89.6336729,
+  "display": "廷布, Thimphu Dzongkhag, 廷布宗, 不丹",
+  "query": "廷布 Thimphu 不丹",
+  "matched": false
+ },
+ "中国|上海": {
+  "lat": 31.2515568,
+  "lon": 121.4511645,
+  "display": "上海, 上海火车站南广场, 天目西路街道, 静安区, 上海市, 200070, 中国",
+  "query": "上海 Shanghai 中国",
+  "matched": false
+ },
+ "中国|丽江": {
+  "lat": 26.8595868,
+  "lon": 100.2249797,
+  "display": "丽江市, 云南省, 中国",
+  "query": "丽江 Yunnan 中国",
+  "matched": false
+ },
+ "中国|云南": {
+  "lat": 22.2377404,
+  "lon": 114.1902611,
+  "display": "雲濤別墅, 69, 淺水灣, 南區, 香港島, 香港, 中国",
+  "query": "云南 Water 中国",
+  "matched": false
+ },
+ "中国|内蒙古": {
+  "lat": 43.2443242,
+  "lon": 114.3251664,
+  "display": "内蒙古自治区, 中国",
+  "query": "内蒙古 中国",
+  "matched": false
+ },
+ "中国|北京": {
+  "lat": 39.9011168,
+  "lon": 116.4210134,
+  "display": "北京, 崇文门东大街, 东花市北里西区社区, 东花市街道, 首都功能核心区, 东城区, 北京市, 100010, 中国",
+  "query": "北京 Beijing 中国",
+  "matched": false
+ },
+ "中国|台北": {
+  "lat": 25.0425306,
+  "lon": 121.5191742,
+  "display": "教育部, 5, 中山南路, 東門里, 中正區, 台北站前商圈, 臺北市, 100217, 臺灣",
+  "query": "台北 Taipei 中国",
+  "matched": false
+ },
+ "中国|哈尔滨": {
+  "lat": 45.7600422,
+  "lon": 126.6254465,
+  "display": "哈尔滨, 南广场, 松花江街道, 南岗区, 哈尔滨市, 香坊区, 黑龙江省, 150000, 中国",
+  "query": "哈尔滨 Harbin 中国",
+  "matched": false
+ },
+ "中国|张家界": {
+  "lat": 29.1066515,
+  "lon": 110.4817343,
+  "display": "张家界, 官黎路, 龙门社区, 峡洞口, 官黎坪街道, 张家界市, 永定区, 张家界市, 湖南省, 中国",
+  "query": "张家界 Zhangjiajie 中国",
+  "matched": false
+ },
+ "中国|成都": {
+  "lat": 30.7001324,
+  "lon": 104.0708278,
+  "display": "成都, 站北西横街, 双水碾街道, 成华区, 成都市, 四川省, 610084, 中国",
+  "query": "成都 Chengdu 中国",
+  "matched": false
+ },
+ "中国|拉萨": {
+  "lat": 29.6258623,
+  "lon": 91.0687424,
+  "display": "拉萨, 通站路, 热玛岗街道, 柳梧街道, 堆龙德庆区, 拉萨市, 西藏自治区, 850000, 中国",
+  "query": "拉萨 Lhasa 中国",
+  "matched": false
+ },
+ "中国|敦煌": {
+  "lat": 40.1677783,
+  "lon": 94.7831823,
+  "display": "敦煌, 阳关大道, 莫高镇, 敦煌市, 酒泉市, 甘肃省, 736200, 中国",
+  "query": "敦煌 Dunhuang 中国",
+  "matched": false
+ },
+ "中国|杭州": {
+  "lat": 30.2296395,
+  "lon": 120.4059329,
+  "display": "杭州萧山国际机场汉莎航空食品有限公司, 浙航路, 瓜沥镇, 萧山区, 杭州市, 浙江省, 311215, 中国",
+  "query": "杭州 Hangzhou 中国",
+  "matched": false
+ },
+ "中国|桂林": {
+  "lat": 29.9221571,
+  "lon": 118.4674997,
+  "display": "桂林, 桂林镇, 歙县, 黄山市, 安徽省, 中国",
+  "query": "桂林 Guilin 中国",
+  "matched": false
+ },
+ "中国|澳门": {
+  "lat": 22.1899448,
+  "lon": 113.5380454,
+  "display": "澳門, 519030, 中国",
+  "query": "澳门 Macao 中国",
+  "matched": false
+ },
+ "中国|西安": {
+  "lat": 44.5754873,
+  "lon": 129.6090267,
+  "display": "西安区, 牡丹江市, 黑龙江省, 157000, 中国",
+  "query": "西安 Xi'an 中国",
+  "matched": false
+ },
+ "中国|香港": {
+  "lat": 22.2818333,
+  "lon": 114.1582831,
+  "display": "香港, 中国",
+  "query": "香港 Hong 中国",
+  "matched": false
+ },
+ "丹麦|哥本哈根": {
+  "lat": 55.6867243,
+  "lon": 12.5700724,
+  "display": "哥本哈根, Copenhagen Municipality, Capital Region of Denmark, 1357, 丹麦",
+  "query": "哥本哈根 Copenhagen 丹麦",
+  "matched": false
+ },
+ "丹麦|奥胡斯": {
+  "lat": 56.1496278,
+  "lon": 10.2134046,
+  "display": "奥胡斯, Aarhus Municipality, 中日德兰大区, 8000, 丹麦",
+  "query": "奥胡斯 Aarhus 丹麦",
+  "matched": false
+ },
+ "丹麦|斯卡恩": {
+  "lat": 57.7259703,
+  "lon": 10.5844602,
+  "display": "斯卡恩, Frederikshavn Municipality, 北日德兰大区, 9990, 丹麦",
+  "query": "斯卡恩 丹麦",
+  "matched": false
+ },
+ "丹麦|欧登塞": {
+  "lat": 55.3997225,
+  "lon": 10.3852104,
+  "display": "欧登塞, Odense Municipality, 南丹麦大区, 5000, 丹麦",
+  "query": "欧登塞 Odense 丹麦",
+  "matched": false
+ },
+ "丹麦|罗斯基勒": {
+  "lat": 55.6433478,
+  "lon": 12.0819247,
+  "display": "罗斯基勒, Roskilde Municipality, Region Zealand, 4000, 丹麦",
+  "query": "罗斯基勒 Roskilde 丹麦",
+  "matched": false
+ },
+ "丹麦|赫尔辛格": {
+  "lat": 56.0348739,
+  "lon": 12.6130073,
+  "display": "赫爾辛格, Helsingør Municipality, Capital Region of Denmark, 3000, 丹麦",
+  "query": "赫尔辛格 丹麦",
+  "matched": false
+ },
+ "乌兹别克斯坦|布哈拉": {
+  "lat": 39.7759835,
+  "lon": 64.415153,
+  "display": "布哈拉, 布哈拉州, 乌兹别克斯坦",
+  "query": "布哈拉 Bukhara 乌兹别克斯坦",
+  "matched": false
+ },
+ "乌兹别克斯坦|希瓦": {
+  "lat": 41.3775101,
+  "lon": 60.3634553,
+  "display": "希瓦, Khiva, 花拉子模州, 220900, 乌兹别克斯坦",
+  "query": "希瓦 Khiva 乌兹别克斯坦",
+  "matched": false
+ },
+ "乌兹别克斯坦|撒马尔罕": {
+  "lat": 39.6550017,
+  "lon": 66.9756954,
+  "display": "撒马尔罕, 撒马尔罕州, 140000, 乌兹别克斯坦",
+  "query": "撒马尔罕 Samarkand 乌兹别克斯坦",
+  "matched": false
+ },
+ "乌干达|默奇森": {
+  "lat": 2.2647198,
+  "lon": 31.8967232,
+  "display": "Murchison Falls National Park, Kiryandongo, Western Region, 乌干达",
+  "query": "Murchison 乌干达",
+  "matched": false
+ },
+ "乌拉圭|卡波波洛尼奥": {
+  "lat": -34.4028524,
+  "lon": -53.7825007,
+  "display": "Cabo Polonio, Rocha, 27200, 乌拉圭 / 烏拉圭",
+  "query": "Cabo 乌拉圭",
+  "matched": false
+ },
+ "乌拉圭|塔夸伦博": {
+  "lat": -31.7130504,
+  "lon": -55.9777262,
+  "display": "Ta-Ta Tacuarembó, Treinta y Tres, Barrio Artigas, Tacuarembó, 45000, 乌拉圭 / 烏拉圭",
+  "query": "塔夸伦博 乌拉圭",
+  "matched": false
+ },
+ "乌拉圭|科洛尼亚": {
+  "lat": -34.4698592,
+  "lon": -57.8433679,
+  "display": "Colonia del Sacramento, Colonia, 70000, 乌拉圭 / 烏拉圭",
+  "query": "Colonia 乌拉圭",
+  "matched": false
+ },
+ "乌拉圭|蒙得维的亚": {
+  "lat": -34.9058916,
+  "lon": -56.1913095,
+  "display": "蒙得維的亞, Montevideo, 乌拉圭 / 烏拉圭",
+  "query": "蒙得维的亚 Montevideo 乌拉圭",
+  "matched": false
+ },
+ "亚美尼亚|加尼": {
+  "lat": 40.3030726,
+  "lon": 45.375739,
+  "display": "格加爾庫尼克省, 亚美尼亚",
+  "query": "加尼 亚美尼亚",
+  "matched": false
+ },
+ "亚美尼亚|埃里温": {
+  "lat": 39.9068977,
+  "lon": 44.6074146,
+  "display": "到埃里温的公交, Yerevan-Meghri highway, Taperakan, Vedi community, 亞拉拉特省, 0713, 亚美尼亚",
+  "query": "埃里温 Yerevan 亚美尼亚",
+  "matched": false
+ },
+ "亚美尼亚|塔特夫": {
+  "lat": 39.3840285,
+  "lon": 46.2436662,
+  "display": "Tatev, Tatev community, 休尼克省, 3218, 亚美尼亚",
+  "query": "Tatev 亚美尼亚",
+  "matched": false
+ },
+ "亚美尼亚|耶烈万": {
+  "lat": 42.8949093,
+  "lon": 133.9006425,
+  "display": "普列奥布拉热尼耶湾, 普列奥布拉热尼耶, 滨海边疆区, 远东联邦管区, 692998, 俄罗斯",
+  "query": "耶烈万",
+  "matched": false
+ },
+ "以色列|死海": {
+  "lat": 31.0336155,
+  "lon": 35.36642,
+  "display": "Dead Sea Industries, Tamar Regional Council, Beersheba Subdistrict, 南部区, 以色列",
+  "query": "Dead 以色列",
+  "matched": false
+ },
+ "以色列|海法": {
+  "lat": 32.8191218,
+  "lon": 34.9983856,
+  "display": "海法, Haifa Subdistrict, 海法区, 以色列",
+  "query": "海法 Haifa 以色列",
+  "matched": false
+ },
+ "以色列|特拉维夫": {
+  "lat": 32.0852997,
+  "lon": 34.7818064,
+  "display": "特拉維夫-雅法, Tel Aviv Subdistrict, 特拉维夫区, 以色列",
+  "query": "特拉维夫 Tel 以色列",
+  "matched": false
+ },
+ "以色列|耶路撒冷": {
+  "lat": 31.7788472,
+  "lon": 35.2257856,
+  "display": "耶路撒冷, Jerusalem Subdistrict, 耶路撒冷区, 以色列",
+  "query": "耶路撒冷 Jerusalem 以色列",
+  "matched": false
+ },
+ "伊朗|伊斯法罕": {
+  "lat": 32.6707877,
+  "lon": 51.6650002,
+  "display": "伊斯法罕, بخش مرکزی شهرستان اصفهان, Isfahan County, 伊斯法罕省, 伊朗",
+  "query": "伊斯法罕 Isfahan 伊朗",
+  "matched": false
+ },
+ "伊朗|德黑兰": {
+  "lat": 35.6892523,
+  "lon": 51.3896004,
+  "display": "德黑兰, Central Tehran section, Tehran County, 德黑兰, 伊朗",
+  "query": "德黑兰 Tehran 伊朗",
+  "matched": false
+ },
+ "伊朗|设拉子": {
+  "lat": 29.6060218,
+  "lon": 52.5378041,
+  "display": "设拉子, Shiraz Central District, Shiraz County, 法尔斯省, 伊朗",
+  "query": "设拉子 Shiraz 伊朗",
+  "matched": false
+ },
+ "俄罗斯|圣彼得堡": {
+  "lat": 59.938732,
+  "lon": 30.316229,
+  "display": "圣彼得堡, 西北联邦管区, 俄罗斯",
+  "query": "圣彼得堡 Saint 俄罗斯",
+  "matched": false
+ },
+ "俄罗斯|摩尔曼斯克": {
+  "lat": 68.972012,
+  "lon": 33.0689588,
+  "display": "摩尔曼斯克, Komintern Street, Leninsky Administrative Okrug, 摩尔曼斯克, Murmansk Urban Okrug, 摩尔曼斯克州, 西北联邦管区, 183038, 俄罗斯",
+  "query": "摩尔曼斯克 Murmansk 俄罗斯",
+  "matched": false
+ },
+ "俄罗斯|莫斯科": {
+  "lat": 55.7505412,
+  "lon": 37.6174782,
+  "display": "莫斯科, 中央联邦管区, 俄罗斯",
+  "query": "莫斯科 Moscow 俄罗斯",
+  "matched": false
+ },
+ "保加利亚|内塞伯尔": {
+  "lat": 42.6607865,
+  "lon": 27.7167464,
+  "display": "Nesebar, 布尔加斯州, 保加利亚",
+  "query": "Nesebar 保加利亚",
+  "matched": false
+ },
+ "保加利亚|卡赞勒克": {
+  "lat": 42.6553499,
+  "lon": 23.2803007,
+  "display": "Rose, 132, Bulgaria Blvd., Резиденция Бояна, Boyana, 索菲亞, Vitosha, 索菲亚市, 索菲亚市州, 1616, 保加利亚",
+  "query": "Rose 保加利亚",
+  "matched": false
+ },
+ "保加利亚|普罗夫迪夫": {
+  "lat": 42.1418541,
+  "lon": 24.7499297,
+  "display": "普羅夫迪夫, Plovdiv, 普罗夫迪夫州, 4000, 保加利亚",
+  "query": "普罗夫迪夫 Plovdiv 保加利亚",
+  "matched": false
+ },
+ "保加利亚|索菲亚": {
+  "lat": 42.6977028,
+  "lon": 23.3217359,
+  "display": "索菲亞, Sredec, 索菲亚市, 索菲亚市州, 保加利亚",
+  "query": "索菲亚 Sofia 保加利亚",
+  "matched": false
+ },
+ "保加利亚|里拉": {
+  "lat": 42.110495,
+  "lon": 23.5155922,
+  "display": "里拉山脉, 索菲亚州, 保加利亚",
+  "query": "里拉 Rila 保加利亚",
+  "matched": false
+ },
+ "克罗地亚|十六湖": {
+  "lat": 44.8446069,
+  "lon": 15.4806998,
+  "display": "Plitvice street, Vukmirovići, Donji Babin Potok, Općina Vrhovine, Lika-Senj County, 53223, 克罗地亚;克羅埃西亞;克羅地亞",
+  "query": "Plitvice 克罗地亚",
+  "matched": false
+ },
+ "克罗地亚|扎达尔": {
+  "lat": 44.1168594,
+  "lon": 15.2353257,
+  "display": "Zadar, Grad Zadar, Zadar County, 克罗地亚;克羅埃西亞;克羅地亞",
+  "query": "扎达尔 Zadar 克罗地亚",
+  "matched": false
+ },
+ "克罗地亚|斯普利特": {
+  "lat": 43.5116383,
+  "lon": 16.4399659,
+  "display": "Split, Grad Split, Split-Dalmatia County, 克罗地亚;克羅埃西亞;克羅地亞",
+  "query": "斯普利特 Split 克罗地亚",
+  "matched": false
+ },
+ "克罗地亚|杜布罗夫尼克": {
+  "lat": 42.6491029,
+  "lon": 18.0939501,
+  "display": "Dubrovnik, 杜布罗夫斯克-内雷特瓦县, 克罗地亚;克羅埃西亞;克羅地亞",
+  "query": "杜布罗夫尼克 Dubrovnik 克罗地亚",
+  "matched": false
+ },
+ "克罗地亚|罗维尼": {
+  "lat": 45.0807411,
+  "lon": 13.6417282,
+  "display": "Grad Rovinj, Istria County, 克罗地亚;克羅埃西亞;克羅地亞",
+  "query": "罗维尼 Istria 克罗地亚",
+  "matched": false
+ },
+ "克罗地亚|赫瓦尔": {
+  "lat": 43.1723237,
+  "lon": 16.4421753,
+  "display": "Hvar town, Split-Dalmatia County, 克罗地亚;克羅埃西亞;克羅地亞",
+  "query": "赫瓦尔 克罗地亚",
+  "matched": false
+ },
+ "冰岛|蓝湖": {
+  "lat": 63.8800487,
+  "lon": -22.4493538,
+  "display": "藍湖, 9, Norðurljósavegur, 格林达维克, Grindavíkurbær, Southern Peninsula, 241, 冰岛 / 冰島",
+  "query": "蓝湖 Blue 冰岛",
+  "matched": false
+ },
+ "冰岛|阿克雷里": {
+  "lat": 65.6853853,
+  "lon": -18.1225152,
+  "display": "Háskólinn á Akureyri, Norðurslóð, 阿克雷里, Northeastern Region, 603, 冰岛 / 冰島",
+  "query": "阿克雷里 Akureyri 冰岛",
+  "matched": false
+ },
+ "冰岛|雷克雅未克": {
+  "lat": 64.145981,
+  "lon": -21.9422367,
+  "display": "雷克雅維克, Capital Region, 冰岛 / 冰島",
+  "query": "雷克雅未克 冰岛",
+  "matched": false
+ },
+ "冰岛|韦斯特曼": {
+  "lat": 63.4401009,
+  "lon": -20.2785899,
+  "display": "韦斯特曼纳埃亚尔, Southern Region, 900, 冰岛 / 冰島",
+  "query": "韦斯特曼 Vestmannaeyjar 冰岛",
+  "matched": false
+ },
+ "冰岛|黄金圈": {
+  "lat": 64.2223872,
+  "lon": -20.7268518,
+  "display": "Golden Circle Cabins, 1, Laugarvatnsvegur, Laugarvatn, Bláskógabyggð, Southern Region, 840, 冰岛 / 冰島",
+  "query": "Golden 冰岛",
+  "matched": false
+ },
+ "加拿大|卡尔加里": {
+  "lat": 51.0478456,
+  "lon": -114.0847639,
+  "display": "中华人民共和国驻卡尔加里总领事馆, 1011, 6 Avenue SW, Downtown West End, 卡尔加里;卡加利, 艾伯塔省;亞伯達省, T2P 0W1, 加拿大",
+  "query": "卡尔加里 Calgary 加拿大",
+  "matched": false
+ },
+ "加拿大|多伦多": {
+  "lat": 43.6425637,
+  "lon": -79.3870872,
+  "display": "加拿大國家電視塔, 290, Bremner Boulevard, Harbourfront-CityPlace, Downtown, Toronto, Golden Horseshoe, 安大略, M5V 3L9, 加拿大",
+  "query": "多伦多 Toronto 加拿大",
+  "matched": false
+ },
+ "加拿大|惠斯勒": {
+  "lat": 50.1171903,
+  "lon": -122.9543022,
+  "display": "Whistler, Squamish-Lillooet Regional District, 不列颠哥伦比亚省;英屬哥倫比亞省;卑詩省, 加拿大",
+  "query": "Whistler 加拿大",
+  "matched": false
+ },
+ "加拿大|渥太华": {
+  "lat": 45.4208777,
+  "lon": -75.6901106,
+  "display": "渥太华;渥太華, 東安大略;东安大略, 安大略, 加拿大",
+  "query": "渥太华 加拿大",
+  "matched": false
+ },
+ "加拿大|温哥华": {
+  "lat": 49.2608724,
+  "lon": -123.113952,
+  "display": "溫哥華, Metro Vancouver Regional District, 不列颠哥伦比亚省;英屬哥倫比亞省;卑詩省, 加拿大",
+  "query": "温哥华 Vancouver 加拿大",
+  "matched": false
+ },
+ "加拿大|爱德华王子岛": {
+  "lat": 46.5036807,
+  "lon": -63.595411,
+  "display": "爱德华王子岛, 加拿大",
+  "query": "爱德华王子岛 PEI 加拿大",
+  "matched": false
+ },
+ "加拿大|班夫": {
+  "lat": 51.1486645,
+  "lon": -115.5567293,
+  "display": "班夫贡多拉停车场, Lower Sulphur Mountain Trail, Sulphur Mountain District, Improvement District No. 9, 艾伯塔省;亞伯達省, T1L 1K2, 加拿大",
+  "query": "班夫 Banff 加拿大",
+  "matched": false
+ },
+ "加拿大|蒙特利尔": {
+  "lat": 45.5031824,
+  "lon": -73.5698065,
+  "display": "蒙特利尔, 蒙特利尔城市群, Montreal (administrative region), 魁北克省, 加拿大",
+  "query": "蒙特利尔 加拿大",
+  "matched": false
+ },
+ "加拿大|魁北克城": {
+  "lat": 46.8137431,
+  "lon": -71.2084061,
+  "display": "魁北克市, 魁北克市城市群, Capitale-Nationale, 魁北克省, 加拿大",
+  "query": "魁北克城 加拿大",
+  "matched": false
+ },
+ "加拿大|黄刀镇": {
+  "lat": 62.4573867,
+  "lon": -114.4411147,
+  "display": "黄刀镇机场, Osprey Road, Engle Business District, 耶洛奈夫, North Slave Region, 西北地区, X1A 3T4, 加拿大",
+  "query": "黄刀镇 Yellowknife 加拿大",
+  "matched": false
+ },
+ "加纳|库马西": {
+  "lat": 6.6985605,
+  "lon": -1.6233086,
+  "display": "库马西, Kumasi Metropolitan District, 阿散蒂大區, AK-010-1295, 加纳",
+  "query": "库马西 Kumasi 加纳",
+  "matched": false
+ },
+ "加纳|阿克拉": {
+  "lat": 5.7752416,
+  "lon": -0.2887631,
+  "display": "Samsam Odumase M/A Basic School, Hebron-Aburi Road, Yaw Gyan, Addoman, Ga West Municipal District, 大阿克拉大區, EG-218-7250, ",
+  "query": "阿克拉 Ghana 加纳",
+  "matched": false
+ },
+ "匈牙利|圣安德烈": {
+  "lat": 47.6677606,
+  "lon": 19.0760467,
+  "display": "Szentendre, Szentendrei járás, Pest, Central Hungary, 2000, 匈牙利",
+  "query": "Szentendre 匈牙利",
+  "matched": false
+ },
+ "匈牙利|埃格尔": {
+  "lat": 47.9041103,
+  "lon": 20.3794997,
+  "display": "埃格尔城堡, Sánc, 埃格爾, Egri járás, Heves, North Hungary, Great Plain and North, 匈牙利",
+  "query": "埃格尔 Eger 匈牙利",
+  "matched": false
+ },
+ "匈牙利|巴拉顿湖": {
+  "lat": 46.8839313,
+  "lon": 17.8476796,
+  "display": "巴拉顿湖, Veszprém, Central Transdanubia, Transdanubia, 匈牙利",
+  "query": "巴拉顿湖 匈牙利",
+  "matched": false
+ },
+ "匈牙利|布达佩斯": {
+  "lat": 47.4978789,
+  "lon": 19.0402383,
+  "display": "布達佩斯, Budapest, Central Hungary, 匈牙利",
+  "query": "布达佩斯 Budapest 匈牙利",
+  "matched": false
+ },
+ "北马其顿|奥赫里德": {
+  "lat": 41.1170203,
+  "lon": 20.8017715,
+  "display": "Ohrid, Municipality of Ohrid, 6000, 北马其顿 / 北馬其頓",
+  "query": "Ohrid 北马其顿",
+  "matched": false
+ },
+ "北马其顿|斯科普里": {
+  "lat": 41.9962164,
+  "lon": 21.4318935,
+  "display": "斯科普里, City of Skopje, 北马其顿 / 北馬其頓",
+  "query": "斯科普里 Skopje 北马其顿",
+  "matched": false
+ },
+ "北马其顿|马夫罗沃": {
+  "lat": 41.6894757,
+  "lon": 20.7582627,
+  "display": "馬夫羅沃湖, Mavrovo, Municipality of Mavrovo and Rostusha, 北马其顿 / 北馬其頓",
+  "query": "马夫罗沃 Mavrovo 北马其顿",
+  "matched": false
+ },
+ "南非|克尼斯纳": {
+  "lat": -34.035734,
+  "lon": 23.048485,
+  "display": "Knysna, 喬治, 西開普省, 6570, 南非",
+  "query": "Knysna 南非",
+  "matched": false
+ },
+ "南非|克鲁格": {
+  "lat": -25.3817374,
+  "lon": 31.1070139,
+  "display": "克魯格姆普馬蘭加國際機場, ABB Road, Mbombela Ward 38, eMankayana, Mbombela, Ehlanzeni District Municipality, 姆普马兰加省, 1245, 南非",
+  "query": "克鲁格 南非",
+  "matched": false
+ },
+ "南非|开普敦": {
+  "lat": -33.9288301,
+  "lon": 18.4172197,
+  "display": "開普敦/开普敦, City of Cape Town, 西開普省, 8001, 南非",
+  "query": "开普敦 Cape 南非",
+  "matched": false
+ },
+ "南非|德拉肯斯堡": {
+  "lat": -28.6129163,
+  "lon": 29.1268636,
+  "display": "Drakensberg, Okhahlamba Ward 10, Okhahlamba Local Municipality, Uthukela District Municipality, KwaZulu-Natal, 3354, 南非",
+  "query": "Drakensberg 南非",
+  "matched": false
+ },
+ "南非|斯泰伦博斯": {
+  "lat": -33.9288301,
+  "lon": 18.4172197,
+  "display": "開普敦/开普敦, City of Cape Town, 西開普省, 8001, 南非",
+  "query": "Cape 南非",
+  "matched": false
+ },
+ "南非|约翰内斯堡": {
+  "lat": -26.205,
+  "lon": 28.049722,
+  "display": "约翰内斯堡/約翰内斯堡, City of Johannesburg Metropolitan Municipality, 约翰内斯堡都市圈自治市, Gauteng, 2001, 南非",
+  "query": "约翰内斯堡 Johannesburg 南非",
+  "matched": false
+ },
+ "南非|赫曼努斯": {
+  "lat": -34.420289,
+  "lon": 19.2429982,
+  "display": "Whale, Marine Drive, Overstrand Ward 3, 赫爾馬努斯, Overstrand Local Municipality, Overberg District Municipality, 西開普省, 7200",
+  "query": "Whale 南非",
+  "matched": false
+ },
+ "博茨瓦纳|奥卡万戈": {
+  "lat": -19.1540046,
+  "lon": 22.9800936,
+  "display": "Okavango Delta, 西北區, 博茨瓦纳",
+  "query": "Okavango 博茨瓦纳",
+  "matched": false
+ },
+ "博茨瓦纳|莫雷米": {
+  "lat": -22.5712582,
+  "lon": 27.4479204,
+  "display": "Moremi, 中部區, 博茨瓦纳",
+  "query": "Moremi 博茨瓦纳",
+  "matched": false
+ },
+ "博茨瓦纳|马卡迪卡迪": {
+  "lat": -20.5107645,
+  "lon": 24.8106007,
+  "display": "Makgadikgadi Pans National Park, 中部區, 博茨瓦纳",
+  "query": "Makgadikgadi 博茨瓦纳",
+  "matched": false
+ },
+ "卡塔尔|北部": {
+  "lat": 26.0517166,
+  "lon": 51.2005821,
+  "display": "北部区, 卡塔尔",
+  "query": "北部 Al 卡塔尔",
+  "matched": false
+ },
+ "卡塔尔|多哈": {
+  "lat": 25.3108807,
+  "lon": 51.5081812,
+  "display": "多哈, 卡塔尔",
+  "query": "多哈 卡塔尔",
+  "matched": false
+ },
+ "卢旺达|基伍湖": {
+  "lat": -2.0419009,
+  "lon": 29.2276815,
+  "display": "基伍湖, 西部省, 卢旺达 / 盧安達",
+  "query": "基伍湖 卢旺达",
+  "matched": false
+ },
+ "卢旺达|基加利": {
+  "lat": -1.9534357,
+  "lon": 30.1140089,
+  "display": "基加利, 卢旺达 / 盧安達",
+  "query": "基加利 卢旺达",
+  "matched": false
+ },
+ "卢森堡|卢森堡市": {
+  "lat": 49.6112768,
+  "lon": 6.129799,
+  "display": "卢森堡 / 盧森堡, Canton Luxembourg, 卢森堡 / 盧森堡",
+  "query": "Luxembourg 卢森堡",
+  "matched": false
+ },
+ "卢森堡|埃希特纳赫": {
+  "lat": 49.8120961,
+  "lon": 6.4214859,
+  "display": "Echternach, Canton Echternach, 卢森堡 / 盧森堡",
+  "query": "Echternach 卢森堡",
+  "matched": false
+ },
+ "卢森堡|埃特尔斯克": {
+  "lat": 41.1147357,
+  "lon": -1.0888585,
+  "display": "圣克鲁斯德诺格拉斯, Jiloca, 特魯埃爾, 阿拉贡, 西班牙",
+  "query": "埃特尔斯克",
+  "matched": false
+ },
+ "卢森堡|穆勒塔尔": {
+  "lat": 49.7902688,
+  "lon": 6.3071067,
+  "display": "Mullerthal, Waldbillig, Canton Echternach, 6245, 卢森堡 / 盧森堡",
+  "query": "Mullerthal 卢森堡",
+  "matched": false
+ },
+ "卢森堡|蒙多夫": {
+  "lat": 49.5118084,
+  "lon": 6.2965028,
+  "display": "Mondorf, Liaison avec la Sarre, Ellange Gare, Ellange, Mondorf-les-Bains, Canton Remich, 5691, 卢森堡 / 盧森堡",
+  "query": "Mondorf 卢森堡",
+  "matched": false
+ },
+ "印度|乌代布尔": {
+  "lat": 24.578721,
+  "lon": 73.6862571,
+  "display": "Udaipur, Girwa Tehsil, Udaipur, 拉贾斯坦邦, 313001, 印度",
+  "query": "Udaipur 印度",
+  "matched": false
+ },
+ "印度|列城": {
+  "lat": 34.1642029,
+  "lon": 77.5848133,
+  "display": "列城, 列城县, 拉达克中央直辖区, 194101, 印度, 列城县",
+  "query": "列城 Ladakh 印度",
+  "matched": false
+ },
+ "印度|加尔各答": {
+  "lat": 22.5726459,
+  "lon": 88.3638953,
+  "display": "加尔各答, Kolkata Metropolitan Area, 加尔各答县, 西孟加拉邦, 印度",
+  "query": "加尔各答 Kolkata 印度",
+  "matched": false
+ },
+ "印度|喀拉拉": {
+  "lat": 10.7681928,
+  "lon": 76.6521319,
+  "display": "帕拉卡德, Palakkad, 喀拉拉邦, 678001, 印度",
+  "query": "喀拉拉 Kerala 印度",
+  "matched": false
+ },
+ "印度|孟买": {
+  "lat": 19.054999,
+  "lon": 72.8692035,
+  "display": "孟买, Mumbai Suburban District, 马哈拉施特拉邦, 400051, 印度",
+  "query": "孟买 Mumbai 印度",
+  "matched": false
+ },
+ "印度|德里": {
+  "lat": 28.6664535,
+  "lon": 77.2169781,
+  "display": "德里国家首都辖区, Old Delhi, 德里国家首都辖区, 印度",
+  "query": "德里 Delhi 印度",
+  "matched": false
+ },
+ "印度|斋普尔": {
+  "lat": 26.9154576,
+  "lon": 75.8189817,
+  "display": "斋浦尔, Jaipur Municipal Corporation, Jaipur Tehsil, 齋浦爾, 拉贾斯坦邦, 302001, 印度",
+  "query": "斋普尔 Jaipur 印度",
+  "matched": false
+ },
+ "印度|普什卡": {
+  "lat": 26.4876472,
+  "lon": 74.5578484,
+  "display": "Pushkar, Pushkar Tehsil, Ajmer, 拉贾斯坦邦, 305022, 印度",
+  "query": "Pushkar 印度",
+  "matched": false
+ },
+ "印度|普里": {
+  "lat": 23.7750823,
+  "lon": 91.7025091,
+  "display": "特里普拉邦, 印度",
+  "query": "普里 印度",
+  "matched": false
+ },
+ "印度|果阿": {
+  "lat": 15.6038925,
+  "lon": 73.9967006,
+  "display": "北果阿, 果阿邦, 印度",
+  "query": "果阿 Goa 印度",
+  "matched": false
+ },
+ "印度|瑞诗凯诗": {
+  "lat": 30.1086537,
+  "lon": 78.2916193,
+  "display": "Rishikesh, Dehradun, 北安恰尔邦, 249201, 印度",
+  "query": "Rishikesh 印度",
+  "matched": false
+ },
+ "印度|瓦拉纳西": {
+  "lat": 25.3356491,
+  "lon": 83.0076292,
+  "display": "瓦拉纳西, Sadar, 瓦拉纳西, 北方邦, 221001, 印度",
+  "query": "瓦拉纳西 Varanasi 印度",
+  "matched": false
+ },
+ "印度|科纳克": {
+  "lat": 14.9562045,
+  "lon": 75.7896741,
+  "display": "卡纳塔克邦, 印度",
+  "query": "科纳克 印度",
+  "matched": false
+ },
+ "印度|科钦": {
+  "lat": 9.9679032,
+  "lon": 76.2444378,
+  "display": "科钦, Kochi, Ernakulam, 喀拉拉邦, 682001, 印度",
+  "query": "科钦 Kochi 印度",
+  "matched": false
+ },
+ "印度|那加兰": {
+  "lat": 26.1630556,
+  "lon": 94.5884911,
+  "display": "那加兰邦, 印度",
+  "query": "那加兰 印度",
+  "matched": false
+ },
+ "印度|阿姆利则": {
+  "lat": 31.6356659,
+  "lon": 74.8787496,
+  "display": "阿姆利则, Amritsar I Tahsil, Amritsar, 旁遮普邦, 143001, 印度",
+  "query": "阿姆利则 Amritsar 印度",
+  "matched": false
+ },
+ "印度|阿格拉": {
+  "lat": 27.1798258,
+  "lon": 78.0208223,
+  "display": "阿格拉堡, SH62, Taj Ganj, 阿格拉, Agra, 北方邦, 282004, 印度",
+  "query": "阿格拉 Taj 印度",
+  "matched": false
+ },
+ "危地马拉|圣地亚哥": {
+  "lat": 24.5776439,
+  "lon": -81.7714555,
+  "display": "Alley, 基韦斯特, 门罗县;門羅郡, 佛罗里达州;佛羅里達州, 33040, 美国;美國",
+  "query": "All 危地马拉",
+  "matched": false
+ },
+ "危地马拉|塞穆克": {
+  "lat": 16.065463,
+  "lon": -89.2919086,
+  "display": "Semuc, San Luis, 佩滕省, 危地马拉;危地馬拉;瓜地馬拉",
+  "query": "Semuc 危地马拉",
+  "matched": false
+ },
+ "危地马拉|安提瓜": {
+  "lat": 14.5567814,
+  "lon": -90.7337346,
+  "display": "Antigua Guatemala, Sacatepéquez, 危地马拉;危地馬拉;瓜地馬拉",
+  "query": "Antigua 危地马拉",
+  "matched": false
+ },
+ "厄瓜多尔|加拉帕戈斯": {
+  "lat": -0.3157284,
+  "lon": -78.5533122,
+  "display": "Las Gal Axias, Quitumbe Ñan, Conjunto Habitacional Jardines de Guamaní, Guamaní alto, Guamaní, 基多, 基托縣, Pichincha, 17071",
+  "query": "Gal 厄瓜多尔",
+  "matched": false
+ },
+ "厄瓜多尔|基多": {
+  "lat": -0.2201641,
+  "lon": -78.5123274,
+  "display": "基多, 基托縣, Pichincha, 170130, 厄瓜多尔 / 厄瓜多",
+  "query": "基多 Quito 厄瓜多尔",
+  "matched": false
+ },
+ "厄瓜多尔|奥塔瓦洛": {
+  "lat": 0.2227637,
+  "lon": -78.2454274,
+  "display": "Otavalo, Imbabura, 厄瓜多尔 / 厄瓜多",
+  "query": "Otavalo 厄瓜多尔",
+  "matched": false
+ },
+ "厄瓜多尔|昆卡": {
+  "lat": -2.8974072,
+  "lon": -79.0041726,
+  "display": "昆卡, Cuenca, Azuay, 010101, 厄瓜多尔 / 厄瓜多",
+  "query": "昆卡 Cuenca 厄瓜多尔",
+  "matched": false
+ },
+ "古巴|哈瓦那": {
+  "lat": 23.135305,
+  "lon": -82.3589631,
+  "display": "哈瓦那, Havana, Habana del Este, 10000, 古巴",
+  "query": "哈瓦那 Havana 古巴",
+  "matched": false
+ },
+ "古巴|圣地亚哥": {
+  "lat": 20.0214263,
+  "lon": -75.8294928,
+  "display": "古巴圣地亚哥, Distrito Antonio Maceo, Santiago de Cuba, 古巴",
+  "query": "圣地亚哥 Santiago 古巴",
+  "matched": false
+ },
+ "哈萨克斯坦|恰伦": {
+  "lat": 43.5150739,
+  "lon": 79.2019456,
+  "display": "恰伦国家公园, 維吾爾區, 阿拉木图州, 哈萨克斯坦",
+  "query": "恰伦 Charyn 哈萨克斯坦",
+  "matched": false
+ },
+ "哈萨克斯坦|阿尔金埃梅尔": {
+  "lat": 43.1872987,
+  "lon": 76.9796429,
+  "display": "Altyn, Медеу ауданы, 阿拉木图, 哈萨克斯坦",
+  "query": "Altyn 哈萨克斯坦",
+  "matched": false
+ },
+ "哈萨克斯坦|阿拉木图": {
+  "lat": 43.2363924,
+  "lon": 76.9457275,
+  "display": "阿拉木图, 哈萨克斯坦",
+  "query": "阿拉木图 Almaty 哈萨克斯坦",
+  "matched": false
+ },
+ "哈萨克斯坦|阿斯塔纳": {
+  "lat": 51.1282804,
+  "lon": 71.4304708,
+  "display": "阿斯塔纳, 010000, 哈萨克斯坦",
+  "query": "阿斯塔纳 Astana 哈萨克斯坦",
+  "matched": false
+ },
+ "哥伦比亚|卡利": {
+  "lat": 3.4108435,
+  "lon": -76.5812127,
+  "display": "卡利, Sur, Valle del Cauca, RAP Pacífico, 哥伦比亚",
+  "query": "卡利 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|卡塔赫纳": {
+  "lat": 10.4265566,
+  "lon": -75.5441671,
+  "display": "卡塔赫纳, Dique, Bolívar, RAP Caribe, 哥伦比亚",
+  "query": "卡塔赫纳 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|圣玛尔塔": {
+  "lat": 11.2320944,
+  "lon": -74.1950916,
+  "display": "圣玛尔塔, Santa Marta, Magdalena, RAP Caribe, 哥伦比亚",
+  "query": "圣玛尔塔 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|巴兰基亚": {
+  "lat": 10.9938599,
+  "lon": -74.7926118,
+  "display": "巴兰基亚, Barranquilla, Atlántico, RAP Caribe, 哥伦比亚",
+  "query": "巴兰基亚 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|帕斯托": {
+  "lat": 4.5896248,
+  "lon": -74.1049061,
+  "display": "Carnaval, Diagonal 17C Sur, Valvanera, UPZs de Bogotá, Localidad Antonio Nariño, 波哥大, Bogota, Capital District, RAP (Esp",
+  "query": "Carnaval 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|波哥大": {
+  "lat": 4.6533817,
+  "lon": -74.0836331,
+  "display": "波哥大, Bogota, Capital District, RAP (Especial) Central, 哥伦比亚",
+  "query": "波哥大 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|萨伦托": {
+  "lat": 6.9085795,
+  "lon": -75.0759712,
+  "display": "coffee, Carrera 22, Amalfi, Nordeste, Antioquia, RAP del Agua y la Montaña, 052840, 哥伦比亚",
+  "query": "Coffee 哥伦比亚",
+  "matched": false
+ },
+ "哥伦比亚|麦德林": {
+  "lat": 6.2443382,
+  "lon": -75.573553,
+  "display": "麦德林, Medellín, Valle de Aburrá, Antioquia, RAP del Agua y la Montaña, 哥伦比亚",
+  "query": "麦德林 哥伦比亚",
+  "matched": false
+ },
+ "哥斯达黎加|圣何塞": {
+  "lat": 9.6313549,
+  "lon": -84.0670548,
+  "display": "圣何塞省, 哥斯达黎加 / 哥斯大黎加",
+  "query": "圣何塞 哥斯达黎加",
+  "matched": false
+ },
+ "哥斯达黎加|奥斯修纳尔": {
+  "lat": 9.9985504,
+  "lon": -85.7030674,
+  "display": "Ostional, Cuajiniquil, 圣克鲁斯县, 瓜纳卡斯特省, 50306, 哥斯达黎加 / 哥斯大黎加",
+  "query": "Ostional 哥斯达黎加",
+  "matched": false
+ },
+ "哥斯达黎加|帕尔马雷斯": {
+  "lat": 9.9470273,
+  "lon": -84.0540993,
+  "display": "Sala de Fiestas Eclípse, Calle 53, La Maravilla, Guadalupe, Goicoechea, 聖荷西, 圣何塞省, 10801, 哥斯达黎加 / 哥斯大黎加",
+  "query": "Fiestas 哥斯达黎加",
+  "matched": false
+ },
+ "哥斯达黎加|蒙特维多": {
+  "lat": 10.2911515,
+  "lon": -84.8136439,
+  "display": "Monteverde, 蓬塔雷纳斯省, 61201, 哥斯达黎加 / 哥斯大黎加",
+  "query": "Monteverde 哥斯达黎加",
+  "matched": false
+ },
+ "哥斯达黎加|阿雷纳": {
+  "lat": 10.4620845,
+  "lon": -84.7034096,
+  "display": "Arenal Volcano, La Fortuna, San Carlos, 阿拉胡埃拉省, 21007, 哥斯达黎加 / 哥斯大黎加",
+  "query": "Arenal 哥斯达黎加",
+  "matched": false
+ },
+ "土耳其|以弗所": {
+  "lat": 37.9404456,
+  "lon": 27.3393194,
+  "display": "以弗所, Efes Harabeleri Yolu, Atatürk Mahallesi, 塞尔丘克, Izmir, 爱琴海地区, 35920, 土耳其",
+  "query": "以弗所 土耳其",
+  "matched": false
+ },
+ "土耳其|伊斯坦布尔": {
+  "lat": 41.006381,
+  "lon": 28.9758715,
+  "display": "伊斯坦布尔 / 伊斯坦堡, Fatih, 伊斯坦布尔省, 马尔马拉大区, 34122, 土耳其",
+  "query": "伊斯坦布尔 土耳其",
+  "matched": false
+ },
+ "土耳其|内姆鲁特": {
+  "lat": 36.6884526,
+  "lon": 117.5672732,
+  "display": "山东波科数控设备有限公司TPS内充气玻璃加工设备技改项目(在建), 双山街道, 章丘区, 济南市, 山东省, 中国",
+  "query": "内姆鲁特",
+  "matched": false
+ },
+ "土耳其|卡帕多奇亚": {
+  "lat": 38.6386124,
+  "lon": 34.8455184,
+  "display": "卡帕多奇亞, 格雷梅, Nevşehir, 内夫谢希尔省, 中部安那托利亚地区, 50180, 土耳其",
+  "query": "卡帕多奇亚 土耳其",
+  "matched": false
+ },
+ "土耳其|安塔利亚": {
+  "lat": 36.8865728,
+  "lon": 30.7030242,
+  "display": "安塔利亚, 穆拉特帕夏, 安塔利亞, 地中海地区, 07050, 土耳其",
+  "query": "安塔利亚 Antalya 土耳其",
+  "matched": false
+ },
+ "土耳其|棉花堡": {
+  "lat": 37.9165626,
+  "lon": 29.122307,
+  "display": "棉花堡, 尼兹利省, 爱琴海地区, 土耳其",
+  "query": "棉花堡 土耳其",
+  "matched": false
+ },
+ "土耳其|番红花城": {
+  "lat": 41.2453502,
+  "lon": 32.6930937,
+  "display": "土耳其澡堂, 78-04, Atatürk, 番紅花城, 卡拉比克省, 黑海地区, 78600, 土耳其",
+  "query": "番红花城 Safranbolu 土耳其",
+  "matched": false
+ },
+ "土耳其|科尼亚": {
+  "lat": 37.872734,
+  "lon": 32.4924376,
+  "display": "科尼亚, Selçuklu, 科尼亚省, 中部安那托利亚地区, 42040, 土耳其",
+  "query": "科尼亚 土耳其",
+  "matched": false
+ },
+ "坦桑尼亚|乞力马扎罗": {
+  "lat": -3.0786534,
+  "lon": 37.4198556,
+  "display": "Kilimanjaro, 乞力馬扎羅區, Northern Zone, 坦桑尼亚",
+  "query": "Kilimanjaro 坦桑尼亚",
+  "matched": false
+ },
+ "坦桑尼亚|塞伦盖蒂": {
+  "lat": -1.962263,
+  "lon": 34.7690573,
+  "display": "Serengeti, 馬拉區, Lake Zone, 31611, 坦桑尼亚",
+  "query": "Serengeti 坦桑尼亚",
+  "matched": false
+ },
+ "坦桑尼亚|桑给巴尔": {
+  "lat": -6.1653854,
+  "lon": 39.2386951,
+  "display": "Zanzibar Urban/West, Zanzibar, 坦桑尼亚",
+  "query": "桑给巴尔 坦桑尼亚",
+  "matched": false
+ },
+ "埃及|亚历山大": {
+  "lat": 31.1991806,
+  "lon": 29.8951716,
+  "display": "亚历山大港, 亞歷山大省, 21519, 埃及",
+  "query": "亚历山大 Alexandria 埃及",
+  "matched": false
+ },
+ "埃及|卢克索": {
+  "lat": 25.699525,
+  "lon": 32.6390695,
+  "display": "卢克索神庙, Kornish Al Nile Street, Luxor City, Luxor, 樂蜀省, 85951, 埃及",
+  "query": "卢克索 Luxor 埃及",
+  "matched": false
+ },
+ "埃及|吉萨": {
+  "lat": 29.9870753,
+  "lon": 31.2118063,
+  "display": "Giza, 吉薩省, 12524, 埃及",
+  "query": "吉萨 Giza 埃及",
+  "matched": false
+ },
+ "埃及|开罗": {
+  "lat": 30.0443879,
+  "lon": 31.2357257,
+  "display": "开罗, 埃及",
+  "query": "开罗 Cairo 埃及",
+  "matched": false
+ },
+ "埃及|锡瓦": {
+  "lat": 29.2076755,
+  "lon": 33.8119441,
+  "display": "南西奈省, 埃及",
+  "query": "锡瓦 埃及",
+  "matched": false
+ },
+ "埃及|阿斯旺": {
+  "lat": 22.3371195,
+  "lon": 31.6257973,
+  "display": "阿布辛贝神庙, Al Maabd Street, Abu Simbel City, 阿斯旺省, 81525, 埃及",
+  "query": "阿斯旺 Aswan 埃及",
+  "matched": false
+ },
+ "埃塞俄比亚|亚的斯亚贝巴": {
+  "lat": 9.0,
+  "lon": 38.75,
+  "display": "亚的斯亚贝巴, 埃塞俄比亚",
+  "query": "亚的斯亚贝巴 埃塞俄比亚",
+  "matched": false
+ },
+ "埃塞俄比亚|拉利贝拉": {
+  "lat": 12.0360639,
+  "lon": 39.0456845,
+  "display": "Lalibela, North Wollo Zone, 阿姆哈拉州, 6500, 埃塞俄比亚",
+  "query": "Lalibela 埃塞俄比亚",
+  "matched": false
+ },
+ "埃塞俄比亚|贡德尔": {
+  "lat": 12.7119412,
+  "lon": 37.3001961,
+  "display": "北贡德尔地区, 阿姆哈拉州, 6200, 埃塞俄比亚",
+  "query": "贡德尔 Gondar 埃塞俄比亚",
+  "matched": false
+ },
+ "埃塞俄比亚|达纳基尔": {
+  "lat": 13.9528181,
+  "lon": 40.6366886,
+  "display": "Danakil Depression, Zone 2, 阿法尔州, 埃塞俄比亚",
+  "query": "Danakil 埃塞俄比亚",
+  "matched": false
+ },
+ "塞内加尔|圣路易": {
+  "lat": 16.028586,
+  "lon": -16.5048057,
+  "display": "圣路易斯岛, Île Nord, Saint-Louis, Département de Saint-Louis, 聖路易區, 塞内加尔",
+  "query": "圣路易 Saint 塞内加尔",
+  "matched": false
+ },
+ "塞内加尔|戈雷岛": {
+  "lat": 14.6672047,
+  "lon": -17.3983563,
+  "display": "戈雷岛, Commune de Gorée, Arrondissement de Dakar-Plateau, 达喀尔省, 达喀尔区, 18522, 塞内加尔",
+  "query": "戈雷岛 塞内加尔",
+  "matched": false
+ },
+ "塞内加尔|达喀尔": {
+  "lat": 14.693425,
+  "lon": -17.447938,
+  "display": "达喀尔省, 达喀尔区, 塞内加尔",
+  "query": "达喀尔 塞内加尔",
+  "matched": false
+ },
+ "塞尔维亚|古查": {
+  "lat": 44.6094337,
+  "lon": 20.9661269,
+  "display": "河钢集团塞尔维亚公司, Radinac, City of Smederevo, Podunavlje Administrative District, 中塞尔维亚, 11311, 塞尔维亚",
+  "query": "Gu 塞尔维亚",
+  "matched": false
+ },
+ "塞尔维亚|塔拉": {
+  "lat": 43.9120607,
+  "lon": 19.4246246,
+  "display": "塔拉国家公园, Zlatibor Administrative District, 中塞尔维亚, 塞尔维亚",
+  "query": "塔拉 Tara 塞尔维亚",
+  "matched": false
+ },
+ "塞尔维亚|诺维萨德": {
+  "lat": 45.2551338,
+  "lon": 19.8451756,
+  "display": "諾維薩德, 諾維薩德市, 南巴奇卡州, 伏伊伏丁那, 塞尔维亚",
+  "query": "诺维萨德 Novi 塞尔维亚",
+  "matched": false
+ },
+ "塞尔维亚|贝尔格莱德": {
+  "lat": 44.8178131,
+  "lon": 20.4568974,
+  "display": "贝尔格莱德/貝爾格勒/貝爾格萊德, Stari Grad Urban Municipality, 贝尔格莱德市/貝爾格勒市/貝爾格萊德, 中塞尔维亚, 11000, 塞尔维亚",
+  "query": "贝尔格莱德 Belgrade 塞尔维亚",
+  "matched": false
+ },
+ "塞浦路斯|利马索尔": {
+  "lat": 34.6852901,
+  "lon": 33.0332657,
+  "display": "利马索尔/利馬索爾, Limassol, Limassol Municipality, Limassol District, 塞浦路斯, 3085, 塞浦路斯",
+  "query": "利马索尔 Limassol 塞浦路斯",
+  "matched": false
+ },
+ "塞浦路斯|尼科西亚": {
+  "lat": 35.1746503,
+  "lon": 33.3638783,
+  "display": "尼科西亚, Nicosia Muncipality, 尼科西亚, 塞浦路斯, 1107, 塞浦路斯",
+  "query": "尼科西亚 Nicosia 塞浦路斯",
+  "matched": false
+ },
+ "塞浦路斯|帕福斯": {
+  "lat": 34.7743988,
+  "lon": 32.4231586,
+  "display": "帕福斯, Paphos District, 塞浦路斯",
+  "query": "帕福斯 Paphos 塞浦路斯",
+  "matched": false
+ },
+ "塞浦路斯|特罗多斯": {
+  "lat": 34.9233165,
+  "lon": 32.8776077,
+  "display": "Troodos, Σύμπλεγμα Κοινοτήτων Τροόδους, Limassol District, 塞浦路斯, 4800, 塞浦路斯",
+  "query": "Troodos 塞浦路斯",
+  "matched": false
+ },
+ "墨西哥|下加州": {
+  "lat": 30.0338923,
+  "lon": -115.1425107,
+  "display": "下加利福尼亚州, 墨西哥",
+  "query": "下加州 墨西哥",
+  "matched": false
+ },
+ "墨西哥|圣米格尔": {
+  "lat": 24.7725849,
+  "lon": -107.3434457,
+  "display": "San, 库利亚坎, Culiacán Rosales, Culiacán, 锡那罗亚州, 80246, 墨西哥",
+  "query": "San 墨西哥",
+  "matched": false
+ },
+ "墨西哥|坎昆": {
+  "lat": 21.1527467,
+  "lon": -86.8425761,
+  "display": "坎昆, Benito Juárez, Distrito 5, 金塔纳罗奥州, 墨西哥",
+  "query": "坎昆 墨西哥",
+  "matched": false
+ },
+ "墨西哥|墨西哥城": {
+  "lat": 19.4326296,
+  "lon": -99.1331785,
+  "display": "墨西哥城, Cuauhtémoc, 墨西哥城, 墨西哥",
+  "query": "墨西哥城 Mexico 墨西哥",
+  "matched": false
+ },
+ "墨西哥|奇琴伊察": {
+  "lat": 20.6828763,
+  "lon": -88.5687184,
+  "display": "奇琴伊察, San Felipe Nuevo, Tinum, 尤卡坦州, 墨西哥",
+  "query": "奇琴伊察 墨西哥",
+  "matched": false
+ },
+ "墨西哥|洛斯卡沃斯": {
+  "lat": 35.8857521,
+  "lon": -106.3194478,
+  "display": "新墨西哥大学洛斯阿拉莫斯分校, 4000, University Drive, Western Area, Los Alamos, Los Alamos County, 新墨西哥州, 87544, 美国;美國",
+  "query": "Los 墨西哥",
+  "matched": false
+ },
+ "墨西哥|瓜纳华托": {
+  "lat": 21.1223905,
+  "lon": -101.7170415,
+  "display": "Jol - Gua - Ber, León, 瓜纳华托州, 37353, 墨西哥",
+  "query": "瓜纳华托 Guanajuato 墨西哥",
+  "matched": false
+ },
+ "墨西哥|瓦哈卡": {
+  "lat": 17.0,
+  "lon": -96.5,
+  "display": "瓦哈卡州, 墨西哥",
+  "query": "瓦哈卡 墨西哥",
+  "matched": false
+ },
+ "多米尼加|圣多明各": {
+  "lat": 18.4980791,
+  "lon": -69.8977844,
+  "display": "多米尼加华侨中文学校, Calle 27 Oeste, Ensanche Luperón, 聖多明各, Distrito Nacional, 10401, 多明尼加",
+  "query": "圣多明各 Santo 多米尼加",
+  "matched": false
+ },
+ "多米尼加|萨马纳": {
+  "lat": 19.2036865,
+  "lon": -69.3389611,
+  "display": "萨马纳, Samaná, 82202, 多明尼加",
+  "query": "萨马纳 多米尼加",
+  "matched": false
+ },
+ "多米尼加|蓬塔卡纳": {
+  "lat": 18.556551,
+  "lon": -68.3691611,
+  "display": "蓬塔卡納, Higüey, La Altagracia, 41201, 多明尼加",
+  "query": "蓬塔卡纳 多米尼加",
+  "matched": false
+ },
+ "奥地利|哈尔施塔特": {
+  "lat": 47.5347939,
+  "lon": 13.5988875,
+  "display": "Hallstatt, Bezirk Gmunden, 上奥地利州, 4830, 奧地利",
+  "query": "Hallstatt 奥地利",
+  "matched": false
+ },
+ "奥地利|因斯布鲁克": {
+  "lat": 47.2654296,
+  "lon": 11.3927685,
+  "display": "因斯布鲁克, 蒂罗尔州, 奧地利",
+  "query": "Innsbruck 奥地利",
+  "matched": false
+ },
+ "奥地利|瓦豪": {
+  "lat": 48.3275518,
+  "lon": 15.4116456,
+  "display": "Wachau Cultural Landscape, Bezirk Krems, 下奥地利州, 奧地利",
+  "query": "Wachau 奥地利",
+  "matched": false
+ },
+ "奥地利|维也纳": {
+  "lat": 48.2061679,
+  "lon": 16.3666909,
+  "display": "奥地利国家图书馆, Josefsplatz, Kärntner Viertel, Katastralgemeinde Innere Stadt, Innere Stadt, 维也纳州, 1010, 奧地利",
+  "query": "维也纳 Wien 奥地利",
+  "matched": false
+ },
+ "奥地利|萨尔茨堡": {
+  "lat": 47.7981346,
+  "lon": 13.0464806,
+  "display": "萨尔茨堡, 萨尔茨堡州, 奧地利",
+  "query": "萨尔茨堡 Salzburg 奥地利",
+  "matched": false
+ },
+ "尼日利亚|奥孙": {
+  "lat": 7.5484047,
+  "lon": 4.4978307,
+  "display": "奥孙州, 尼日利亚",
+  "query": "奥孙 Osun 尼日利亚",
+  "matched": false
+ },
+ "尼日利亚|拉各斯": {
+  "lat": 6.4550575,
+  "lon": 3.3941795,
+  "display": "拉哥斯, Lagos Island, 拉哥斯, 100242, 尼日利亚",
+  "query": "拉各斯 Lagos 尼日利亚",
+  "matched": false
+ },
+ "尼日利亚|阿布贾": {
+  "lat": 9.0643305,
+  "lon": 7.4892974,
+  "display": "阿布贾, Municipal Area Council, 聯邦首都特區, 223140, 尼日利亚",
+  "query": "阿布贾 Abuja 尼日利亚",
+  "matched": false
+ },
+ "尼泊尔|加德满都": {
+  "lat": 27.708317,
+  "lon": 85.3205817,
+  "display": "加德满都, 巴格马蒂省, 尼泊尔",
+  "query": "加德满都 Kathmandu 尼泊尔",
+  "matched": false
+ },
+ "尼泊尔|博卡拉": {
+  "lat": 28.1878681,
+  "lon": 84.0102406,
+  "display": "尼泊爾博克拉機場, Chhinendanda-14, Pokhara-14, 博卡拉, Kaski, 甘达基省, 33700, 尼泊尔",
+  "query": "博卡拉 Pokhara 尼泊尔",
+  "matched": false
+ },
+ "尼泊尔|奇特旺": {
+  "lat": 27.5168214,
+  "lon": 84.4382935,
+  "display": "奇特旺国家公园, 巴格马蒂省, 尼泊尔",
+  "query": "奇特旺 Chitwan 尼泊尔",
+  "matched": false
+ },
+ "尼泊尔|安纳普尔纳": {
+  "lat": 27.448946,
+  "lon": 85.9320928,
+  "display": "abc, Khandadevi-03, Khandadevi, Ramechhap, 巴格马蒂省, 尼泊尔",
+  "query": "ABC 尼泊尔",
+  "matched": false
+ },
+ "尼泊尔|珠峰": {
+  "lat": 27.9880614,
+  "lon": 86.92521,
+  "display": "珠穆朗玛峰, 坤布帕桑拉姆乡村自治区, Solukhumbu, 第一省, 尼泊尔",
+  "query": "珠峰 Everest 尼泊尔",
+  "matched": false
+ },
+ "尼泊尔|蓝毗尼": {
+  "lat": 28.058903,
+  "lon": 81.625847,
+  "display": "尼泊尔根杰, NSMC-24 | Khas Karkando, Banke, 蓝毗尼省, 27900, 尼泊尔",
+  "query": "蓝毗尼 Lumbini 尼泊尔",
+  "matched": false
+ },
+ "巴哈马|哈勃岛": {
+  "lat": 25.5014209,
+  "lon": -76.6307296,
+  "display": "Harbour Island, 巴哈马",
+  "query": "Harbour 巴哈马",
+  "matched": false
+ },
+ "巴哈马|拿骚": {
+  "lat": 25.0782266,
+  "lon": -77.3383438,
+  "display": "拿骚, New Providence, 巴哈马",
+  "query": "拿骚 巴哈马",
+  "matched": false
+ },
+ "巴布亚新几内亚|塞皮克": {
+  "lat": -4.2876129,
+  "lon": 142.2513628,
+  "display": "Sepik River, Momase Region, 巴布亚新几内亚 / 巴布亞紐幾內亞 / 巴布亞新畿內亞",
+  "query": "Sepik 巴布亚新几内亚",
+  "matched": false
+ },
+ "巴布亚新几内亚|戈罗卡": {
+  "lat": -6.0730028,
+  "lon": 145.3932891,
+  "display": "Goroka, Goroka District, Eastern Highlands, Highlands Region, 巴布亚新几内亚 / 巴布亞紐幾內亞 / 巴布亞新畿內亞",
+  "query": "Goroka 巴布亚新几内亚",
+  "matched": false
+ },
+ "巴布亚新几内亚|特罗布里恩": {
+  "lat": -8.6220689,
+  "lon": 151.3329423,
+  "display": "Trobriand Islands, Kiriwina-Goodenough District, Milne Bay, Southern Region, 巴布亚新几内亚 / 巴布亞紐幾內亞 / 巴布亞新畿內亞",
+  "query": "Trobriand 巴布亚新几内亚",
+  "matched": false
+ },
+ "巴布亚新几内亚|莫尔兹比港": {
+  "lat": -9.4743301,
+  "lon": 147.1599504,
+  "display": "莫爾茲比港, National Capital District, Southern Region, 111, 巴布亚新几内亚 / 巴布亞紐幾內亞 / 巴布亞新畿內亞",
+  "query": "莫尔兹比港 巴布亚新几内亚",
+  "matched": false
+ },
+ "巴拉圭|东方市": {
+  "lat": -25.5169015,
+  "lon": -54.6168645,
+  "display": "東方市, 上巴拉那省, Región Oriental, 巴拉圭",
+  "query": "东方市 巴拉圭",
+  "matched": false,
+  "src": "nominatim"
+ },
+ "巴拉圭|亚松森": {
+  "lat": -25.2800459,
+  "lon": -57.6343814,
+  "display": "亞松森, Asunción, Distrito Capital, Región Oriental, 001013, 巴拉圭",
+  "query": "亚松森 巴拉圭",
+  "matched": false,
+  "src": "nominatim"
+ },
+ "巴拉圭|恩卡纳西翁": {
+  "lat": -27.0560079,
+  "lon": -55.7542622,
+  "display": "Jesuit Mission of Jesús de Tavarangüe, Doctor Luis Camino, Jesús de Tavarangüé, Itapúa, Región Oriental, 巴拉圭",
+  "query": "Jesuit 巴拉圭",
+  "matched": false,
+  "src": "nominatim"
+ },
+ "巴拿马|博卡斯": {
+  "lat": 9.3402964,
+  "lon": -82.2418169,
+  "display": "博卡斯德尔托罗, Bocas del Toro, 博卡斯德尔托罗省, 巴拿马 / 巴拿馬",
+  "query": "博卡斯 Bocas 巴拿马",
+  "matched": false,
+  "src": "nominatim"
+ },
+ "巴拿马|巴拿马城": {
+  "lat": 8.9714493,
+  "lon": -79.5341802,
+  "display": "巴拿馬城, Calidonia, Distrito de Panamá, 巴拿马省, 0843, 巴拿马 / 巴拿馬",
+  "query": "巴拿马城 Panama 巴拿马",
+  "matched": false,
+  "src": "nominatim"
+ },
+ "巴拿马|拉斯塔布拉斯": {
+  "lat": 8.8911183,
+  "lon": -79.7879116,
+  "display": "Avenida La Pollera Panama",
+  "query": "pollera Panama",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|伊瓜苏": {
+  "lat": -25.5304023,
+  "lon": -54.5830692,
+  "display": "Foz do Iguaçu Brazil",
+  "query": "Foz Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|圣保罗": {
+  "lat": -22.0702705,
+  "lon": -48.4333875,
+  "display": "São Paulo Brazil",
+  "query": "Paulo Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|帕林廷斯": {
+  "lat": -24.9515049,
+  "lon": -53.4458284,
+  "display": "Festival Brazil",
+  "query": "Festival Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|欧鲁普雷图": {
+  "lat": -20.3856712,
+  "lon": -43.5036166,
+  "display": "Ouro Preto Brazil",
+  "query": "Ouro Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|潘塔纳尔": {
+  "lat": -15.6040649,
+  "lon": -56.1222989,
+  "display": "Arena Pantanal Brazil",
+  "query": "Pantanal Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|累西腓": {
+  "lat": -8.0584933,
+  "lon": -34.8848193,
+  "display": "Recife Brazil",
+  "query": "Recife Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|萨尔瓦多": {
+  "lat": -12.9822499,
+  "lon": -38.4812772,
+  "display": "Salvador Brazil",
+  "query": "Salvador Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|里约热内卢": {
+  "lat": -22.9519173,
+  "lon": -43.2104585,
+  "display": "Christ the Redeemer Brazil",
+  "query": "Christ Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|马瑙斯": {
+  "lat": -3.3260273,
+  "lon": -60.6439924,
+  "display": "Amazon River Brazil",
+  "query": "Amazon Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|克里特": {
+  "lat": 35.3084952,
+  "lon": 24.4633423,
+  "display": "Crete Greece",
+  "query": "Crete Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|圣托里尼": {
+  "lat": 36.4071112,
+  "lon": 25.4566637,
+  "display": "Santorini Greece",
+  "query": "Santorini Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|塞萨洛尼基": {
+  "lat": 40.6403167,
+  "lon": 22.9352716,
+  "display": "Thessaloniki Greece",
+  "query": "Thessaloniki Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|帕特拉": {
+  "lat": 38.246242,
+  "lon": 21.7350847,
+  "display": "Patras Greece",
+  "query": "Patras Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|德尔斐": {
+  "lat": 38.4811538,
+  "lon": 22.5005486,
+  "display": "Delphi Greece",
+  "query": "Delphi Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|扎金索斯": {
+  "lat": 37.7891384,
+  "lon": 20.7900896,
+  "display": "Zakynthos Greece",
+  "query": "Zakynthos Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|米科诺斯": {
+  "lat": 37.4513937,
+  "lon": 25.3923149,
+  "display": "Mykonos Greece",
+  "query": "Mykonos Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|纳夫普利翁": {
+  "lat": 37.5659229,
+  "lon": 22.8068782,
+  "display": "Nafplio Greece",
+  "query": "Nafplio Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|罗德岛": {
+  "lat": 36.1725297,
+  "lon": 27.9194016,
+  "display": "Rhodes Greece",
+  "query": "Rhodes Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|迈泰奥拉": {
+  "lat": 39.7219048,
+  "lon": 21.6322316,
+  "display": "Meteora Greece",
+  "query": "Meteora Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "希腊|雅典": {
+  "lat": 37.9755648,
+  "lon": 23.7348324,
+  "display": "Athens Greece",
+  "query": "Athens Greece",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|德累斯顿": {
+  "lat": 51.0493286,
+  "lon": 13.7381437,
+  "display": "Dresden Germany",
+  "query": "Dresden Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|慕尼黑": {
+  "lat": 53.3724386,
+  "lon": 9.8023689,
+  "display": "nChep Germany",
+  "query": "nchen Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|新天鹅堡": {
+  "lat": 48.8599324,
+  "lon": 10.472572,
+  "display": "Romantische Straße Germany",
+  "query": "Romantische Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|柏林": {
+  "lat": 52.5173885,
+  "lon": 13.3951309,
+  "display": "Berlin Germany",
+  "query": "Berlin Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|楚格峰": {
+  "lat": 47.4923741,
+  "lon": 11.0962815,
+  "display": "Garmisch-Partenkirchen Germany",
+  "query": "Garmisch Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|汉堡": {
+  "lat": 53.5501721,
+  "lon": 10.0013165,
+  "display": "Hamburg Germany",
+  "query": "Hamburg Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|法兰克福": {
+  "lat": 50.2582575,
+  "lon": 8.6412814,
+  "display": "Frankfurt Germany Temple Germany",
+  "query": "Frankfurt Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|海德堡": {
+  "lat": 49.4093582,
+  "lon": 8.694724,
+  "display": "Heidelberg Germany",
+  "query": "Heidelberg Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|科隆": {
+  "lat": 51.4306579,
+  "lon": 6.8016119,
+  "display": "LN - NanoEnergie Technik Zentrum Germany",
+  "query": "ln Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "德国|黑森林": {
+  "lat": 48.2634439,
+  "lon": 8.1647488,
+  "display": "Black Forest Germany",
+  "query": "Schwarzwald Germany",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|五渔村": {
+  "lat": 44.1222144,
+  "lon": 9.7132501,
+  "display": "Cinque Terre Italy",
+  "query": "Cinque Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|佛罗伦萨": {
+  "lat": 43.7697955,
+  "lon": 11.2556404,
+  "display": "Florence Italy",
+  "query": "Firenze Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|博洛尼亚": {
+  "lat": 44.4938203,
+  "lon": 11.3426327,
+  "display": "Bologna Italy",
+  "query": "Bologna Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|威尼斯": {
+  "lat": 45.4371908,
+  "lon": 12.3345898,
+  "display": "Venice Italy",
+  "query": "Venezia Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|托斯卡纳": {
+  "lat": 43.4586541,
+  "lon": 11.1389204,
+  "display": "Tuscany Italy",
+  "query": "Toscana Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|梵蒂冈": {
+  "lat": 41.9030508,
+  "lon": 12.4640006,
+  "display": "Vatican Radio Italy",
+  "query": "Vatican Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|科莫湖": {
+  "lat": 39.1659425,
+  "lon": 16.1643538,
+  "display": "Lago Italy",
+  "query": "Lago Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|米兰": {
+  "lat": 45.4641943,
+  "lon": 9.1896346,
+  "display": "Milan Italy",
+  "query": "Milano Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|维罗纳": {
+  "lat": 45.4424977,
+  "lon": 10.9857377,
+  "display": "Verona Italy",
+  "query": "Verona Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|罗马": {
+  "lat": 41.9704963,
+  "lon": 12.5448151,
+  "display": "Rome Italy Temple Italy",
+  "query": "Rome Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|西西里": {
+  "lat": 37.587794,
+  "lon": 14.155048,
+  "display": "Sicily Italy",
+  "query": "Sicilia Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|那不勒斯": {
+  "lat": 40.8358846,
+  "lon": 14.2487679,
+  "display": "Naples Italy",
+  "query": "Napoli Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|锡耶纳": {
+  "lat": 45.4353282,
+  "lon": 10.98008,
+  "display": "Porta Palio Italy",
+  "query": "Palio Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "意大利|阿马尔菲": {
+  "lat": 40.63367,
+  "lon": 14.6026095,
+  "display": "Amalfi Italy",
+  "query": "Amalfi Italy",
+  "matched": false,
+  "src": "photon"
+ },
+ "拉脱维亚|采西斯": {
+  "lat": 56.9578068,
+  "lon": 24.1348955,
+  "display": "Šis ir tikai vandālisms Latvia",
+  "query": "sis Latvia",
+  "matched": false,
+  "src": "photon"
+ },
+ "拉脱维亚|里加": {
+  "lat": 56.9493977,
+  "lon": 24.1051846,
+  "display": "Riga Latvia",
+  "query": "Riga Latvia",
+  "matched": false,
+  "src": "photon"
+ },
+ "拉脱维亚|锡古尔达": {
+  "lat": 57.1540561,
+  "lon": 24.8567141,
+  "display": "Sigulda Latvia",
+  "query": "Sigulda Latvia",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|卑尔根": {
+  "lat": 60.3943055,
+  "lon": 5.3259192,
+  "display": "Bergen Norway",
+  "query": "Bergen Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|奥斯陆": {
+  "lat": 59.9133301,
+  "lon": 10.7389701,
+  "display": "Oslo Norway",
+  "query": "Oslo Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|斯塔万格": {
+  "lat": 58.986278,
+  "lon": 6.1885949,
+  "display": "Pulpit Rock Norway",
+  "query": "Preikestolen Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|松恩峡湾": {
+  "lat": 61.0919065,
+  "lon": 6.3685278,
+  "display": "Sognefjorden Norway",
+  "query": "Sognefjord Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|特罗姆瑟": {
+  "lat": 69.5311072,
+  "lon": 19.5296839,
+  "display": "Troms Norway",
+  "query": "Troms Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|盖朗厄尔": {
+  "lat": 62.1031443,
+  "lon": 7.0988588,
+  "display": "Geirangerfjord Norway",
+  "query": "Geirangerfjord Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|罗弗敦": {
+  "lat": 67.2831972,
+  "lon": 14.3731855,
+  "display": "Salten og Lofoten tingrett - Sálto ja Lufåhta diggeriektá Norway",
+  "query": "Lofoten Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|丹吉尔": {
+  "lat": 35.1687748,
+  "lon": -5.2683454,
+  "display": "Chefchaouen Morocco",
+  "query": "Chefchaouen Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|伊米尔基尔": {
+  "lat": 32.156119,
+  "lon": -5.633585,
+  "display": "Imilchil Morocco",
+  "query": "Imilchil Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|凯拉": {
+  "lat": 32.2308815,
+  "lon": -7.7944204,
+  "display": "P5 TE3 C32 Morocco",
+  "query": "te Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|卡萨布兰卡": {
+  "lat": 33.5945144,
+  "lon": -7.6200284,
+  "display": "Casablanca Morocco",
+  "query": "Casablanca Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|撒哈拉": {
+  "lat": 31.8119974,
+  "lon": -6.3475917,
+  "display": "Morocco except Western Sahara Morocco",
+  "query": "Sahara Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|沙漠": {
+  "lat": 31.7973402,
+  "lon": -6.2262093,
+  "display": "Trans Atlas Marathon checkpoint Morocco",
+  "query": "Marathon Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|索维拉": {
+  "lat": 31.5118281,
+  "lon": -9.7620903,
+  "display": "Essaouira Morocco",
+  "query": "Essaouira Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|舍夫沙万": {
+  "lat": 35.1687748,
+  "lon": -5.2683454,
+  "display": "Chefchaouen Morocco",
+  "query": "Chefchaouen Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|艾本哈杜": {
+  "lat": 30.0080602,
+  "lon": -9.3334413,
+  "display": "Chtouka-Ait Baha Province Morocco",
+  "query": "Ait Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|菲斯": {
+  "lat": 34.0346534,
+  "lon": -5.0161926,
+  "display": "Fez Morocco",
+  "query": "Fes Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "摩洛哥|马拉喀什": {
+  "lat": 31.6258257,
+  "lon": -7.9891608,
+  "display": "Marrakesh Morocco",
+  "query": "Marrakech Morocco",
+  "matched": false,
+  "src": "photon"
+ },
+ "文莱|斯里巴加湾": {
+  "lat": 4.8895453,
+  "lon": 114.9417574,
+  "display": "Bandar Seri Begawan Brunei",
+  "query": "Bandar Brunei",
+  "matched": false,
+  "src": "photon"
+ },
+ "文莱|淡布隆": {
+  "lat": 4.629184,
+  "lon": 115.1634408,
+  "display": "Temburong District Brunei",
+  "query": "Temburong Brunei",
+  "matched": false,
+  "src": "photon"
+ },
+ "斐济|亚萨瓦": {
+  "lat": -17.2909471,
+  "lon": 177.1257858,
+  "display": "Yasawa Islands Fiji",
+  "query": "Yasawa Fiji",
+  "matched": false,
+  "src": "photon"
+ },
+ "斐济|楠迪": {
+  "lat": -18.1196781,
+  "lon": 178.4385779,
+  "display": "Suva Fiji Temple Fiji",
+  "query": "Fiji Fiji",
+  "matched": false,
+  "src": "photon"
+ },
+ "斐济|玛玛努卡": {
+  "lat": -17.7495601,
+  "lon": 177.1706455,
+  "display": "Mamanuca Islands Fiji",
+  "query": "Mamanuca Fiji",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛伐克|布拉迪斯拉发": {
+  "lat": 48.1359085,
+  "lon": 17.1597441,
+  "display": "Bratislava Slovakia",
+  "query": "Bratislava Slovakia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛伐克|班斯卡": {
+  "lat": 48.735429,
+  "lon": 19.1457338,
+  "display": "Banská Bystrica Slovakia",
+  "query": "Bansk Slovakia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛伐克|高塔特拉": {
+  "lat": 49.1193647,
+  "lon": 20.0589292,
+  "display": "Grand Hotel Kempinski High Tatras Slovakia",
+  "query": "High Slovakia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛文尼亚|卢布尔雅那": {
+  "lat": 46.0500268,
+  "lon": 14.5069289,
+  "display": "Ljubljana Slovenia",
+  "query": "Ljubljana Slovenia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛文尼亚|布莱德": {
+  "lat": 46.2822654,
+  "lon": 13.8645306,
+  "display": "Lake Bohinj Slovenia",
+  "query": "Lake Slovenia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛文尼亚|波斯托伊纳": {
+  "lat": 45.7752847,
+  "lon": 14.2139937,
+  "display": "Postojna Slovenia",
+  "query": "Postojna Slovenia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛文尼亚|特里格拉夫": {
+  "lat": 46.3782982,
+  "lon": 13.8365822,
+  "display": "Triglav Slovenia",
+  "query": "Triglav Slovenia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯洛文尼亚|皮兰": {
+  "lat": 45.5284919,
+  "lon": 13.5684485,
+  "display": "Piran / Pirano Slovenia",
+  "query": "Piran Slovenia",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|加勒": {
+  "lat": 6.0328139,
+  "lon": 80.214955,
+  "display": "Galle Sri Lanka",
+  "query": "Galle Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|努沃勒埃利耶": {
+  "lat": 7.012402,
+  "lon": 80.7571612,
+  "display": "Nuwara Eliya District Sri Lanka",
+  "query": "Nuwara Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|康提": {
+  "lat": 7.2931208,
+  "lon": 80.6350358,
+  "display": "Kandy Sri Lanka",
+  "query": "Kandy Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|科伦坡": {
+  "lat": 6.9388614,
+  "lon": 79.8542005,
+  "display": "Colombo Sri Lanka",
+  "query": "Colombo Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|美蕊莎": {
+  "lat": 5.9033478,
+  "lon": 80.4949752,
+  "display": "Whale Watching Area Sri Lanka",
+  "query": "Whale Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|锡吉里亚": {
+  "lat": 7.9498094,
+  "lon": 80.7463471,
+  "display": "Sigiriya Sri Lanka",
+  "query": "Sigiriya Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "斯里兰卡|雅拉": {
+  "lat": 6.6146314,
+  "lon": 81.3774888,
+  "display": "Yala National Park - Block 4 Sri Lanka",
+  "query": "Yala Sri Lanka",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|但尼丁": {
+  "lat": -45.8740984,
+  "lon": 170.5035755,
+  "display": "Dunedin New Zealand",
+  "query": "Dunedin New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|凯库拉": {
+  "lat": -43.8360948,
+  "lon": 172.9460301,
+  "display": "The Kaik New Zealand",
+  "query": "Kaik New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|吉斯伯恩": {
+  "lat": -38.5888545,
+  "lon": 177.9681683,
+  "display": "Rhythm Camp New Zealand",
+  "query": "Rhythm New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|基督城": {
+  "lat": -43.530955,
+  "lon": 172.6364343,
+  "display": "Christchurch New Zealand",
+  "query": "Christchurch New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|奥克兰": {
+  "lat": -36.9932106,
+  "lon": 174.8902024,
+  "display": "Auckland New Zealand Temple New Zealand",
+  "query": "Auckland New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|尼尔森": {
+  "lat": -41.2710849,
+  "lon": 173.2836756,
+  "display": "Nelson New Zealand",
+  "query": "Nelson New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|怀赫科岛": {
+  "lat": -36.7931083,
+  "lon": 175.0883863,
+  "display": "Waiheke Island New Zealand",
+  "query": "Waiheke New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|惠灵顿": {
+  "lat": -41.2887953,
+  "lon": 174.7772114,
+  "display": "Wellington New Zealand",
+  "query": "Wellington New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|玛塔玛塔": {
+  "lat": -38.1372427,
+  "lon": 176.2534853,
+  "display": "Hobbiton Ticket Office New Zealand",
+  "query": "Hobbiton New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|瓦纳卡": {
+  "lat": -40.0308955,
+  "lon": 175.177316,
+  "display": "Ratana New Cemetery New Zealand",
+  "query": "naka New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|皇后镇": {
+  "lat": -45.0321923,
+  "lon": 168.661,
+  "display": "Queenstown New Zealand",
+  "query": "Queenstown New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|米尔福德": {
+  "lat": -45.2915528,
+  "lon": 167.4879931,
+  "display": "Fiordland National Park New Zealand",
+  "query": "Fiordland New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|罗托鲁瓦": {
+  "lat": -38.136073,
+  "lon": 176.2525434,
+  "display": "Rotorua New Zealand",
+  "query": "Rotorua New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|蒂卡波": {
+  "lat": -43.8934481,
+  "lon": 170.5240212,
+  "display": "Lake Tekapo / Takapō New Zealand",
+  "query": "Tekapo New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|西海岸": {
+  "lat": -43.4757369,
+  "lon": 170.198137,
+  "display": "Franz Josef Glacier New Zealand",
+  "query": "Franz New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|陶波": {
+  "lat": -38.6861033,
+  "lon": 176.0701135,
+  "display": "New Zealand Corner New Zealand",
+  "query": "Taup New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "新西兰|霍基蒂卡": {
+  "lat": -41.2903326,
+  "lon": 174.7819275,
+  "display": "Museum of New Zealand New Zealand",
+  "query": "Wildfoods New Zealand",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|东京": {
+  "lat": 34.6111186,
+  "lon": 135.5205568,
+  "display": "teamLab borderless Botanical Garden Japan",
+  "query": "teamLab Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|九州": {
+  "lat": 32.6331585,
+  "lon": 130.2860775,
+  "display": "Kyushu Region Japan",
+  "query": "Kyushu Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|京都": {
+  "lat": 35.0115754,
+  "lon": 135.7681441,
+  "display": "Kyoto Japan",
+  "query": "Kyoto Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|冲绳": {
+  "lat": 26.5707754,
+  "lon": 128.0255901,
+  "display": "Okinawa Prefecture Japan",
+  "query": "Okinawa Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|北海道": {
+  "lat": 43.4519831,
+  "lon": 142.8197834,
+  "display": "Hokkaido Japan",
+  "query": "Hokkaido Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|大阪": {
+  "lat": 34.6937569,
+  "lon": 135.5014539,
+  "display": "Osaka Japan",
+  "query": "Osaka Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|奈良": {
+  "lat": 34.6845445,
+  "lon": 135.8048359,
+  "display": "Nara Japan",
+  "query": "Nara Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|广岛": {
+  "lat": 34.3917241,
+  "lon": 132.4517589,
+  "display": "Hiroshima Japan",
+  "query": "Hiroshima Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|德岛": {
+  "lat": 34.1021279,
+  "lon": 134.2976029,
+  "display": "Awa Japan",
+  "query": "Awa Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|新潟": {
+  "lat": 35.161852,
+  "lon": 138.6763863,
+  "display": "Fuji Japan",
+  "query": "Fuji Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|札幌": {
+  "lat": 43.061936,
+  "lon": 141.3542924,
+  "display": "Sapporo Japan",
+  "query": "Sapporo Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|濑户内海": {
+  "lat": 34.6647608,
+  "lon": 134.0926948,
+  "display": "Setouchi Japan",
+  "query": "Setouchi Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|白川乡": {
+  "lat": 37.1263397,
+  "lon": 140.2107192,
+  "display": "Shirakawa Japan",
+  "query": "Shirakawa Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|箱根": {
+  "lat": 35.2323662,
+  "lon": 139.1068849,
+  "display": "Hakone Japan",
+  "query": "Hakone Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|金泽": {
+  "lat": 36.561627,
+  "lon": 136.6568822,
+  "display": "Kanazawa Japan",
+  "query": "Kanazawa Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "日本|青森": {
+  "lat": 40.8295723,
+  "lon": 140.735946,
+  "display": "Nebuta Museum Wa Rasse Japan",
+  "query": "Nebuta Japan",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|圣地亚哥": {
+  "lat": -33.4376995,
+  "lon": -70.6510671,
+  "display": "Santiago Chile",
+  "query": "Santiago Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|奇洛埃": {
+  "lat": -42.4725607,
+  "lon": -74.0966148,
+  "display": "Parque Nacional Chiloé Chile",
+  "query": "Chilo Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|瓦尔帕莱索": {
+  "lat": -33.0458456,
+  "lon": -71.6196749,
+  "display": "Valparaíso Chile",
+  "query": "Valpara Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|百内": {
+  "lat": -51.0405776,
+  "lon": -72.9845251,
+  "display": "Torres del Paine National Park Chile",
+  "query": "Torres Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|蓬塔阿雷纳斯": {
+  "lat": -33.7435391,
+  "lon": -69.9890364,
+  "display": "Punta Chile Chile",
+  "query": "Punta Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|阿塔卡马": {
+  "lat": -24.5563029,
+  "lon": -69.4226479,
+  "display": "Atacama Desert Chile",
+  "query": "Atacama Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "柬埔寨|暹粒": {
+  "lat": 13.412522,
+  "lon": 103.8665896,
+  "display": "Angkor Wat Cambodia",
+  "query": "Angkor Cambodia",
+  "matched": false,
+  "src": "photon"
+ },
+ "柬埔寨|西哈努克": {
+  "lat": 10.6220485,
+  "lon": 103.5223365,
+  "display": "Sihanoukville Cambodia",
+  "query": "Sihanoukville Cambodia",
+  "matched": false,
+  "src": "photon"
+ },
+ "柬埔寨|金边": {
+  "lat": 11.5730391,
+  "lon": 104.857807,
+  "display": "Phnom Penh Municipality Cambodia",
+  "query": "Phnom Cambodia",
+  "matched": false,
+  "src": "photon"
+ },
+ "柬埔寨|马德望": {
+  "lat": 12.9256791,
+  "lon": 103.2317136,
+  "display": "Battambang Cambodia",
+  "query": "Battambang Cambodia",
+  "matched": false,
+  "src": "photon"
+ },
+ "格鲁吉亚|卡兹别克": {
+  "lat": 42.7040815,
+  "lon": 44.4729996,
+  "display": "Kazbeksky Pass Georgia",
+  "query": "Kazbek Georgia",
+  "matched": false,
+  "src": "photon"
+ },
+ "格鲁吉亚|巴统": {
+  "lat": 41.6509502,
+  "lon": 41.6360085,
+  "display": "Batumi Georgia",
+  "query": "Batumi Georgia",
+  "matched": false,
+  "src": "photon"
+ },
+ "格鲁吉亚|第比利斯": {
+  "lat": 41.6934591,
+  "lon": 44.8014495,
+  "display": "Tbilisi Georgia",
+  "query": "Tbilisi Georgia",
+  "matched": false,
+  "src": "photon"
+ },
+ "格鲁吉亚|西格纳吉": {
+  "lat": 41.4842758,
+  "lon": 45.7241851,
+  "display": "Signagi Municipality Georgia",
+  "query": "Signagi Georgia",
+  "matched": false,
+  "src": "photon"
+ },
+ "比利时|安特卫普": {
+  "lat": 51.2211097,
+  "lon": 4.3997081,
+  "display": "Antwerp Belgium",
+  "query": "Antwerpen Belgium",
+  "matched": false,
+  "src": "photon"
+ },
+ "比利时|布姆": {
+  "lat": 51.3565019,
+  "lon": 3.2953843,
+  "display": "Tomorrowman made by the sea Belgium",
+  "query": "Tomorrowland Belgium",
+  "matched": false,
+  "src": "photon"
+ },
+ "比利时|布鲁塞尔": {
+  "lat": 50.8551025,
+  "lon": 4.3510915,
+  "display": "Bruxelles - Brussel Belgium",
+  "query": "Bruxelles Belgium",
+  "matched": false,
+  "src": "photon"
+ },
+ "比利时|布鲁日": {
+  "lat": 51.2085526,
+  "lon": 3.226772,
+  "display": "Bruges Belgium",
+  "query": "Brugge Belgium",
+  "matched": false,
+  "src": "photon"
+ },
+ "比利时|根特": {
+  "lat": 51.0538286,
+  "lon": 3.7250121,
+  "display": "Ghent Belgium",
+  "query": "Gent Belgium",
+  "matched": false,
+  "src": "photon"
+ },
+ "比利时|班什": {
+  "lat": 50.8420674,
+  "lon": 4.352735,
+  "display": "Carnaval Belgium",
+  "query": "Carnaval Belgium",
+  "matched": false,
+  "src": "photon"
+ },
+ "沙特阿拉伯|利雅得": {
+  "lat": 24.638916,
+  "lon": 46.7160104,
+  "display": "Riyadh Saudi Arabia",
+  "query": "Riyadh Saudi Arabia",
+  "matched": false,
+  "src": "photon"
+ },
+ "沙特阿拉伯|吉达": {
+  "lat": 21.5504432,
+  "lon": 39.1742363,
+  "display": "Jeddah Saudi Arabia",
+  "query": "Jeddah Saudi Arabia",
+  "matched": false,
+  "src": "photon"
+ },
+ "沙特阿拉伯|欧拉": {
+  "lat": 26.5588965,
+  "lon": 37.9596519,
+  "display": "AlUla Saudi Arabia",
+  "query": "AlUla Saudi Arabia",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|博若莱": {
+  "lat": 46.0302224,
+  "lon": 4.4148936,
+  "display": "Beaujolais France",
+  "query": "Beaujolais France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|卢瓦尔河谷": {
+  "lat": 45.7538536,
+  "lon": 4.0454737,
+  "display": "Loire France",
+  "query": "Loire France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|圣米歇尔山": {
+  "lat": 46.3821987,
+  "lon": 4.5360714,
+  "display": "La Chapelle-du-Mont-de-France France",
+  "query": "Mont France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|尼斯": {
+  "lat": 43.7009358,
+  "lon": 7.2683912,
+  "display": "Nice France",
+  "query": "Nice France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|巴黎": {
+  "lat": 48.8035403,
+  "lon": 2.1266886,
+  "display": "Versailles France",
+  "query": "Versailles France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|戛纳": {
+  "lat": 43.5515198,
+  "lon": 7.0134418,
+  "display": "Cannes France",
+  "query": "Cannes France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|斯特拉斯堡": {
+  "lat": 48.584614,
+  "lon": 7.7507127,
+  "display": "Strasbourg France",
+  "query": "Strasbourg France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|普罗旺斯": {
+  "lat": 44.0580563,
+  "lon": 6.0638506,
+  "display": "Provence-Alpes-Côte d'Azur France",
+  "query": "Provence France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|法国全境": {
+  "lat": 50.5031042,
+  "lon": 2.4521125,
+  "display": "Cauchy-à-la-Tour France",
+  "query": "Tour France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|波尔多": {
+  "lat": 44.841225,
+  "lon": -0.5800364,
+  "display": "Bordeaux France",
+  "query": "Bordeaux France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|科尔马": {
+  "lat": 48.0777517,
+  "lon": 7.3579641,
+  "display": "Colmar France",
+  "query": "Colmar France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|里昂": {
+  "lat": 45.7578137,
+  "lon": 4.8320114,
+  "display": "Lyon France",
+  "query": "Lyon France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|阿维尼翁": {
+  "lat": 43.9492493,
+  "lon": 4.8059012,
+  "display": "Avignon France",
+  "query": "Avignon France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|霞慕尼": {
+  "lat": 45.9230969,
+  "lon": 6.8700009,
+  "display": "Chamonix-Mont-Blanc France",
+  "query": "Chamonix France",
+  "matched": false,
+  "src": "photon"
+ },
+ "法国|马赛": {
+  "lat": 43.2963986,
+  "lon": 5.3777888,
+  "display": "Marseille France",
+  "query": "Marseille France",
+  "matched": false,
+  "src": "photon"
+ },
+ "波兰|克拉科夫": {
+  "lat": 50.038148,
+  "lon": 19.9584853,
+  "display": "Krakus Mound Poland",
+  "query": "Krak Poland",
+  "matched": false,
+  "src": "photon"
+ },
+ "波兰|华沙": {
+  "lat": 52.2319581,
+  "lon": 21.0067249,
+  "display": "Warsaw Poland",
+  "query": "Warsaw Poland",
+  "matched": false,
+  "src": "photon"
+ },
+ "波兰|弗罗茨瓦夫": {
+  "lat": 51.1308181,
+  "lon": 17.0828227,
+  "display": "Wroc Cars Poland",
+  "query": "Wroc Poland",
+  "matched": false,
+  "src": "photon"
+ },
+ "波兰|扎科帕内": {
+  "lat": 49.2757934,
+  "lon": 19.9692811,
+  "display": "Zakopane Poland",
+  "query": "Zakopane Poland",
+  "matched": false,
+  "src": "photon"
+ },
+ "波兰|格丁尼亚": {
+  "lat": 54.5840481,
+  "lon": 18.4967616,
+  "display": "Parking Open'er Festival/Okolicznościowy Poland",
+  "query": "Open'er Poland",
+  "matched": false,
+  "src": "photon"
+ },
+ "波兰|格但斯克": {
+  "lat": 54.3226345,
+  "lon": 18.6322032,
+  "display": "MEVO GDA332 Poland",
+  "query": "Gda Poland",
+  "matched": false,
+  "src": "photon"
+ },
+ "波黑|亚伊采": {
+  "lat": 44.3396706,
+  "lon": 17.2711786,
+  "display": "Jajce Bosnia and Herzegovina",
+  "query": "Jajce Bosnia and Herzegovina",
+  "matched": false,
+  "src": "photon"
+ },
+ "波黑|莫斯塔尔": {
+  "lat": 43.3435855,
+  "lon": 17.8076584,
+  "display": "Mostar Bosnia and Herzegovina",
+  "query": "Mostar Bosnia and Herzegovina",
+  "matched": false,
+  "src": "photon"
+ },
+ "波黑|萨拉热窝": {
+  "lat": 43.8590319,
+  "lon": 18.4200279,
+  "display": "Central Bank of Bosnia and Herzegovina Bosnia and Herzegovina",
+  "query": "Sarajevo Bosnia and Herzegovina",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|伊桑": {
+  "lat": 15.3226591,
+  "lon": 104.053513,
+  "display": "Bueng Bun Thailand",
+  "query": "Bun Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|华富里": {
+  "lat": 8.0199241,
+  "lon": 98.8314247,
+  "display": "Monkey World (left side) Thailand",
+  "query": "Monkey Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|大城": {
+  "lat": 14.3567126,
+  "lon": 100.5832004,
+  "display": "Ayutthaya Thailand",
+  "query": "Ayutthaya Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|拜县": {
+  "lat": 19.3721471,
+  "lon": 98.4358967,
+  "display": "Pai Airport Thailand",
+  "query": "Pai Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|普吉": {
+  "lat": 7.8847901,
+  "lon": 98.3891503,
+  "display": "Phuket Thailand",
+  "query": "Phuket Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|曼谷": {
+  "lat": 13.7524938,
+  "lon": 100.4935089,
+  "display": "Bangkok Thailand",
+  "query": "Bangkok Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|清莱": {
+  "lat": 18.7882778,
+  "lon": 98.9858802,
+  "display": "Chiang Mai Thailand",
+  "query": "Chiang Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|清迈": {
+  "lat": 18.7882778,
+  "lon": 98.9858802,
+  "display": "Chiang Mai Thailand",
+  "query": "Chiang Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|甲米": {
+  "lat": 8.0634637,
+  "lon": 98.9162345,
+  "display": "Krabi Thailand",
+  "query": "Krabi Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|素林": {
+  "lat": 14.8832452,
+  "lon": 103.4906845,
+  "display": "Surin Thailand",
+  "query": "Surin Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|苏梅岛": {
+  "lat": 6.8640341,
+  "lon": 100.8788961,
+  "display": "Koh Saba Train Station Thailand",
+  "query": "Koh Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "泰国|黎府": {
+  "lat": 19.5285843,
+  "lon": 98.2361646,
+  "display": "Spirit cave Tham Phi Man cave(coffin cave) Thailand",
+  "query": "Phi Thailand",
+  "matched": false,
+  "src": "photon"
+ },
+ "津巴布韦|哈拉雷": {
+  "lat": -17.831773,
+  "lon": 31.045686,
+  "display": "Harare Zimbabwe",
+  "query": "Harare Zimbabwe",
+  "matched": false,
+  "src": "photon"
+ },
+ "津巴布韦|大津巴布韦": {
+  "lat": -20.2709359,
+  "lon": 30.9331977,
+  "display": "Great Zimbabwe National Monument Zimbabwe",
+  "query": "Great Zimbabwe",
+  "matched": false,
+  "src": "photon"
+ },
+ "津巴布韦|维多利亚瀑布": {
+  "lat": -17.922895,
+  "lon": 25.8476849,
+  "display": "Devil's Cataract Zimbabwe",
+  "query": "Victoria Zimbabwe",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|东海岸": {
+  "lat": -33.6096795,
+  "lon": 151.3309449,
+  "display": "Whale Beach Australia",
+  "query": "Whale Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|乌鲁鲁": {
+  "lat": -25.344857,
+  "lon": 131.0325171,
+  "display": "Uluru Australia",
+  "query": "Uluru Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|凯恩斯": {
+  "lat": -16.9206657,
+  "lon": 145.7721854,
+  "display": "Cairns Australia",
+  "query": "Cairns Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|努沙": {
+  "lat": -26.4473531,
+  "lon": 153.091471,
+  "display": "Noosa National Park Australia",
+  "query": "Noosa Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|图翁巴": {
+  "lat": -27.5610193,
+  "lon": 151.953351,
+  "display": "Toowoomba Australia",
+  "query": "Toowoomba Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|圣灵群岛": {
+  "lat": -20.310115,
+  "lon": 149.0067231,
+  "display": "Whitsundays Australia",
+  "query": "Whitsundays Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|堪培拉": {
+  "lat": -35.2975906,
+  "lon": 149.1012676,
+  "display": "Canberra Australia",
+  "query": "Canberra Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|塔姆沃思": {
+  "lat": -31.0900743,
+  "lon": 150.9290159,
+  "display": "Tamworth Australia",
+  "query": "Tamworth Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|塔斯马尼亚": {
+  "lat": -41.8670412,
+  "lon": 145.9470978,
+  "display": "Cradle Mountain-Lake St Clair National Park Australia",
+  "query": "Cradle Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|墨尔本": {
+  "lat": -37.7295526,
+  "lon": 145.4981195,
+  "display": "Yarra River Australia",
+  "query": "Yarra Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|巴瑟斯特": {
+  "lat": -33.4166482,
+  "lon": 149.5803725,
+  "display": "Bathurst Australia",
+  "query": "Bathurst Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|布里斯班": {
+  "lat": -27.4809084,
+  "lon": 153.0337429,
+  "display": "Brisbane Australia Temple Australia",
+  "query": "Brisbane Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|布鲁姆": {
+  "lat": -17.9616321,
+  "lon": 122.224029,
+  "display": "The University of Notre Dame Australia (Broome Campus) Australia",
+  "query": "Broome Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|弗里曼特尔": {
+  "lat": -32.0534086,
+  "lon": 115.7586172,
+  "display": "Fremantle Australia",
+  "query": "Fremantle Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|悉尼": {
+  "lat": -33.7756191,
+  "lon": 151.0506105,
+  "display": "Sydney Australia Temple Australia",
+  "query": "Sydney Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|戴恩树": {
+  "lat": -16.257322,
+  "lon": 145.3320899,
+  "display": "Daintree Australia",
+  "query": "Daintree Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|拜伦湾": {
+  "lat": -28.6483333,
+  "lon": 153.6177778,
+  "display": "Byron Bay Australia",
+  "query": "Byron Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|爱丽斯泉": {
+  "lat": -23.6983884,
+  "lon": 133.8812885,
+  "display": "Alice Springs Australia",
+  "query": "Alice Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|猎人谷": {
+  "lat": -32.4506783,
+  "lon": 150.926241,
+  "display": "Hunter Valley Australia",
+  "query": "Hunter Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|玛格丽特河": {
+  "lat": -33.9531776,
+  "lon": 115.0769369,
+  "display": "Margaret River Australia",
+  "query": "Margaret Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|珀斯": {
+  "lat": -31.9069805,
+  "lon": 115.8698624,
+  "display": "Perth Australia Temple Australia",
+  "query": "Perth Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|纽卡斯尔": {
+  "lat": -32.9272881,
+  "lon": 151.7812534,
+  "display": "Newcastle Australia",
+  "query": "Newcastle Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|芭萝莎": {
+  "lat": -34.5817132,
+  "lon": 138.9987872,
+  "display": "Barossa Valley District Australia",
+  "query": "Barossa Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|蓝山": {
+  "lat": -33.609741,
+  "lon": 150.4052237,
+  "display": "Blue Mountains Australia",
+  "query": "Blue Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|袋鼠岛": {
+  "lat": -35.8182635,
+  "lon": 137.1566125,
+  "display": "Kangaroo Island Australia",
+  "query": "Kangaroo Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|达尔文": {
+  "lat": -12.46044,
+  "lon": 130.8410469,
+  "display": "Darwin Australia",
+  "query": "Darwin Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|阳光海岸": {
+  "lat": -26.7079095,
+  "lon": 152.8508329,
+  "display": "Sunshine Coast Regional Australia",
+  "query": "Sunshine Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|阿德莱德": {
+  "lat": -34.9281805,
+  "lon": 138.5999312,
+  "display": "Adelaide Australia",
+  "query": "Adelaide Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|阿纳姆地": {
+  "lat": -33.7724736,
+  "lon": 150.8725319,
+  "display": "Garmarada Av after Steeltrap Dr Australia",
+  "query": "Garma Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|霍巴特": {
+  "lat": -42.8825088,
+  "lon": 147.3281233,
+  "display": "Hobart Australia",
+  "query": "Hobart Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|霍巴特以外": {
+  "lat": -33.6769931,
+  "lon": 151.3029577,
+  "display": "Mona Vale Australia",
+  "query": "MONA Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "澳大利亚|黄金海岸": {
+  "lat": -28.0023731,
+  "lon": 153.4145987,
+  "display": "Gold Coast Australia",
+  "query": "Gold Australia",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|丁格尔": {
+  "lat": 52.2067924,
+  "lon": -10.0363737,
+  "display": "Dingle Peninsula Ireland",
+  "query": "Dingle Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|凯里": {
+  "lat": 51.8999337,
+  "lon": -8.3923238,
+  "display": "South Ring Road Ireland",
+  "query": "Ring Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|特拉利": {
+  "lat": 52.3570347,
+  "lon": -6.9896345,
+  "display": "Rose Fitzgerald Kennedy Bridge Ireland",
+  "query": "Rose Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|科克": {
+  "lat": 51.8985136,
+  "lon": -8.4726423,
+  "display": "Cork Ireland",
+  "query": "Cork Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|莫赫悬崖": {
+  "lat": 52.9595493,
+  "lon": -9.4440086,
+  "display": "Cliffs of Moher Ireland",
+  "query": "Cliffs Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|都柏林": {
+  "lat": 53.3439298,
+  "lon": -6.2568015,
+  "display": "Old Library Ireland",
+  "query": "Old Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱尔兰|高威": {
+  "lat": 53.2744122,
+  "lon": -9.0490601,
+  "display": "Galway Ireland",
+  "query": "Galway Ireland",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱沙尼亚|塔尔图": {
+  "lat": 58.3779528,
+  "lon": 26.7290023,
+  "display": "Tartu Estonia",
+  "query": "Tartu Estonia",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱沙尼亚|塔林": {
+  "lat": 59.437242,
+  "lon": 24.7572693,
+  "display": "Tallinn Estonia",
+  "query": "Tallinn Estonia",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱沙尼亚|拉赫马": {
+  "lat": 59.583001,
+  "lon": 26.001177,
+  "display": "Lahemaa National Park Estonia",
+  "query": "Lahemaa Estonia",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱沙尼亚|波罗的海": {
+  "lat": 59.4450734,
+  "lon": 24.8205303,
+  "display": "Laulupidu Estonia",
+  "query": "Laulupidu Estonia",
+  "matched": false,
+  "src": "photon"
+ },
+ "爱沙尼亚|派尔努": {
+  "lat": 58.3775111,
+  "lon": 24.502109,
+  "display": "Estonia Spa and Conference house Estonia",
+  "query": "SPA Estonia",
+  "matched": false,
+  "src": "photon"
+ },
+ "牙买加|尼格瑞尔": {
+  "lat": 18.2779531,
+  "lon": -78.3494771,
+  "display": "Negril Jamaica",
+  "query": "Negril Jamaica",
+  "matched": false,
+  "src": "photon"
+ },
+ "牙买加|蒙特哥贝": {
+  "lat": 17.9642953,
+  "lon": -76.7903437,
+  "display": "Bank of Jamaica Jamaica",
+  "query": "Jamaica Jamaica",
+  "matched": false,
+  "src": "photon"
+ },
+ "牙买加|金斯敦": {
+  "lat": 17.9712148,
+  "lon": -76.7928128,
+  "display": "Kingston Jamaica",
+  "query": "Kingston Jamaica",
+  "matched": false,
+  "src": "photon"
+ },
+ "特立尼达和多巴哥|多巴哥": {
+  "lat": 11.2404615,
+  "lon": -60.672006,
+  "display": "Tobago Trinidad and Tobago",
+  "query": "Tobago Trinidad and Tobago",
+  "matched": false,
+  "src": "photon"
+ },
+ "特立尼达和多巴哥|皮亚尔科": {
+  "lat": 10.5840569,
+  "lon": -61.4484496,
+  "display": "Caroni Swamp Trinidad and Tobago",
+  "query": "Caroni Trinidad and Tobago",
+  "matched": false,
+  "src": "photon"
+ },
+ "特立尼达和多巴哥|西班牙港": {
+  "lat": 10.442664,
+  "lon": -61.2614176,
+  "display": "Trinidad Trinidad and Tobago",
+  "query": "Trinidad Trinidad and Tobago",
+  "matched": false,
+  "src": "photon"
+ },
+ "玻利维亚|乌尤尼": {
+  "lat": -20.2042644,
+  "lon": -67.5149954,
+  "display": "Salar de Uyuni Bolivia",
+  "query": "Salar Bolivia",
+  "matched": false,
+  "src": "photon"
+ },
+ "玻利维亚|奥鲁罗": {
+  "lat": -11.9907248,
+  "lon": -66.8955738,
+  "display": "Carnaval Bolivia",
+  "query": "Carnaval Bolivia",
+  "matched": false,
+  "src": "photon"
+ },
+ "玻利维亚|拉巴斯": {
+  "lat": -16.4955455,
+  "lon": -68.1336229,
+  "display": "La Paz Bolivia",
+  "query": "La Bolivia",
+  "matched": false,
+  "src": "photon"
+ },
+ "玻利维亚|苏克雷": {
+  "lat": -19.0477251,
+  "lon": -65.2594306,
+  "display": "Sucre Bolivia",
+  "query": "Sucre Bolivia",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞典|哥德堡": {
+  "lat": 62.1273055,
+  "lon": 14.2738151,
+  "display": "Teberget Sweden",
+  "query": "teborg Sweden",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞典|基律纳": {
+  "lat": 67.8496111,
+  "lon": 20.30625,
+  "display": "Kiruna Sweden",
+  "query": "Kiruna Sweden",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞典|斯德哥尔摩": {
+  "lat": 59.3251172,
+  "lon": 18.0710935,
+  "display": "Stockholm Sweden",
+  "query": "Stockholm Sweden",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞典|维斯比": {
+  "lat": 57.4174802,
+  "lon": 18.5369579,
+  "display": "Gotland Sweden",
+  "query": "Gotland Sweden",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞典|马尔默": {
+  "lat": 58.8755,
+  "lon": 16.8137073,
+  "display": "Malm Sweden",
+  "query": "Malm Sweden",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|伯尔尼": {
+  "lat": 46.1241374,
+  "lon": 8.0602394,
+  "display": "Zibelenfluehorn Switzerland",
+  "query": "Zibelem Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|卢塞恩": {
+  "lat": 47.052144,
+  "lon": 8.3058123,
+  "display": "Lucerne Switzerland",
+  "query": "Luzern Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|因特拉肯": {
+  "lat": 46.6855231,
+  "lon": 7.8585139,
+  "display": "Interlaken Switzerland",
+  "query": "Interlaken Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|圣莫里茨": {
+  "lat": 47.425618,
+  "lon": 9.3762397,
+  "display": "St. Gallen Switzerland",
+  "query": "St Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|巴塞尔": {
+  "lat": 47.5564238,
+  "lon": 7.5922413,
+  "display": "Basel Münster Switzerland",
+  "query": "Basler Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|日内瓦": {
+  "lat": 47.5908508,
+  "lon": 8.2191143,
+  "display": "Gen.-Guisanstrasse Switzerland",
+  "query": "Gen Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|洛迦诺": {
+  "lat": 46.1695739,
+  "lon": 8.7954859,
+  "display": "Locarno Switzerland",
+  "query": "Locarno Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|苏黎世": {
+  "lat": 46.3124766,
+  "lon": 9.2118629,
+  "display": "Mont del Rich Switzerland",
+  "query": "rich Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|蒙特勒": {
+  "lat": 46.4310831,
+  "lon": 6.9129921,
+  "display": "Montreux Switzerland",
+  "query": "Montreux Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瑞士|采尔马特": {
+  "lat": 46.0212076,
+  "lon": 7.749254,
+  "display": "Zermatt Switzerland",
+  "query": "Zermatt Switzerland",
+  "matched": false,
+  "src": "photon"
+ },
+ "瓦努阿图|圣埃斯皮里图": {
+  "lat": -15.1563411,
+  "lon": 167.0510705,
+  "display": "Espiritu Santo Vanuatu",
+  "query": "Espiritu Vanuatu",
+  "matched": false,
+  "src": "photon"
+ },
+ "瓦努阿图|坦纳岛": {
+  "lat": -19.4857785,
+  "lon": 169.3345014,
+  "display": "Tanna Vanuatu",
+  "query": "Tanna Vanuatu",
+  "matched": false,
+  "src": "photon"
+ },
+ "瓦努阿图|维拉港": {
+  "lat": -17.6739005,
+  "lon": 168.3648386,
+  "display": "Vanuatu, Santo, Luganville (East Coast Road) Vanuatu",
+  "query": "Vanuatu Vanuatu",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|伊基托斯": {
+  "lat": -3.749365,
+  "lon": -73.2444145,
+  "display": "Iquitos Peru",
+  "query": "Iquitos Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|利马": {
+  "lat": -12.0697168,
+  "lon": -76.9488437,
+  "display": "Lima Peru Temple Peru",
+  "query": "Lima Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|圣谷": {
+  "lat": -13.3593912,
+  "lon": -72.0152012,
+  "display": "Sacred Valley of the Incas Peru",
+  "query": "Sacred Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|库斯科": {
+  "lat": -12.5,
+  "lon": -72.5,
+  "display": "Department of Cusco Peru",
+  "query": "Cusco Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|普诺": {
+  "lat": -15.7596712,
+  "lon": -69.3762011,
+  "display": "Lake Titicaca Peru",
+  "query": "Lake Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|纳斯卡": {
+  "lat": -14.8277203,
+  "lon": -74.9370624,
+  "display": "Nazca Peru",
+  "query": "Nazca Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|阿亚库乔": {
+  "lat": -12.1306161,
+  "lon": -77.0190004,
+  "display": "Semana Económica Peru",
+  "query": "Semana Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|阿雷基帕": {
+  "lat": -16.3752336,
+  "lon": -71.5384063,
+  "display": "Arequipa Peru Temple Peru",
+  "query": "Arequipa Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "秘鲁|马丘比丘": {
+  "lat": -13.164341,
+  "lon": -72.5450094,
+  "display": "Machu Picchu Peru",
+  "query": "Machu Peru",
+  "matched": false,
+  "src": "photon"
+ },
+ "立陶宛|库尔斯沙嘴": {
+  "lat": 55.3425832,
+  "lon": 21.0299204,
+  "display": "Curonian Spit Lithuania",
+  "query": "Curonian Lithuania",
+  "matched": false,
+  "src": "photon"
+ },
+ "立陶宛|特拉凯": {
+  "lat": 54.6449911,
+  "lon": 24.9353981,
+  "display": "Trakai Lithuania",
+  "query": "Trakai Lithuania",
+  "matched": false,
+  "src": "photon"
+ },
+ "立陶宛|维尔纽斯": {
+  "lat": 54.6870458,
+  "lon": 25.2829111,
+  "display": "Vilnius Lithuania",
+  "query": "Vilnius Lithuania",
+  "matched": false,
+  "src": "photon"
+ },
+ "立陶宛|考纳斯": {
+  "lat": 54.8982139,
+  "lon": 23.9044817,
+  "display": "Kaunas Lithuania",
+  "query": "Kaunas Lithuania",
+  "matched": false,
+  "src": "photon"
+ },
+ "约旦|亚喀巴": {
+  "lat": 29.5266483,
+  "lon": 35.0075433,
+  "display": "Aqaba Jordan",
+  "query": "Aqaba Jordan",
+  "matched": false,
+  "src": "photon"
+ },
+ "约旦|佩特拉": {
+  "lat": 30.3258363,
+  "lon": 35.4745669,
+  "display": "Petra Jordan",
+  "query": "Petra Jordan",
+  "matched": false,
+  "src": "photon"
+ },
+ "约旦|安曼": {
+  "lat": 31.9515694,
+  "lon": 35.9239625,
+  "display": "Amman Jordan",
+  "query": "Amman Jordan",
+  "matched": false,
+  "src": "photon"
+ },
+ "约旦|瓦迪拉姆": {
+  "lat": 29.5175168,
+  "lon": 35.383643,
+  "display": "Wadi Rum Protected Area Jordan",
+  "query": "Wadi Jordan",
+  "matched": false,
+  "src": "photon"
+ },
+ "纳米比亚|埃托沙": {
+  "lat": -18.9913305,
+  "lon": 15.7460551,
+  "display": "Etosha National Park Namibia",
+  "query": "Etosha Namibia",
+  "matched": false,
+  "src": "photon"
+ },
+ "纳米比亚|斯瓦科普蒙德": {
+  "lat": -22.6768424,
+  "lon": 14.528972,
+  "display": "Swakopmund Namibia",
+  "query": "Swakopmund Namibia",
+  "matched": false,
+  "src": "photon"
+ },
+ "纳米比亚|温得和克": {
+  "lat": -22.5701951,
+  "lon": 17.0870286,
+  "display": "Bank of Namibia Namibia",
+  "query": "Namibia Namibia",
+  "matched": false,
+  "src": "photon"
+ },
+ "纳米比亚|索苏斯弗莱": {
+  "lat": -24.7395337,
+  "lon": 15.2923604,
+  "display": "Sossusvlei Namibia",
+  "query": "Sossusvlei Namibia",
+  "matched": false,
+  "src": "photon"
+ },
+ "缅甸|仰光": {
+  "lat": 16.7967129,
+  "lon": 96.1609916,
+  "display": "Yangon Myanmar",
+  "query": "Yangon Myanmar",
+  "matched": false,
+  "src": "photon"
+ },
+ "缅甸|茵莱湖": {
+  "lat": 20.5399146,
+  "lon": 96.91721,
+  "display": "Inle Lake Myanmar",
+  "query": "Inle Myanmar",
+  "matched": false,
+  "src": "photon"
+ },
+ "缅甸|蒲甘": {
+  "lat": 21.1317111,
+  "lon": 94.8623644,
+  "display": "Bagan Myanmar",
+  "query": "Bagan Myanmar",
+  "matched": false,
+  "src": "photon"
+ },
+ "罗马尼亚|多瑙河三角洲": {
+  "lat": 43.8882697,
+  "lon": 26.0064015,
+  "display": "Danube Bridge Romania",
+  "query": "Danube Romania",
+  "matched": false,
+  "src": "photon"
+ },
+ "罗马尼亚|布加勒斯特": {
+  "lat": 44.4361414,
+  "lon": 26.102684,
+  "display": "Bucharest Romania",
+  "query": "Bucharest Romania",
+  "matched": false,
+  "src": "photon"
+ },
+ "罗马尼亚|布拉索夫": {
+  "lat": 46.5971623,
+  "lon": 24.3740295,
+  "display": "Transylvania Romania",
+  "query": "Transylvania Romania",
+  "matched": false,
+  "src": "photon"
+ },
+ "罗马尼亚|锡比乌": {
+  "lat": 45.7973912,
+  "lon": 24.1519202,
+  "display": "Sibiu Romania",
+  "query": "Sibiu Romania",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|优胜美地": {
+  "lat": 36.9654651,
+  "lon": -120.0555722,
+  "display": "Bank of America United States",
+  "query": "Yosemite United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|内华达": {
+  "lat": 37.7334263,
+  "lon": -83.0232243,
+  "display": "Burning Fork United States",
+  "query": "Burning",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|华盛顿": {
+  "lat": 38.9391024,
+  "lon": -76.9999642,
+  "display": "Catholic University of America United States",
+  "query": "Washington United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|印地奥": {
+  "lat": 33.6999128,
+  "lon": -116.2160844,
+  "display": "Bank of America United States",
+  "query": "Coachella United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|夏威夷": {
+  "lat": 21.1870938,
+  "lon": -156.9804758,
+  "display": "Americans of Japanese Ancestry Hall and Book Store United States",
+  "query": "Hawaii United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|大峡谷": {
+  "lat": 39.0656448,
+  "lon": -108.5665409,
+  "display": "The Benevolent and Protective Order of Elks of the United States of America United States",
+  "query": "Grand United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|奥斯汀": {
+  "lat": 30.1356307,
+  "lon": -97.63662,
+  "display": "Circuit of The Americas United States",
+  "query": "Austin United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|帕克城": {
+  "lat": 32.756019,
+  "lon": -97.3306191,
+  "display": "Bank of America Tower United States",
+  "query": "Sundance United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|帕萨迪纳": {
+  "lat": 35.4072945,
+  "lon": -80.8637408,
+  "display": "Bank of America ATM United States",
+  "query": "Rose United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|拉斯维加斯": {
+  "lat": 32.8856526,
+  "lon": -96.9718126,
+  "display": "Boy Scouts of America National Museum United States",
+  "query": "Las United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|新奥尔良": {
+  "lat": 40.7555436,
+  "lon": -73.9846863,
+  "display": "Bank of America Tower United States",
+  "query": "New United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|旧金山": {
+  "lat": 32.7288131,
+  "lon": -117.1528316,
+  "display": "House of the United States of America United States",
+  "query": "San United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|波士顿": {
+  "lat": 42.3550533,
+  "lon": -71.055957,
+  "display": "Bank of America Building United States",
+  "query": "Boston United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|洛杉矶": {
+  "lat": 34.0536909,
+  "lon": -118.242766,
+  "display": "Los Angeles United States",
+  "query": "Los",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|纳什维尔": {
+  "lat": 36.07208,
+  "lon": -86.6369439,
+  "display": "Bank of America United States",
+  "query": "Nashville United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|纽约": {
+  "lat": 40.7555436,
+  "lon": -73.9846863,
+  "display": "Bank of America Tower United States",
+  "query": "New United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|羚羊谷": {
+  "lat": 38.7128116,
+  "lon": -121.3621947,
+  "display": "Bank of America United States",
+  "query": "Antelope United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|肯塔基": {
+  "lat": 38.2178337,
+  "lon": -84.5371733,
+  "display": "Factory Stores of America United States",
+  "query": "Kentucky United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|芝加哥": {
+  "lat": 41.8838459,
+  "lon": -87.6374992,
+  "display": "Bank of America United States",
+  "query": "Chicago United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|西雅图": {
+  "lat": 47.4682131,
+  "lon": -121.7181119,
+  "display": "Travel Centers of America - Seattle East United States",
+  "query": "Seattle United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|超级碗城市": {
+  "lat": 33.8120242,
+  "lon": -117.9164819,
+  "display": "Star Wars: Launch Bay United States",
+  "query": "Super United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|迈阿密": {
+  "lat": 25.7611225,
+  "lon": -80.1988932,
+  "display": "Extended Stay America Hotel Miami - Brickell - Port of Miami United States",
+  "query": "Miami United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|阿拉斯加": {
+  "lat": 71.3862916,
+  "lon": -156.4710059,
+  "display": "Northern Most point of the United States of America United States",
+  "query": "Alaska United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "美国|黄石": {
+  "lat": 45.8110774,
+  "lon": -108.4768055,
+  "display": "Independence Hall - Volunteers of America United States",
+  "query": "Yellowstone United States of America",
+  "matched": false,
+  "src": "photon"
+ },
+ "老挝|万荣": {
+  "lat": 18.0485882,
+  "lon": 101.8579035,
+  "display": "Vang Laos",
+  "query": "Vang Laos",
+  "matched": false,
+  "src": "photon"
+ },
+ "老挝|万象": {
+  "lat": 17.9640988,
+  "lon": 102.6133707,
+  "display": "Vientiane Laos",
+  "query": "Vientiane Laos",
+  "matched": false,
+  "src": "photon"
+ },
+ "老挝|四千美岛": {
+  "lat": 14.0455274,
+  "lon": 105.8213732,
+  "display": "Si Phan Don Laos",
+  "query": "Si Laos",
+  "matched": false,
+  "src": "photon"
+ },
+ "老挝|琅勃拉邦": {
+  "lat": 19.8187329,
+  "lon": 102.0778347,
+  "display": "Luang Prabang District Laos",
+  "query": "Luang Laos",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|内罗毕": {
+  "lat": -1.2890006,
+  "lon": 36.8172812,
+  "display": "Nairobi Kenya",
+  "query": "Nairobi Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|图尔卡纳": {
+  "lat": 3.5258945,
+  "lon": 36.0742949,
+  "display": "Lake Turkana Kenya",
+  "query": "Lake Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|安博塞利": {
+  "lat": -2.6411416,
+  "lon": 37.2362331,
+  "display": "Amboseli National Park Kenya",
+  "query": "Amboseli Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|拉穆": {
+  "lat": -2.2674961,
+  "lon": 40.9010383,
+  "display": "Lamu Kenya",
+  "query": "Lamu Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|纳库鲁": {
+  "lat": 3.5258945,
+  "lon": 36.0742949,
+  "display": "Lake Turkana Kenya",
+  "query": "Lake Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|蒙巴萨": {
+  "lat": -4.05052,
+  "lon": 39.667169,
+  "display": "Mombasa Kenya",
+  "query": "Mombasa Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|马腊拉尔": {
+  "lat": -1.3169486,
+  "lon": 36.9288569,
+  "display": "Jomo Kenyatta International Airport Kenya",
+  "query": "International Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "肯尼亚|马赛马拉": {
+  "lat": -1.4881431,
+  "lon": 35.1054095,
+  "display": "Masai Mara National Reserve Kenya",
+  "query": "Masai Kenya",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|图尔库": {
+  "lat": 60.4515932,
+  "lon": 22.2669991,
+  "display": "Turku Finland",
+  "query": "Turku Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|坦佩雷": {
+  "lat": 61.4977988,
+  "lon": 23.7616335,
+  "display": "Tampere Finland",
+  "query": "Tampere Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|拉普兰": {
+  "lat": 67.6922371,
+  "lon": 26.728139,
+  "display": "Lapland Finland",
+  "query": "Lapland Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|湖区": {
+  "lat": 60.1724381,
+  "lon": 24.9438359,
+  "display": "Finnish National Theatre Finland",
+  "query": "Finnish Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|罗瓦涅米": {
+  "lat": 66.5025537,
+  "lon": 25.7303912,
+  "display": "Rovaniemi Finland",
+  "query": "Rovaniemi Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|萨翁林纳": {
+  "lat": 61.8699236,
+  "lon": 28.8800088,
+  "display": "Savonlinna Finland",
+  "query": "Savonlinna Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "芬兰|赫尔辛基": {
+  "lat": 60.2251854,
+  "lon": 24.7815986,
+  "display": "Helsinki Finland Temple Finland",
+  "query": "Helsinki Finland",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|伦敦": {
+  "lat": 51.5074456,
+  "lon": -0.1277653,
+  "display": "London United Kingdom",
+  "query": "London United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|利物浦": {
+  "lat": 53.3933411,
+  "lon": -2.9166389,
+  "display": "Liverpool United Kingdom",
+  "query": "Liverpool United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|剑桥": {
+  "lat": 52.2055314,
+  "lon": 0.1186637,
+  "display": "Cambridge United Kingdom",
+  "query": "Cambridge United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|天空岛": {
+  "lat": 57.3333333,
+  "lon": -4.25,
+  "display": "Highlands United Kingdom",
+  "query": "Highlands United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|巴斯": {
+  "lat": 51.3813864,
+  "lon": -2.3596963,
+  "display": "Bath United Kingdom",
+  "query": "Bath United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|康沃尔": {
+  "lat": 50.4433489,
+  "lon": -4.6246566,
+  "display": "Cornwall United Kingdom",
+  "query": "Cornwall United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|曼彻斯特": {
+  "lat": 53.4424618,
+  "lon": -2.2324547,
+  "display": "Manchester United Kingdom",
+  "query": "Manchester United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|格拉斯顿伯里": {
+  "lat": 51.14804,
+  "lon": -2.716577,
+  "display": "Glastonbury United Kingdom",
+  "query": "Glastonbury United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|湖区": {
+  "lat": 54.4785304,
+  "lon": -3.0655331,
+  "display": "The English Lake District WHS United Kingdom",
+  "query": "Lake United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|爱丁堡": {
+  "lat": 55.9440693,
+  "lon": -3.161603,
+  "display": "Arthur's Seat United Kingdom",
+  "query": "Arthur's United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|牛津": {
+  "lat": 51.7520131,
+  "lon": -1.2578499,
+  "display": "Oxford United Kingdom",
+  "query": "Oxford United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|约克": {
+  "lat": 53.9590555,
+  "lon": -1.0815361,
+  "display": "York United Kingdom",
+  "query": "York United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|设得兰": {
+  "lat": 54.171166,
+  "lon": -1.9249197,
+  "display": "Stonebeck Up United Kingdom",
+  "query": "Up United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "英国|贝尔法斯特": {
+  "lat": 54.596391,
+  "lon": -5.9301829,
+  "display": "Belfast United Kingdom",
+  "query": "Belfast United Kingdom",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|乌得勒支": {
+  "lat": 52.0907006,
+  "lon": 5.1215634,
+  "display": "Utrecht Netherlands",
+  "query": "Utrecht Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|利瑟": {
+  "lat": 52.3763169,
+  "lon": 4.8841751,
+  "display": "Amsterdam Tulip Museum Netherlands",
+  "query": "Tulip Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|库肯霍夫": {
+  "lat": 52.2698728,
+  "lon": 4.5472566,
+  "display": "Keukenhof Netherlands",
+  "query": "Keukenhof Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|海牙": {
+  "lat": 52.0749456,
+  "lon": 4.2696802,
+  "display": "The Hague Netherlands",
+  "query": "Den Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|羊角村": {
+  "lat": 52.741105,
+  "lon": 6.077431,
+  "display": "Giethoorn Netherlands",
+  "query": "Giethoorn Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|阿姆斯特丹": {
+  "lat": 52.3730796,
+  "lon": 4.8924534,
+  "display": "Amsterdam Netherlands",
+  "query": "Amsterdam Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "荷兰|鹿特丹": {
+  "lat": 51.9244424,
+  "lon": 4.47775,
+  "display": "Rotterdam Netherlands",
+  "query": "Rotterdam Netherlands",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|卡利博": {
+  "lat": 18.3927592,
+  "lon": 122.3112202,
+  "display": "Ati Island Philippines",
+  "query": "Ati Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|宿务": {
+  "lat": 10.3010908,
+  "lon": 123.9661434,
+  "display": "Sinulog Street Philippines",
+  "query": "Sinulog Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|巴拉望": {
+  "lat": 11.0798978,
+  "lon": 120.9373422,
+  "display": "Palawan Philippines",
+  "query": "Palawan Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|碧瑶": {
+  "lat": 14.2762841,
+  "lon": 120.9065821,
+  "display": "Panagbenga Street Philippines",
+  "query": "Panagbenga Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|薄荷岛": {
+  "lat": 9.8807822,
+  "lon": 124.2064612,
+  "display": "Bohol Philippines",
+  "query": "Bohol Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|锡亚高": {
+  "lat": 9.9037596,
+  "lon": 126.0507404,
+  "display": "Siargao Philippines",
+  "query": "Siargao Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|长滩岛": {
+  "lat": 11.9693692,
+  "lon": 121.9227339,
+  "display": "Boracay Philippines",
+  "query": "Boracay Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "菲律宾|马尼拉": {
+  "lat": 14.6015295,
+  "lon": 121.0700677,
+  "display": "Manila Philippines Temple Philippines",
+  "query": "Manila Philippines",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|亚速尔": {
+  "lat": 41.3958022,
+  "lon": -8.432374,
+  "display": "Ores Portugal",
+  "query": "ores Portugal",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|杜罗河谷": {
+  "lat": 38.851604,
+  "lon": -9.1659725,
+  "display": "Vindima Portugal",
+  "query": "Vindima Portugal",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|波尔图": {
+  "lat": 41.1502195,
+  "lon": -8.6103497,
+  "display": "Porto Portugal",
+  "query": "Porto Portugal",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|辛特拉": {
+  "lat": 38.79846,
+  "lon": -9.3881,
+  "display": "Sintra Portugal",
+  "query": "Sintra Portugal",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|里斯本": {
+  "lat": 38.7077507,
+  "lon": -9.1365919,
+  "display": "Lisbon Portugal",
+  "query": "Lisboa Portugal",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|阿尔加维": {
+  "lat": 37.2303635,
+  "lon": -8.6273516,
+  "display": "Algarve International Circuit Portugal",
+  "query": "Algarve Portugal",
+  "matched": false,
+  "src": "photon"
+ },
+ "蒙古|乌兰巴托": {
+  "lat": 47.9184676,
+  "lon": 106.9177016,
+  "display": "Ulaanbaatar Mongolia",
+  "query": "Ulaanbaatar Mongolia",
+  "matched": false,
+  "src": "photon"
+ },
+ "蒙古|库苏古尔": {
+  "lat": 51.0204501,
+  "lon": 100.4785657,
+  "display": "Lake Khuvsgul Mongolia",
+  "query": "Lake Mongolia",
+  "matched": false,
+  "src": "photon"
+ },
+ "蒙古|戈壁": {
+  "lat": 43.0,
+  "lon": 107.0,
+  "display": "Gobi Desert Mongolia",
+  "query": "Gobi Mongolia",
+  "matched": false,
+  "src": "photon"
+ },
+ "蒙古|特日勒吉": {
+  "lat": 47.8884317,
+  "lon": 107.422822,
+  "display": "Gorkhi-Terelj National Park Mongolia",
+  "query": "Terelj Mongolia",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|伊比萨": {
+  "lat": 38.9743901,
+  "lon": 1.4197463,
+  "display": "Ibiza Spain",
+  "query": "Ibiza Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|加泰罗尼亚": {
+  "lat": 40.3932796,
+  "lon": -3.8450152,
+  "display": "NIT New Infrared Technologies Spain Spain",
+  "query": "Nit Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|圣地亚哥": {
+  "lat": 42.4379725,
+  "lon": -3.0651553,
+  "display": "Redecilla del Camino Spain",
+  "query": "Camino Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|圣塞瓦斯蒂安": {
+  "lat": 43.3224219,
+  "lon": -1.9838889,
+  "display": "San Sebastián Spain",
+  "query": "San Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|塞维利亚": {
+  "lat": 37.3886303,
+  "lon": -5.9953403,
+  "display": "Seville Spain",
+  "query": "Sevilla Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|巴塞罗那": {
+  "lat": 40.743199,
+  "lon": -6.0249609,
+  "display": "Sanchón de la Sagrada Spain",
+  "query": "Sagrada Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|布尼奥尔": {
+  "lat": 39.4177902,
+  "lon": -2.6232332,
+  "display": "Castile-La Mancha Spain",
+  "query": "La Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|格拉纳达": {
+  "lat": 37.1734995,
+  "lon": -3.5995337,
+  "display": "Granada Spain",
+  "query": "Granada Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|毕尔巴鄂": {
+  "lat": 43.2630018,
+  "lon": -2.9350039,
+  "display": "Bilbao Spain",
+  "query": "Bilbao Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|潘普洛纳": {
+  "lat": 42.815686,
+  "lon": -1.6522353,
+  "display": "Pamplona Spain",
+  "query": "Pamplona Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|瓦伦西亚": {
+  "lat": 39.4697065,
+  "lon": -0.3763353,
+  "display": "Valencia Spain",
+  "query": "Valencia Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|科尔多瓦": {
+  "lat": 39.4661341,
+  "lon": -0.3512573,
+  "display": "Peluqueria R.Dobon Spain",
+  "query": "rdoba Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "西班牙|马德里": {
+  "lat": 40.416782,
+  "lon": -3.703507,
+  "display": "Madrid Spain",
+  "query": "Madrid Spain",
+  "matched": false,
+  "src": "photon"
+ },
+ "赞比亚|南卢安瓜": {
+  "lat": -13.0516371,
+  "lon": 31.5400263,
+  "display": "South Luangwa National Park Zambia",
+  "query": "South Zambia",
+  "matched": false,
+  "src": "photon"
+ },
+ "赞比亚|卡富埃": {
+  "lat": -14.3734594,
+  "lon": 27.1952118,
+  "display": "Kafue Zambia",
+  "query": "Kafue Zambia",
+  "matched": false,
+  "src": "photon"
+ },
+ "赞比亚|卢萨卡": {
+  "lat": -12.7974339,
+  "lon": 28.215536,
+  "display": "Kuomboka Drive Zambia",
+  "query": "Kuomboka Zambia",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|下龙湾": {
+  "lat": 21.0283334,
+  "lon": 105.854041,
+  "display": "Hanoi Vietnam",
+  "query": "Ha Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|会安": {
+  "lat": 15.8795863,
+  "lon": 108.3319406,
+  "display": "Hoi An Vietnam",
+  "query": "Hoi Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|岘港": {
+  "lat": 16.068,
+  "lon": 108.212,
+  "display": "Da Nang Vietnam",
+  "query": "Da Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|沙巴": {
+  "lat": 22.340505,
+  "lon": 103.8457002,
+  "display": "Sapa Vietnam",
+  "query": "Sapa Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|河内": {
+  "lat": 21.0283334,
+  "lon": 105.854041,
+  "display": "Hanoi Vietnam",
+  "query": "Hanoi Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|胡志明市": {
+  "lat": 10.7737261,
+  "lon": 106.7166008,
+  "display": "Ho Chi Minh City Vietnam",
+  "query": "Ho Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|芽庄": {
+  "lat": 17.2310076,
+  "lon": 106.7468073,
+  "display": "Vietnam North–South Express Railway (Vinh - Nha Trang section) Vietnam",
+  "query": "Nha Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "越南|顺化": {
+  "lat": 16.4639321,
+  "lon": 107.5863388,
+  "display": "Huế Vietnam",
+  "query": "Hu Vietnam",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿尔巴尼亚|吉诺卡斯特": {
+  "lat": 40.0770871,
+  "lon": 20.1393359,
+  "display": "Gjirokastra Albania",
+  "query": "Gjirokast Albania",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿尔巴尼亚|地拉那": {
+  "lat": 41.3281482,
+  "lon": 19.8184435,
+  "display": "Tirana Albania",
+  "query": "Tirana Albania",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿尔巴尼亚|特特": {
+  "lat": 42.3946562,
+  "lon": 19.7750573,
+  "display": "Theth Albania",
+  "query": "Theth Albania",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿尔巴尼亚|萨兰达": {
+  "lat": 39.8752198,
+  "lon": 20.0065258,
+  "display": "Saranda Albania",
+  "query": "Sarand Albania",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿曼|尼兹瓦": {
+  "lat": 22.9323884,
+  "lon": 57.5311,
+  "display": "Nizwa Oman",
+  "query": "Nizwa Oman",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿曼|穆桑达姆": {
+  "lat": 25.999736,
+  "lon": 56.2498627,
+  "display": "Musandam Oman",
+  "query": "Musandam Oman",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿曼|萨拉拉": {
+  "lat": 17.0386521,
+  "lon": 54.0558516,
+  "display": "Khareef Festival Area Oman",
+  "query": "Khareef Oman",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿曼|马斯喀特": {
+  "lat": 23.6123628,
+  "lon": 58.5938134,
+  "display": "Muscat Oman",
+  "query": "Muscat Oman",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|乌斯怀亚": {
+  "lat": -54.807306,
+  "lon": -68.3084133,
+  "display": "Ushuaia Argentina",
+  "query": "Ushuaia Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|伊瓜苏": {
+  "lat": -25.6107508,
+  "lon": -54.5764199,
+  "display": "Puerto Iguazú Argentina",
+  "query": "Iguaz Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|埃尔卡拉法特": {
+  "lat": -46.6006192,
+  "lon": -70.9394713,
+  "display": "Circunvalación de Perito Moreno Argentina",
+  "query": "Perito Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|巴里洛切": {
+  "lat": -41.1334781,
+  "lon": -71.3101474,
+  "display": "San Carlos de Bariloche Argentina",
+  "query": "Bariloche Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|布宜诺斯艾利斯": {
+  "lat": -34.6161231,
+  "lon": -58.4356212,
+  "display": "Autonomous City of Buenos Aires Argentina",
+  "query": "Buenos Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|科尔多瓦": {
+  "lat": -35.3197562,
+  "lon": -59.7829797,
+  "display": "Escuela De Educación Primaria 52 Unesco Argentina",
+  "query": "UNESCO Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|科斯金": {
+  "lat": -31.2436548,
+  "lon": -64.4657395,
+  "display": "Cosquín Argentina",
+  "query": "Cosqu Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|萨尔塔": {
+  "lat": -24.8378522,
+  "lon": -65.469422,
+  "display": "Salta Argentina Temple Argentina",
+  "query": "Salta Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿根廷|门多萨": {
+  "lat": -34.5970325,
+  "lon": -68.7304797,
+  "display": "Mendoza Argentina",
+  "query": "Mendoza Argentina",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿联酋|拉斯海马": {
+  "lat": 25.7737705,
+  "lon": 55.938232,
+  "display": "Ras Al Khaimah United Arab Emirates",
+  "query": "Ras United Arab Emirates",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿联酋|沙迦": {
+  "lat": 25.3605673,
+  "lon": 56.3135004,
+  "display": "Sharjah United Arab Emirates",
+  "query": "Sharjah United Arab Emirates",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿联酋|迪拜": {
+  "lat": 25.1179818,
+  "lon": 55.2003754,
+  "display": "Mall of The Emirates United Arab Emirates",
+  "query": "mall United Arab Emirates",
+  "matched": false,
+  "src": "photon"
+ },
+ "阿联酋|阿布扎比": {
+  "lat": 24.4538352,
+  "lon": 54.3774014,
+  "display": "Abu Dhabi United Arab Emirates",
+  "query": "Abu United Arab Emirates",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|保宁": {
+  "lat": 36.33401,
+  "lon": 126.613165,
+  "display": "Boryeong South Korea",
+  "query": "Boryeong South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|全州": {
+  "lat": 35.8237631,
+  "lon": 127.1472805,
+  "display": "Jeonju South Korea",
+  "query": "Jeonju South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|庆州": {
+  "lat": 35.8556705,
+  "lon": 129.2248811,
+  "display": "Gyeongju South Korea",
+  "query": "Gyeongju South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|江陵": {
+  "lat": 37.7725252,
+  "lon": 128.3820739,
+  "display": "Gangwon State South Korea",
+  "query": "Gangwon South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|济州岛": {
+  "lat": 33.4998289,
+  "lon": 126.5313902,
+  "display": "Jeju South Korea",
+  "query": "Jeju South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|釜山": {
+  "lat": 35.1799528,
+  "lon": 129.0752365,
+  "display": "Busan South Korea",
+  "query": "Busan South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|镇海": {
+  "lat": 35.1319,
+  "lon": 128.7103,
+  "display": "Jinhae-gu South Korea",
+  "query": "Jinhae South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "韩国|首尔": {
+  "lat": 37.5781302,
+  "lon": 126.9848548,
+  "display": "Constitutional Court of Korea South Korea",
+  "query": "Bukchon South Korea",
+  "matched": false,
+  "src": "photon"
+ },
+ "马尔代夫|芭环礁": {
+  "lat": 5.1851808,
+  "lon": 73.1036938,
+  "display": "Baa Atoll Maldives",
+  "query": "Baa Maldives",
+  "matched": false,
+  "src": "photon"
+ },
+ "马尔代夫|阿里环礁": {
+  "lat": 4.4389236,
+  "lon": 72.8716854,
+  "display": "North Ari Atoll Maldives",
+  "query": "Ari Maldives",
+  "matched": false,
+  "src": "photon"
+ },
+ "马尔代夫|马累": {
+  "lat": 3.9036405,
+  "lon": 73.4737017,
+  "display": "Holiday Inn Resort Kandooma Maldives Maldives",
+  "query": "Maldives Maldives",
+  "matched": false,
+  "src": "photon"
+ },
+ "马来西亚|兰卡威": {
+  "lat": 6.3700386,
+  "lon": 99.7928634,
+  "display": "Langkawi Malaysia",
+  "query": "Langkawi Malaysia",
+  "matched": false,
+  "src": "photon"
+ },
+ "马来西亚|吉隆坡": {
+  "lat": 3.1516964,
+  "lon": 101.6942371,
+  "display": "Kuala Lumpur Malaysia",
+  "query": "Kuala Malaysia",
+  "matched": false,
+  "src": "photon"
+ },
+ "马来西亚|槟城": {
+  "lat": 5.4141619,
+  "lon": 100.3287352,
+  "display": "George Town Malaysia",
+  "query": "George Malaysia",
+  "matched": false,
+  "src": "photon"
+ },
+ "马来西亚|沙巴": {
+  "lat": 5.4257359,
+  "lon": 117.0326392,
+  "display": "Sabah Malaysia",
+  "query": "Sabah Malaysia",
+  "matched": false,
+  "src": "photon"
+ },
+ "马来西亚|砂拉越": {
+  "lat": 3.1663899,
+  "lon": 101.908862,
+  "display": "Gabai Waterfall (lower cascade) Malaysia",
+  "query": "Gawai Malaysia",
+  "matched": false,
+  "src": "photon"
+ },
+ "马来西亚|马六甲": {
+  "lat": 2.2775618,
+  "lon": 102.2739866,
+  "display": "Universiti Teknikal Malaysia Melaka Malaysia",
+  "query": "Melaka Malaysia",
+  "matched": false,
+  "src": "photon"
+ },
+ "马耳他|姆迪纳": {
+  "lat": 35.8858923,
+  "lon": 14.4025288,
+  "display": "Mdina Malta",
+  "query": "Mdina Malta",
+  "matched": false,
+  "src": "photon"
+ },
+ "马耳他|戈佐": {
+  "lat": 35.8797155,
+  "lon": 14.4837769,
+  "display": "Festacci Malta",
+  "query": "Festa Malta",
+  "matched": false,
+  "src": "photon"
+ },
+ "马耳他|戈佐岛": {
+  "lat": 36.0467778,
+  "lon": 14.2582565,
+  "display": "Gozo Malta",
+  "query": "Gozo Malta",
+  "matched": false,
+  "src": "photon"
+ },
+ "马耳他|斯利马": {
+  "lat": 35.9127609,
+  "lon": 14.5020708,
+  "display": "Sliema Malta",
+  "query": "Sliema Malta",
+  "matched": false,
+  "src": "photon"
+ },
+ "马耳他|瓦莱塔": {
+  "lat": 35.8989979,
+  "lon": 14.5136607,
+  "display": "Valletta Malta",
+  "query": "Valletta Malta",
+  "matched": false,
+  "src": "photon"
+ },
+ "马达加斯加|塔那那利佛": {
+  "lat": -18.7791487,
+  "lon": 46.7121716,
+  "display": "Madagascar Madagascar",
+  "query": "Madagascar Madagascar",
+  "matched": false,
+  "src": "photon"
+ },
+ "马达加斯加|安达西贝": {
+  "lat": -18.9230783,
+  "lon": 48.4177934,
+  "display": "Andasibe Madagascar",
+  "query": "Andasibe Madagascar",
+  "matched": false,
+  "src": "photon"
+ },
+ "马达加斯加|穆龙达瓦": {
+  "lat": -20.2503296,
+  "lon": 44.4192658,
+  "display": "Avenue of the Baobabs Madagascar",
+  "query": "Avenue Madagascar",
+  "matched": false,
+  "src": "photon"
+ },
+ "黑山|圣斯特凡": {
+  "lat": 42.2558399,
+  "lon": 18.8911827,
+  "display": "Sveti Stefan Montenegro",
+  "query": "Sveti Montenegro",
+  "matched": false,
+  "src": "photon"
+ },
+ "黑山|布德瓦": {
+  "lat": 42.2885656,
+  "lon": 18.8419505,
+  "display": "Budva Montenegro",
+  "query": "Budva Montenegro",
+  "matched": false,
+  "src": "photon"
+ },
+ "黑山|杜米托尔": {
+  "lat": 43.1247594,
+  "lon": 19.0457046,
+  "display": "Durmitor Montenegro",
+  "query": "Durmitor Montenegro",
+  "matched": false,
+  "src": "photon"
+ },
+ "黑山|科托尔": {
+  "lat": 42.4249205,
+  "lon": 18.7713332,
+  "display": "Kotor Montenegro",
+  "query": "Kotor Montenegro",
+  "matched": false,
+  "src": "photon"
+ },
+ "乌干达|布温迪": {
+  "lat": -1.0037559,
+  "lon": 29.6487746,
+  "display": "Bwindi Impenetrable National Park Uganda",
+  "query": "Bwindi Uganda",
+  "matched": false,
+  "src": "photon"
+ },
+ "乌干达|金贾": {
+  "lat": 0.5751567,
+  "lon": 33.2805299,
+  "display": "Jinja Uganda",
+  "query": "Jinja Uganda",
+  "matched": false,
+  "src": "photon"
+ },
+ "佛得角|圣安唐": {
+  "lat": 17.0555285,
+  "lon": -25.1723049,
+  "display": "Santo Antão Cape Verde",
+  "query": "Santo Antão Cape Verde",
+  "matched": false,
+  "src": "photon"
+ },
+ "佛得角|圣维森特": {
+  "lat": 16.9034359,
+  "lon": -24.9092792,
+  "display": "Baía das Gatas Cape Verde",
+  "query": "Baía das Gatas Cape Verde",
+  "matched": false,
+  "src": "photon"
+ },
+ "佛得角|普拉亚": {
+  "lat": 17.0555285,
+  "lon": -25.1723049,
+  "display": "Cape Verde Islands Cape Verde",
+  "query": "Cape Verde Cape Verde",
+  "matched": false,
+  "src": "photon"
+ },
+ "佛得角|萨尔": {
+  "lat": 16.7517858,
+  "lon": -22.936335,
+  "display": "Sal Island Cape Verde",
+  "query": "Sal Cape Verde",
+  "matched": false,
+  "src": "photon"
+ },
+ "俄罗斯|喀山": {
+  "lat": 55.7946485,
+  "lon": 49.1115022,
+  "display": "Kazan Russia",
+  "query": "Kazan Russia",
+  "matched": false,
+  "src": "photon"
+ },
+ "俄罗斯|贝加尔湖": {
+  "lat": 53.6167299,
+  "lon": 108.1307186,
+  "display": "Lake Baikal Russia",
+  "query": "Lake Baikal Russia",
+  "matched": false,
+  "src": "photon"
+ },
+ "俄罗斯|金环": {
+  "lat": 55.7451946,
+  "lon": 37.5805253,
+  "display": "Golden Ring Russia",
+  "query": "Golden Ring Russia",
+  "matched": false,
+  "src": "photon"
+ },
+ "冰岛|南岸": {
+  "lat": 63.9360273,
+  "lon": -21.0068578,
+  "display": "Hotel South Coast Iceland",
+  "query": "South Coast Iceland",
+  "matched": false,
+  "src": "photon"
+ },
+ "冰岛|斯奈山": {
+  "lat": 64.9034619,
+  "lon": -22.8189736,
+  "display": "Snæfellsnes Iceland",
+  "query": "Snæfellsnes Iceland",
+  "matched": false,
+  "src": "photon"
+ },
+ "冰岛|瓦特纳": {
+  "lat": 64.3829655,
+  "lon": -16.9257571,
+  "display": "Vatnajökull Iceland",
+  "query": "Vatnajökull Iceland",
+  "matched": false,
+  "src": "photon"
+ },
+ "加拿大|尼亚加拉": {
+  "lat": 43.1065603,
+  "lon": -79.0639039,
+  "display": "Niagara Falls Canada",
+  "query": "Niagara Falls Canada",
+  "matched": false,
+  "src": "photon"
+ },
+ "加纳|海岸角": {
+  "lat": 5.1080932,
+  "lon": -1.2417103,
+  "display": "Cape Coast Ghana",
+  "query": "Cape Coast Ghana",
+  "matched": false,
+  "src": "photon"
+ },
+ "北马其顿|加利奇尼克": {
+  "lat": 41.5948414,
+  "lon": 20.6542094,
+  "display": "Galichnik North Macedonia",
+  "query": "Galičnik Wedding North Macedonia",
+  "matched": false,
+  "src": "photon"
+ },
+ "南非|奥茨胡恩": {
+  "lat": -29.8618145,
+  "lon": 31.009909,
+  "display": "Durban South Africa",
+  "query": "Port South Africa",
+  "matched": false,
+  "src": "photon"
+ },
+ "南非|花园大道": {
+  "lat": -33.937034,
+  "lon": 23.8423169,
+  "display": "Garden Route National Park South Africa",
+  "query": "Garden Route South Africa",
+  "matched": false,
+  "src": "photon"
+ },
+ "南非|马坎达": {
+  "lat": -26.2010197,
+  "lon": 28.0327213,
+  "display": "National Arts Council of South Africa NAC South Africa",
+  "query": "National Arts Festival South Africa",
+  "matched": false,
+  "src": "photon"
+ },
+ "卢森堡|维安登": {
+  "lat": 49.9389197,
+  "lon": 6.1996446,
+  "display": "Vianden Luxembourg",
+  "query": "Vianden Luxembourg",
+  "matched": false,
+  "src": "photon"
+ },
+ "印度尼西亚|乌布": {
+  "lat": -8.5170195,
+  "lon": 115.2550507,
+  "display": "Ubud Indonesia",
+  "query": "Ubud Indonesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "印度尼西亚|巴厘岛": {
+  "lat": -8.2271303,
+  "lon": 115.1919203,
+  "display": "Bali Indonesia",
+  "query": "Bali Indonesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "印度尼西亚|日惹": {
+  "lat": -7.7953473,
+  "lon": 110.3672845,
+  "display": "Yogyakarta Indonesia",
+  "query": "Yogyakarta Indonesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "印度尼西亚|科莫多": {
+  "lat": -8.5891905,
+  "lon": 119.4624119,
+  "display": "Pulau Komodo Indonesia",
+  "query": "Komodo Indonesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "印度尼西亚|雅加达": {
+  "lat": -6.1754049,
+  "lon": 106.827168,
+  "display": "Jakarta Indonesia",
+  "query": "Jakarta Indonesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "印度尼西亚|龙目岛": {
+  "lat": -8.5835637,
+  "lon": 116.3580819,
+  "display": "Lombok Indonesia",
+  "query": "Lombok Indonesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "危地马拉|蒂卡尔": {
+  "lat": 17.1910467,
+  "lon": -89.6148911,
+  "display": "Parque Nacional Tikal Guatemala",
+  "query": "Tikal Guatemala",
+  "matched": false,
+  "src": "photon"
+ },
+ "古巴|特立尼达": {
+  "lat": 21.8051987,
+  "lon": -79.9845509,
+  "display": "Trinidad Cuba",
+  "query": "Trinidad Cuba",
+  "matched": false,
+  "src": "photon"
+ },
+ "埃及|赫尔格达": {
+  "lat": 24.6601831,
+  "lon": 34.1399929,
+  "display": "Red Sea Governorate Egypt",
+  "query": "Red Sea Egypt",
+  "matched": false,
+  "src": "photon"
+ },
+ "埃及|阿布辛贝": {
+  "lat": 22.3371195,
+  "lon": 31.6257973,
+  "display": "Abu Simbel Temples Egypt",
+  "query": "Abu Simbel Sun Egypt",
+  "matched": false,
+  "src": "photon"
+ },
+ "塞舌尔|普拉兰": {
+  "lat": -4.3250708,
+  "lon": 55.7356082,
+  "display": "Praslin Seychelles",
+  "query": "Praslin Seychelles",
+  "matched": false,
+  "src": "photon"
+ },
+ "塞舌尔|维多利亚": {
+  "lat": -4.6706679,
+  "lon": 55.5113283,
+  "display": "Seychelles International Airport Terminal Seychelles",
+  "query": "Seychelles Seychelles",
+  "matched": false,
+  "src": "photon"
+ },
+ "塞舌尔|马埃": {
+  "lat": -4.6837955,
+  "lon": 55.492638,
+  "display": "Mahé Seychelles",
+  "query": "Mahé Seychelles",
+  "matched": false,
+  "src": "photon"
+ },
+ "墨西哥|帕茨夸罗": {
+  "lat": 19.501844,
+  "lon": -101.6602118,
+  "display": "Pátzcuaro Mexico",
+  "query": "Pátzcuaro Mexico",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴哈马|新普罗维登斯": {
+  "lat": 25.1943588,
+  "lon": -77.2953297,
+  "display": "New Providence The Bahamas",
+  "query": "New Providence Bahamas",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴布亚新几内亚|哈根山": {
+  "lat": -5.858784,
+  "lon": 144.2316365,
+  "display": "Mount Hagen Papua Niugini",
+  "query": "Mount Hagen Show Papua New Guinea",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴布亚新几内亚|高地": {
+  "lat": -6.0730028,
+  "lon": 145.3932891,
+  "display": "Goroka Papua Niugini",
+  "query": "Goroka Papua New Guinea",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴拿马|博克特": {
+  "lat": 8.7407496,
+  "lon": -82.3853832,
+  "display": "Boquete Panama",
+  "query": "Boquete Panama",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴拿马|圣布拉斯": {
+  "lat": 9.1875975,
+  "lon": -77.8713723,
+  "display": "Guna Yala Panama",
+  "query": "Guna Yala San Panama",
+  "matched": false,
+  "src": "photon"
+ },
+ "巴西|费尔南多": {
+  "lat": -3.8537498,
+  "lon": -32.4198018,
+  "display": "Fernando de Noronha Brazil",
+  "query": "Fernando de Noronha Brazil",
+  "matched": false,
+  "src": "photon"
+ },
+ "帕劳|洛克群岛": {
+  "lat": 7.1612647,
+  "lon": 134.3764261,
+  "display": "Jellyfish Lake Palau",
+  "query": "Jellyfish Lake Palau",
+  "matched": false,
+  "src": "photon"
+ },
+ "帕劳|科罗尔": {
+  "lat": 7.3392969,
+  "lon": 134.4760232,
+  "display": "Blue Corner Hotel Palau",
+  "query": "Blue Corner Palau",
+  "matched": false,
+  "src": "photon"
+ },
+ "拉脱维亚|尤尔马拉": {
+  "lat": 56.9727164,
+  "lon": 23.7886979,
+  "display": "Jūrmala Latvia",
+  "query": "Jūrmala Latvia",
+  "matched": false,
+  "src": "photon"
+ },
+ "挪威|斯瓦尔巴": {
+  "lat": 78.7198519,
+  "lon": 20.3493328,
+  "display": "Svalbard Norway",
+  "query": "Svalbard Norway",
+  "matched": false,
+  "src": "photon"
+ },
+ "斐济|塔韦乌尼": {
+  "lat": -16.8261493,
+  "lon": -179.9354607,
+  "display": "Taveuni Fiji",
+  "query": "Taveuni Fiji",
+  "matched": false,
+  "src": "photon"
+ },
+ "新加坡|圣淘沙": {
+  "lat": 1.2489459,
+  "lon": 103.8343056,
+  "display": "Sentosa Singapore",
+  "query": "Sentosa Singapore",
+  "matched": false,
+  "src": "photon"
+ },
+ "新加坡|新加坡": {
+  "lat": 1.2899175,
+  "lon": 103.8519072,
+  "display": "Singapore Singapore",
+  "query": "Singapore Singapore",
+  "matched": false,
+  "src": "photon"
+ },
+ "新加坡|滨海湾": {
+  "lat": 1.2811486,
+  "lon": 103.86496,
+  "display": "Gardens by the Bay Singapore",
+  "query": "Gardens by Bay Singapore",
+  "matched": false,
+  "src": "photon"
+ },
+ "新加坡|牛车水": {
+  "lat": 1.2799695,
+  "lon": 103.8436879,
+  "display": "Chinatown Singapore",
+  "query": "Chinatown Singapore",
+  "matched": false,
+  "src": "photon"
+ },
+ "智利|复活节岛": {
+  "lat": -27.1259317,
+  "lon": -109.3495887,
+  "display": "Isla de Pascua Chile",
+  "query": "Easter Island Chile",
+  "matched": false,
+  "src": "photon"
+ },
+ "毛里求斯|大湾": {
+  "lat": -20.0130199,
+  "lon": 57.584627,
+  "display": "Grand Baie Mauritius",
+  "query": "Grand Baie Mauritius",
+  "matched": false,
+  "src": "photon"
+ },
+ "毛里求斯|查马雷尔": {
+  "lat": -20.4253074,
+  "lon": 57.3912706,
+  "display": "Chamarel Mauritius",
+  "query": "Chamarel Mauritius",
+  "matched": false,
+  "src": "photon"
+ },
+ "毛里求斯|路易港": {
+  "lat": -20.1616178,
+  "lon": 57.5037195,
+  "display": "Bank of Mauritius Mauritius",
+  "query": "Mauritius Mauritius",
+  "matched": false,
+  "src": "photon"
+ },
+ "法属波利尼西亚|帕皮提": {
+  "lat": -17.6873439,
+  "lon": -149.4451681,
+  "display": "Tahiti France",
+  "query": "Tahiti French Polynesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "法属波利尼西亚|朗吉罗阿": {
+  "lat": -15.1209131,
+  "lon": -147.6954518,
+  "display": "Rangiroa France",
+  "query": "Rangiroa French Polynesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "法属波利尼西亚|莫雷阿": {
+  "lat": -17.533306,
+  "lon": -149.8386006,
+  "display": "Mo’orea France",
+  "query": "Moorea French Polynesia",
+  "matched": false,
+  "src": "photon"
+ },
+ "萨摩亚|洛托法加": {
+  "lat": -14.0438745,
+  "lon": -171.5623183,
+  "display": "To Sua Ocean Trench Samoa",
+  "query": "To Sua Samoa",
+  "matched": false,
+  "src": "photon"
+ },
+ "萨摩亚|萨瓦伊": {
+  "lat": -13.621266,
+  "lon": -172.4394473,
+  "display": "Savāiʻi Samoa",
+  "query": "Savai Samoa",
+  "matched": false,
+  "src": "photon"
+ },
+ "萨摩亚|阿皮亚": {
+  "lat": -13.8299709,
+  "lon": -171.767777,
+  "display": "Central Bank of Samoa Samoa",
+  "query": "Samoa Samoa",
+  "matched": false,
+  "src": "photon"
+ },
+ "葡萄牙|马德拉": {
+  "lat": 32.7517501,
+  "lon": -16.9817487,
+  "display": "Madeira Portugal",
+  "query": "Madeira Portugal",
+  "matched": false,
+  "src": "photon"
+ }
+}

@@ -1,0 +1,691 @@
+{
+  "_comment": "格劳宾登（Graubünden）山区知识库人工元数据层：度假区中文信息、官方信息点位、路线中文名与亮点。里程/时长/爬升/难度等数值字段一律来自 graubuenden.ch 官方页面，由 harvest_grisons.py 抓取，不在此手工填写。",
+  "resorts": {
+    "pizol": {
+      "nameZh": "皮佐尔",
+      "nameLocal": "Pizol (Pizolbahnen AG)",
+      "townZh": "巴德拉加茨 / 旺格斯",
+      "townLocal": "Bad Ragaz / Wangs",
+      "canton": "St. Gallen（紧邻格劳宾登州界，属 Heidiland 旅游区）",
+      "altBaseM": 1633,
+      "altTopM": 2222,
+      "siteUrl": "https://www.pizol.com/",
+      "weatherUrl": "https://pizol.com/aktuell/wetter/",
+      "liftsUrl": "https://pizol.com/planen-buchen/betriebszeiten-sommer/",
+      "weatherParseable": true,
+      "accessZh": "苏黎世乘火车约 1 小时到 Sargans 或 Bad Ragaz，转邮政巴士至 Wangs 缆车山谷站；自驾走 A3 高速 Bad Ragaz 出口。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["高山湖泊", "缆车直达", "家庭友好", "全景"],
+      "introZh": "以「五湖徒步」闻名的高原徒步区，缆车从旺格斯直达 1633 米的 Pardiel，再换吊厢上到 2222 米的 Pizolhütte。步道大多在林线以上，可俯瞰 UNESCO 世界遗产 Sardona 构造区。"
+    },
+    "brambruesch": {
+      "nameZh": "布拉姆布吕施（库尔城市山）",
+      "nameLocal": "Brambrüesch (Chur Bergbahnen)",
+      "townZh": "库尔",
+      "townLocal": "Chur",
+      "canton": "Graubünden",
+      "altBaseM": 590,
+      "altTopM": 2172,
+      "siteUrl": "https://www.churbergbahnen.ch/",
+      "weatherUrl": "https://www.churbergbahnen.ch/",
+      "liftsUrl": "https://www.siscontrol.ch/report/chur?header=false&footer=true&legend=true&columns=1",
+      "weatherParseable": false,
+      "accessZh": "库尔火车站步行约 10 分钟到城市缆车山谷站，10 分钟直达布拉姆布吕施，是格劳宾登首府最方便的城市山。",
+      "bestMonths": [5, 6, 7, 8, 9, 10],
+      "tags": ["城市近郊", "缆车直达", "全景", "短途"],
+      "introZh": "从库尔市中心直接坐缆车上山，10 分钟即可俯瞰莱茵河谷与阿尔卑斯坦群峰，是最容易安排半天行程的山区点。"
+    },
+    "corviglia": {
+      "nameZh": "科尔维利亚（圣莫里茨）",
+      "nameLocal": "Corviglia / Piz Nair (St. Moritzer Bergbahnen)",
+      "townZh": "圣莫里茨",
+      "townLocal": "St. Moritz",
+      "canton": "Graubünden",
+      "altBaseM": 1856,
+      "altTopM": 3057,
+      "siteUrl": "https://www.stmoritz.com/",
+      "weatherUrl": "https://www.stmoritz.com/live/wetter",
+      "liftsUrl": "https://www.stmoritz.com/live/anlagen-pisten",
+      "weatherParseable": false,
+      "accessZh": "圣莫里茨火车站转本地巴士或步行至 Chantarella / Signal 缆车站，亦可从切莱里纳 Marguns 上山。",
+      "bestMonths": [6, 7, 8, 9],
+      "tags": ["高端度假", "冰川景观", "全景", "缆车直达"],
+      "introZh": "圣莫里茨的门户山，缆车可上到 3057 米的 Piz Nair，能看到恩加丁湖链与伯尔尼纳山群的冰川。"
+    },
+    "corvatsch": {
+      "nameZh": "科尔瓦奇",
+      "nameLocal": "Corvatsch (Corvatsch-Diavolezza-Lagalb)",
+      "townZh": "苏尔莱 / 席尔瓦普拉纳",
+      "townLocal": "Surlej / Silvaplana",
+      "canton": "Graubünden",
+      "altBaseM": 1862,
+      "altTopM": 3303,
+      "siteUrl": "https://www.corvatsch-diavolezza.ch/berge/corvatsch",
+      "weatherUrl": "https://www.corvatsch-diavolezza.ch/aktuelles/wetter",
+      "liftsUrl": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten",
+      "weatherParseable": true,
+      "accessZh": "圣莫里茨或席尔瓦普拉纳乘巴士到 Surlej 缆车站，约 15 分钟。",
+      "bestMonths": [7, 8, 9],
+      "tags": ["高海拔", "冰川", "湖群", "缆车直达"],
+      "introZh": "恩加丁最高观景点（3303 米），从 Murtèl 中级站出发的 Fuorcla Surlej 是俯瞰伯尔尼纳山群与湖区的经典短途路线。"
+    },
+    "diavolezza": {
+      "nameZh": "迪亚沃莱扎",
+      "nameLocal": "Diavolezza (Corvatsch-Diavolezza-Lagalb)",
+      "townZh": "伯尔尼纳山口",
+      "townLocal": "Bernina Pass",
+      "canton": "Graubünden",
+      "altBaseM": 2093,
+      "altTopM": 2978,
+      "siteUrl": "https://www.corvatsch-diavolezza.ch/berge/diavolezza",
+      "weatherUrl": "https://www.corvatsch-diavolezza.ch/aktuelles/wetter",
+      "liftsUrl": "https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/betriebszeiten",
+      "weatherParseable": true,
+      "accessZh": "伯尔尼纳快车（Bernina Express）在 Diavolezza 站停靠，出站即缆车山谷站；自驾走伯尔尼纳山口公路。",
+      "bestMonths": [7, 8, 9],
+      "tags": ["冰川", "高海拔", "火车直达", "观景台"],
+      "introZh": "2978 米的观景平台正对 Piz Bernina 与 Pers 冰川，是恩加丁最容易抵达的高山冰川观景点，缆车站出来即是景。"
+    },
+    "muottas-muragl": {
+      "nameZh": "穆奥塔斯穆拉尔",
+      "nameLocal": "Muottas Muragl",
+      "townZh": "蓬特穆拉尔 / 萨梅丹",
+      "townLocal": "Punt Muragl / Samedan",
+      "canton": "Graubünden",
+      "altBaseM": 1739,
+      "altTopM": 2456,
+      "siteUrl": "https://www.muottasmuragl.ch/de",
+      "weatherUrl": "https://www.muottasmuragl.ch/de",
+      "liftsUrl": "https://www.muottasmuragl.ch/de/anlagen",
+      "weatherParseable": false,
+      "accessZh": "萨梅丹或蓬特雷西纳乘火车至 Punt Muragl 站，站旁即缆车山谷站（1897 年建的齿轨缆车）。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["全景", "日落", "历史缆车", "短途"],
+      "introZh": "恩加丁最著名的全景山，2456 米的山顶能一次看尽上恩加丁六湖，也是看日落与画家塞甘蒂尼取景地的地方。"
+    },
+    "oberalp-sedrun": {
+      "nameZh": "上阿尔卑山口 - 塞德龙",
+      "nameLocal": "Oberalppass - Sedrun (Andermatt Sedrun Disentis)",
+      "townZh": "塞德龙 / 迪森蒂斯",
+      "townLocal": "Sedrun / Disentis",
+      "canton": "Graubünden",
+      "altBaseM": 2046,
+      "altTopM": 2345,
+      "siteUrl": "https://www.andermatt-sedrun-disentis.ch/disentis-sedrun/de/",
+      "weatherUrl": "https://www.andermatt-sedrun-disentis.ch/de/journey/weather/group/wetter-alle",
+      "liftsUrl": null,
+      "weatherParseable": false,
+      "accessZh": "冰川快车（Glacier Express）经上阿尔卑山口；或乘 RhB 至 Sedrun / Disentis 后转邮政巴士。",
+      "bestMonths": [6, 7, 8, 9],
+      "tags": ["莱茵河源头", "高山湖", "火车直达", "家庭友好"],
+      "introZh": "托马湖（Tomasee / Lai da Tuma）被视作莱茵河的源头，从上阿尔卑山口步行约 30-40 分钟可达，是瑞士最容易抵达的「大江源头」。"
+    },
+    "viamala": {
+      "nameZh": "维亚马拉峡谷",
+      "nameLocal": "Viamala (Thusis)",
+      "townZh": "图西斯",
+      "townLocal": "Thusis",
+      "canton": "Graubünden",
+      "altBaseM": 700,
+      "altTopM": 1000,
+      "siteUrl": "https://viamala.ch/",
+      "weatherUrl": "https://viamala.ch/informieren/aktuelles/wetter.html",
+      "liftsUrl": null,
+      "weatherParseable": false,
+      "accessZh": "库尔乘 RhB 火车约 25 分钟到 Thusis，游客中心步行可达峡谷入口。",
+      "bestMonths": [5, 6, 7, 8, 9, 10],
+      "tags": ["峡谷", "吊桥", "低海拔", "全年可走"],
+      "introZh": "后莱茵河切出的深峡，有 300 多级阶梯下到谷底与吊桥，海拔低、季节长，是格劳宾登少数春秋也能走的山区点。"
+    },
+    "davos-klosters": {
+      "nameZh": "达沃斯 - 克洛斯特斯",
+      "nameLocal": "Davos Klosters (Davos Klosters Bergbahnen)",
+      "townZh": "达沃斯 / 克洛斯特斯",
+      "townLocal": "Davos / Klosters",
+      "canton": "Graubünden",
+      "altBaseM": 1560,
+      "altTopM": 2844,
+      "siteUrl": "https://www.davos.ch/",
+      "weatherUrl": "https://www.davos.ch/informieren/news-aktuelles/wetterprognosen",
+      "liftsUrl": "https://dkb.ch/",
+      "weatherParseable": true,
+      "accessZh": "苏黎世乘火车约 2 小时到 Davos Platz 或 Klosters；缆车山谷站多在镇内步行范围。",
+      "bestMonths": [6, 7, 8, 9],
+      "tags": ["高山步道", "峡谷", "缆车网络", "长线"],
+      "introZh": "格劳宾登最大的缆车网络之一，六座山头各有性格：Jakobshorn 偏野、Parsenn 高原开阔、Gotschnagrat 俯瞰克洛斯特斯。"
+    },
+    "arosa": {
+      "nameZh": "阿罗萨",
+      "nameLocal": "Arosa (Arosa Lenzerheide Bergbahnen)",
+      "townZh": "阿罗萨",
+      "townLocal": "Arosa",
+      "canton": "Graubünden",
+      "altBaseM": 1739,
+      "altTopM": 2653,
+      "siteUrl": "https://arosalenzerheide.swiss/de/Arosa",
+      "weatherUrl": "https://arosalenzerheide.swiss/de/Arosa/Aktuell/Wetter",
+      "liftsUrl": "https://arosalenzerheide.swiss/de/Skigebiet/Bergbahnen/Betriebszeiten",
+      "weatherParseable": true,
+      "accessZh": "库尔乘 RhB 齿轨火车约 1 小时直达阿罗萨（Arosa Bahn），终点站即镇中心。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["高山湖", "秋季配色", "家庭友好", "火车直达"],
+      "introZh": "海拔 1739 米的高山谷地，三湖路线与阿尔普利湖是秋季落叶松变色时的经典路线，镇内步行即可接驳缆车。"
+    },
+    "lenzerheide": {
+      "nameZh": "伦策海德",
+      "nameLocal": "Lenzerheide (Arosa Lenzerheide Bergbahnen)",
+      "townZh": "伦策海德",
+      "townLocal": "Lenzerheide",
+      "canton": "Graubünden",
+      "altBaseM": 1470,
+      "altTopM": 2865,
+      "siteUrl": "https://arosalenzerheide.swiss/de/Lenzerheide",
+      "weatherUrl": "https://arosalenzerheide.swiss/de/Lenzerheide/Aktuell/Wetter",
+      "liftsUrl": "https://arosalenzerheide.swiss/de/Lenzerheide/Aktuell/Heute-offen",
+      "weatherParseable": true,
+      "accessZh": "库尔乘邮政巴士约 40 分钟到伦策海德；与阿罗萨之间有缆车直通（Urdenbahn）。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["家庭友好", "海蒂主题", "湖泊", "缆车直达"],
+      "introZh": "海蒂故事的背景地之一，有专为家庭设计的海蒂步道；Rothorn 山顶可俯瞰整个中格劳宾登。"
+    },
+    "flims-laax": {
+      "nameZh": "弗利姆斯 - 拉克斯",
+      "nameLocal": "Flims Laax Falera (Weisse Arena)",
+      "townZh": "弗利姆斯 / 拉克斯",
+      "townLocal": "Flims / Laax",
+      "canton": "Graubünden",
+      "altBaseM": 1100,
+      "altTopM": 3018,
+      "siteUrl": "https://www.laax.com/",
+      "weatherUrl": "https://www.laax.com/de/weather",
+      "liftsUrl": null,
+      "weatherParseable": false,
+      "accessZh": "库尔乘邮政巴士约 30-40 分钟到 Flims 或 Laax；各缆车站之间有免费巴士接驳。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["莱茵峡谷", "碧绿湖", "世界遗产", "家庭友好"],
+      "introZh": "考马湖（Caumasee）的碧绿湖水与莱茵峡谷（Ruinaulta，瑞士大峡谷）是这里的招牌，同时身处 UNESCO Sardona 世界遗产构造区。"
+    },
+    "scuol": {
+      "nameZh": "斯库奥尔（下恩加丁）",
+      "nameLocal": "Scuol - Motta Naluns",
+      "townZh": "斯库奥尔",
+      "townLocal": "Scuol",
+      "canton": "Graubünden",
+      "altBaseM": 1290,
+      "altTopM": 2785,
+      "siteUrl": "https://www.engadin.com/de",
+      "weatherUrl": "https://www.engadin.com/de/wetter",
+      "liftsUrl": "https://www.engadin.com/de/erlebnisse/sommer/bergbahnen-scuol",
+      "weatherParseable": false,
+      "accessZh": "兰德克（奥地利）或库尔方向乘 RhB 至 Scuol-Tarasp，镇内步行至缆车站。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["温泉", "下恩加丁", "罗曼什文化", "家庭友好"],
+      "introZh": "下恩加丁的中心村镇，有温泉浴场（Bogn Engiadina）与保存完好的恩加丁式民居，徒步后可泡温泉。"
+    },
+    "samnaun": {
+      "nameZh": "萨姆瑙恩",
+      "nameLocal": "Samnaun (Silvretta Arena)",
+      "townZh": "萨姆瑙恩",
+      "townLocal": "Samnaun",
+      "canton": "Graubünden",
+      "altBaseM": 1840,
+      "altTopM": 2900,
+      "siteUrl": "https://www.samnaun.ch/de",
+      "weatherUrl": "https://www.samnaun.ch/de/wetter",
+      "liftsUrl": "https://www.samnaun.ch/de/aktivitaeten-erlebnisse/sommer/bergbahnen",
+      "weatherParseable": false,
+      "accessZh": "从兰德克（Landeck）经奥地利境内公路进入，或从 Scuol 方向；无铁路直达，需邮政巴士或自驾。",
+      "bestMonths": [7, 8, 9],
+      "tags": ["免税购物", "吊桥", "高山地形", "边境"],
+      "introZh": "瑞士的免税村落，同时是 Silvretta Arena 的一部分，高山地形与吊桥路线适合寻找刺激感的徒步者。"
+    },
+    "vals": {
+      "nameZh": "瓦尔斯",
+      "nameLocal": "Vals",
+      "townZh": "瓦尔斯",
+      "townLocal": "Vals",
+      "canton": "Graubünden",
+      "altBaseM": 1252,
+      "altTopM": 2900,
+      "siteUrl": "https://vals.ch/",
+      "weatherUrl": "https://vals.ch/aktuell/wetter/",
+      "liftsUrl": null,
+      "weatherParseable": true,
+      "accessZh": "库尔乘邮政巴士经 Ilanz 到 Vals，约 1.5 小时；镇内有温泉。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["温泉", "水库湖", "小众", "国家公园"],
+      "introZh": "以建筑师卒姆托设计的瓦尔斯温泉（Therme Vals）闻名，山谷深处的采尔夫赖拉水库与通往国家公园的线路人少景深。"
+    },
+    "safiental": {
+      "nameZh": "萨菲恩谷",
+      "nameLocal": "Safiental",
+      "townZh": "萨菲恩 / 特纳",
+      "townLocal": "Safien / Tenna",
+      "canton": "Graubünden",
+      "altBaseM": 1000,
+      "altTopM": 1962,
+      "siteUrl": "https://safiental.ch/DE/home.html",
+      "weatherUrl": "https://safiental.ch/DE/wetter.html",
+      "liftsUrl": null,
+      "weatherParseable": false,
+      "accessZh": "库尔方向邮政巴士至 Versam 或 Safien，谷内村落分散，建议自驾或乘邮政巴士。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["小众", "岩洞隧道", "传说小径", "人少"],
+      "introZh": "格劳宾登最安静的山谷之一，岩洞隧道与传说小径（Sagenweg）很适合带孩子，几乎遇不到旅行团。"
+    },
+    "pontresina": {
+      "nameZh": "蓬特雷西纳（上恩加丁）",
+      "nameLocal": "Pontresina",
+      "townZh": "蓬特雷西纳",
+      "townLocal": "Pontresina",
+      "canton": "Graubünden",
+      "altBaseM": 1800,
+      "altTopM": 2540,
+      "siteUrl": "https://www.pontresina.ch/de",
+      "weatherUrl": "https://www.pontresina.ch/de/berichte/wetter",
+      "liftsUrl": null,
+      "weatherParseable": true,
+      "accessZh": "圣莫里茨乘火车 10 分钟或本地巴士到蓬特雷西纳；莫特拉奇站也在伯尔尼纳线上。",
+      "bestMonths": [6, 7, 8, 9, 10],
+      "tags": ["冰川", "谷地", "世界遗产铁路", "家庭友好"],
+      "introZh": "莫特拉奇冰川步道是全瑞士最容易走到冰川末端的家庭路线，沿途标尺记录了百余年来冰川的退缩位置。"
+    },
+    "albula-filisur": {
+      "nameZh": "阿尔布拉 - 菲利苏尔",
+      "nameLocal": "Albula / Filisur (Bergün Filisur)",
+      "townZh": "贝尔金 / 菲利苏尔",
+      "townLocal": "Bergün / Filisur",
+      "canton": "Graubünden",
+      "altBaseM": 1080,
+      "altTopM": 1919,
+      "siteUrl": "https://www.berguen-filisur.graubuenden.ch/de",
+      "weatherUrl": "https://www.berguen-filisur.graubuenden.ch/de/wetter",
+      "liftsUrl": "https://www.berguen-filisur.graubuenden.ch/de/sportbahnen/sesselbahn-hoehe",
+      "weatherParseable": false,
+      "accessZh": "库尔乘 RhB 阿尔布拉线约 1 小时到 Filisur 或 Bergün，伯尔尼纳快车与冰川快车均经此。",
+      "bestMonths": [5, 6, 7, 8, 9, 10],
+      "tags": ["世界遗产铁路", "高架桥", "峡谷", "低海拔"],
+      "introZh": "阿尔布拉铁路（UNESCO 世界遗产）的心脏地带，兰德瓦瑟高架桥与维森纳高架桥都在这一带，看火车穿山比徒步本身更出名。"
+    }
+  },
+  "trails": {
+    "5-seen-wanderung-pizol": {
+      "nameZh": "皮佐尔五湖徒步",
+      "liftStation": "Pardiel → Laufböden 缆车",
+      "sac": "T2",
+      "highlightsZh": ["五个颜色各异的高山湖", "Wildsee 倒影 Pizol 冰川", "俯瞰 UNESCO Sardona 构造区"],
+      "bestMonths": [7, 8, 9]
+    },
+    "pizol-panoramaweg": {
+      "nameZh": "皮佐尔全景步道",
+      "liftStation": "Laufböden",
+      "sac": "T1",
+      "highlightsZh": ["缆车站出发的轻松环线", "高原全景", "适合热身或时间紧的半天"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "2-lake-hike-pizol": {
+      "nameZh": "皮佐尔双湖徒步",
+      "liftStation": "Pardiel / Gaffia",
+      "sac": "T2",
+      "highlightsZh": ["五湖路线的精简版", "爬升集中在前段", "适合体力一般的同行者"],
+      "bestMonths": [7, 8, 9]
+    },
+    "brambruesch-kanzeli-pleasure-hike": {
+      "nameZh": "布拉姆布吕施 - 坎策利轻松步道",
+      "liftStation": "Chur → Brambrüesch 缆车",
+      "sac": "T1",
+      "highlightsZh": ["以下坡为主几乎不爬升", "俯瞰库尔与莱茵河谷", "半天可完成"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "dreibundenstein-circular-hike-brambruesch": {
+      "nameZh": "三同盟石环线",
+      "liftStation": "Chur → Brambrüesch 缆车",
+      "sac": "T3",
+      "highlightsZh": ["库尔地标三同盟石", "阿尔卑斯坦群峰全景", "环线约 12.5 公里"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "piz-nair-corviglia-chantarella": {
+      "nameZh": "皮兹奈尔 - 科尔维利亚 - 尚塔雷拉",
+      "liftStation": "St. Moritz → Corviglia → Piz Nair",
+      "sac": "T2",
+      "highlightsZh": ["3057 米起点几乎全程下坡", "恩加丁湖链全景", "可俯瞰伯尔尼纳山群"],
+      "bestMonths": [7, 8, 9]
+    },
+    "corviglia-silvaplana-st-moritz": {
+      "nameZh": "科尔维利亚 - 席尔瓦普拉纳 - 圣莫里茨",
+      "liftStation": "Corviglia",
+      "sac": "T2",
+      "highlightsZh": ["长距离下降路线", "席尔瓦普拉纳湖景", "沿线多个湖可停留"],
+      "bestMonths": [7, 8, 9],
+      "note": "官方标注时长疑似含缆车/骑行口径，请按实际体力预留更多时间"
+    },
+    "celerina-marguns-corviglia-lej-marsch-lej-da-staz-celerina": {
+      "nameZh": "切莱里纳 - 马贡斯 - 科尔维利亚 - 施塔茨湖环线",
+      "liftStation": "Celerina → Marguns",
+      "sac": "T3",
+      "highlightsZh": ["961 米累计爬升的长线", "Lej Marsch 与 Lej da Staz 两湖", "恩加丁经典硬核环线"],
+      "bestMonths": [7, 8, 9]
+    },
+    "corvatsch-murtel-fuorcla-surlej": {
+      "nameZh": "科尔瓦奇 - 穆尔特尔 - 苏尔莱山口",
+      "liftStation": "Surlej → Murtèl",
+      "sac": "T2",
+      "highlightsZh": ["2754 米山口正对伯尔尼纳山群", "短途高回报", "可俯瞰上恩加丁湖链"],
+      "bestMonths": [7, 8, 9]
+    },
+    "corvatsch-lake-trail": {
+      "nameZh": "科尔瓦奇湖泊步道",
+      "liftStation": "Surlej / Murtèl",
+      "sac": "T2",
+      "highlightsZh": ["一串高山湖", "地形起伏小", "适合拍照"],
+      "bestMonths": [7, 8, 9]
+    },
+    "corvatsch-hahnensee-stmoritz": {
+      "nameZh": "科尔瓦奇 - 哈嫩湖 - 圣莫里茨",
+      "liftStation": "Surlej → Corvatsch / Murtèl",
+      "sac": "T2",
+      "highlightsZh": ["1042 米长下坡", "哈嫩湖畔", "终点圣莫里茨可直接逛街"],
+      "bestMonths": [7, 8, 9]
+    },
+    "diavolezza-munt-pers": {
+      "nameZh": "迪亚沃莱扎 - 穆恩特佩尔斯",
+      "liftStation": "Diavolezza 缆车",
+      "sac": "T2",
+      "highlightsZh": ["3206 米高点", "Pers 冰川近观", "缆车站出发步行即达"],
+      "bestMonths": [7, 8, 9]
+    },
+    "diavolezza-sass-queder": {
+      "nameZh": "迪亚沃莱扎 - 萨斯奎德",
+      "liftStation": "Diavolezza 缆车",
+      "sac": "T1",
+      "highlightsZh": ["1.5 公里的超短观景路线", "3066 米观景台", "适合转车等待的碎片时间"],
+      "bestMonths": [7, 8, 9]
+    },
+    "diavolezza-lej-da-diavolezza": {
+      "nameZh": "迪亚沃莱扎湖环线",
+      "liftStation": "Diavolezza 缆车",
+      "sac": "T2",
+      "highlightsZh": ["932 米下降", "高山湖 Lej da Diavolezza", "冰川末端视角"],
+      "bestMonths": [7, 8, 9]
+    },
+    "panoramic-route-muottas-muragl": {
+      "nameZh": "穆奥塔斯穆拉尔全景步道",
+      "liftStation": "Punt Muragl → Muottas Muragl 缆车",
+      "sac": "T1",
+      "highlightsZh": ["一次看尽上恩加丁六湖", "日落名所", "缆车站出发难度低"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "philosophenweg-muottas-muragl": {
+      "nameZh": "穆奥塔斯穆拉尔哲学家小径",
+      "liftStation": "Punt Muragl → Muottas Muragl 缆车",
+      "sac": "T1",
+      "highlightsZh": ["沿途哲思铭牌", "2.4 公里短途", "适合全家"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "muottas-muragl-segantini-hut-pontresina": {
+      "nameZh": "穆奥塔斯穆拉尔 - 塞甘蒂尼小屋 - 蓬特雷西纳",
+      "liftStation": "Muottas Muragl",
+      "sac": "T2",
+      "highlightsZh": ["画家塞甘蒂尼最后居所", "下坡至蓬特雷西纳", "恩加丁文化线"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "zur-rheinquelle-oberalppass-tomasee": {
+      "nameZh": "上阿尔卑山口 - 托马湖（莱茵河源头）",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["莱茵河源头 Tomasee", "2046 米起步的平缓高原", "适合家庭"],
+      "bestMonths": [6, 7, 8, 9]
+    },
+    "oberalp-sedrun-trail": {
+      "nameZh": "上阿尔卑 - 塞德龙步道",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["从山口下到塞德龙", "沿线有高山牧场", "可接驳火车"],
+      "bestMonths": [6, 7, 8, 9]
+    },
+    "valley-hike-oberalp-pass-sedrun-disentis": {
+      "nameZh": "上阿尔卑山口 - 塞德龙 - 迪森蒂斯谷地徒步",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["前莱茵河谷地长线", "经过迪森蒂斯修道院", "可分段乘火车"],
+      "bestMonths": [6, 7, 8, 9]
+    },
+    "viamala-gorge-route": {
+      "nameZh": "维亚马拉峡谷路线",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["深峡与 300 多级阶梯", "谷底吊桥", "春夏秋都能走"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "thusis-veia-traversina-viamala-visitor-center": {
+      "nameZh": "图西斯 - 特拉韦尔西纳吊桥 - 游客中心",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["高空悬索桥", "峡谷两岸往返", "游客中心有展陈"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "viamala-discovery-route": {
+      "nameZh": "维亚马拉探索路线",
+      "liftStation": null,
+      "sac": "T3",
+      "highlightsZh": ["20 公里长线", "串联峡谷与山村", "适合整日安排"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "high-altitude-trail-davos-klosters": {
+      "nameZh": "达沃斯 - 克洛斯特斯高山步道",
+      "liftStation": "Davos / Klosters 各缆车站",
+      "sac": "T3",
+      "highlightsZh": ["横贯达沃斯与克洛斯特斯的高线", "多段缆车可缩短", "视野开阔"],
+      "bestMonths": [7, 8, 9]
+    },
+    "panorama-route-gotschnagrat-davos-platz": {
+      "nameZh": "戈奇纳格拉特全景路线 - 达沃斯",
+      "liftStation": "Klosters → Gotschnagrat",
+      "sac": "T2",
+      "highlightsZh": ["俯瞰克洛斯特斯谷地", "以下降为主", "可一路走到达沃斯"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "davos-monstein-zugen-gorge-davos-wiesen": {
+      "nameZh": "达沃斯 - 蒙施泰因 - 楚根峡谷 - 维森",
+      "liftStation": null,
+      "sac": "T1",
+      "highlightsZh": ["楚根峡谷", "蒙施泰因高山牧场啤酒", "爬升极小"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "4-lake-hike-klosters": {
+      "nameZh": "克洛斯特斯四湖徒步",
+      "liftStation": "Klosters 缆车站",
+      "sac": "T2",
+      "highlightsZh": ["四个高山湖", "克洛斯特斯侧的经典线", "比达沃斯侧安静"],
+      "bestMonths": [7, 8, 9]
+    },
+    "autumn-hike-arosa-three-lakes-route": {
+      "nameZh": "阿罗萨三湖秋季徒步",
+      "liftStation": "Arosa 缆车站",
+      "sac": "T2",
+      "highlightsZh": ["秋季落叶松变色", "三个高山湖", "阿罗萨招牌路线"],
+      "bestMonths": [9, 10]
+    },
+    "arosa-ramozhutte-alplisee-arosa": {
+      "nameZh": "阿罗萨 - 拉莫兹小屋 - 阿尔普利湖环线",
+      "liftStation": "Arosa 缆车站",
+      "sac": "T2",
+      "highlightsZh": ["阿尔普利湖倒影", "拉莫兹小屋可补给", "环线不重复"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "5401-lenzerheide-arosa-central-grisons-panorama-trail-stage-1": {
+      "nameZh": "中格劳宾登全景步道第 1 段（伦策海德 - 阿罗萨）",
+      "liftStation": "Lenzerheide / Arosa 缆车站",
+      "sac": "T3",
+      "highlightsZh": ["跨谷经典段", "可接 Urdenbahn 缆车", "中格劳宾登全景"],
+      "bestMonths": [7, 8, 9]
+    },
+    "lenzerheide-creusen-scalottas": {
+      "nameZh": "伦策海德 - 克罗伊森 - 斯卡洛塔斯",
+      "liftStation": "Lenzerheide → Rothorn / Scalottas",
+      "sac": "T2",
+      "highlightsZh": ["斯卡洛塔斯山脊视野", "可俯瞰 Heidsee", "缆车可缩短行程"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "heidi-gigi-trail-lenzerheide": {
+      "nameZh": "伦策海德海蒂·吉吉主题步道",
+      "liftStation": "Lenzerheide 缆车站",
+      "sac": "T1",
+      "highlightsZh": ["海蒂故事主题装置", "孩子友好", "坡度平缓"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "waterfall-lenzerheide": {
+      "nameZh": "伦策海德瀑布步道",
+      "liftStation": "Scharmoin",
+      "sac": "T1",
+      "highlightsZh": ["瀑布沿线", "下坡为主", "短途可加塞"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "caumasee-circular-hike-flims-caumasee-conn-flims": {
+      "nameZh": "弗利姆斯考马湖环线",
+      "liftStation": null,
+      "sac": "T1",
+      "highlightsZh": ["碧绿色考马湖", "森林浴", "可游泳"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "upper-high-path-flims-foppa-scheia-fidaz-flims-1f": {
+      "nameZh": "弗利姆斯高山步道（Foppa - Scheia - Fidaz）",
+      "liftStation": "Flims → Foppa",
+      "sac": "T2",
+      "highlightsZh": ["UNESCO Sardona 构造区视角", "可俯瞰莱茵峡谷", "缆车接驳方便"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "trutg-dil-flem-circular-route-2-flims-cable-cars-punt-da-max-flims-cable-cars": {
+      "nameZh": "特鲁特格·迪尔·弗莱姆峡谷环线",
+      "liftStation": "Flims 缆车站",
+      "sac": "T2",
+      "highlightsZh": ["峡谷与瀑布", "湿润岩壁与苔藓", "阴天也好看"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "scuol-brentsch-nairs-cuturaplana-circular-route": {
+      "nameZh": "斯库奥尔 - 布伦奇 - 奈尔斯 - 库图拉普拉纳环线",
+      "liftStation": "Scuol → Motta Naluns",
+      "sac": "T2",
+      "highlightsZh": ["下恩加丁村庄全景", "传统恩加丁民居", "环线不重复"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "scuol-tuffarolas-circular-route": {
+      "nameZh": "斯库奥尔 - 图法拉拉斯环线",
+      "liftStation": "Scuol",
+      "sac": "T2",
+      "highlightsZh": ["369 米爬升的中等环线", "视野开向因河河谷", "人少"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "motta-naluns-ftan-scuol-barrier-free-swisstrack": {
+      "nameZh": "莫塔纳伦斯 - 富坦 - 斯库奥尔无障碍步道",
+      "liftStation": "Scuol → Motta Naluns",
+      "sac": "T1",
+      "highlightsZh": ["无障碍设计适合婴儿车与轮椅", "一路下坡到富坦", "家庭首选"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "samnaun-compatsch-alp-bella-alp-trida-circular-route": {
+      "nameZh": "萨姆瑙恩 - 孔帕奇 - 阿尔卑贝拉 - 阿尔卑特里达环线",
+      "liftStation": "Samnaun → Alp Trida",
+      "sac": "T3",
+      "highlightsZh": ["675 米爬升", "Silvretta 群峰", "边境高地形"],
+      "bestMonths": [7, 8, 9]
+    },
+    "samnaun-dorf-stammerjoch-circular-route": {
+      "nameZh": "萨姆瑙恩 - 施塔默约赫环线",
+      "liftStation": "Samnaun 缆车站",
+      "sac": "T2",
+      "highlightsZh": ["818 米爬升", "约赫山口视野", "可俯瞰萨姆瑙恩"],
+      "bestMonths": [7, 8, 9]
+    },
+    "alpine-terrain-and-suspension-bridges-samnaun-val-sinestra": {
+      "nameZh": "萨姆瑙恩 - 西内斯特拉谷（高山地形与吊桥）",
+      "liftStation": "Samnaun 缆车站",
+      "sac": "T3",
+      "highlightsZh": ["多座吊桥", "2049 米长下坡", "24 公里整日路线"],
+      "bestMonths": [7, 8, 9]
+    },
+    "panoramaweg-gadastatt-zervreila": {
+      "nameZh": "加达施塔特 - 采尔夫赖拉全景步道",
+      "liftStation": "Vals → Gadastatt",
+      "sac": "T2",
+      "highlightsZh": ["采尔夫赖拉水库", "山谷深处人少", "缆车可缩短爬升"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "circular-hike-vals-gadastatt-stafelti-hangelahutte-vals": {
+      "nameZh": "瓦尔斯 - 加达施塔特 - 施塔费尔蒂 - 亨格拉小屋环线",
+      "liftStation": "Vals → Gadastatt",
+      "sac": "T2",
+      "highlightsZh": ["11 公里环线", "亨格拉小屋可补给", "高山牧场"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "national-park-piz-quattervals": {
+      "nameZh": "国家公园：皮兹夸特瓦尔斯",
+      "liftStation": null,
+      "sac": "T3",
+      "highlightsZh": ["3163 米高点", "1408 米爬升的长线", "瑞士国家公园边界"],
+      "bestMonths": [7, 8, 9],
+      "note": "官方标注 7.5 小时，需整日且体力充足"
+    },
+    "safiental-rock-tunnel-route": {
+      "nameZh": "萨菲恩谷岩洞隧道路线",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["穿岩洞隧道", "谷内村落串联", "极少游客"],
+      "bestMonths": [6, 7, 8, 9, 10],
+      "note": "官方标注时长偏短，建议按更长预留"
+    },
+    "sagenweg-safiental": {
+      "nameZh": "萨菲恩谷传说小径",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["沿途传说故事牌", "孩子友好", "谷地村落风光"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "pontresina-morteratsch-pontresina": {
+      "nameZh": "蓬特雷西纳 - 莫特拉奇冰川 - 蓬特雷西纳",
+      "liftStation": null,
+      "sac": "T1",
+      "highlightsZh": ["瑞士最容易走到冰川末端的路线", "沿途标尺记录冰川退缩", "平缓适合家庭"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "pontresina-val-roseg-pontresina-0": {
+      "nameZh": "蓬特雷西纳 - 罗塞格谷 - 蓬特雷西纳",
+      "liftStation": null,
+      "sac": "T1",
+      "highlightsZh": ["上恩加丁最美侧谷之一", "平缓谷底路", "可徒步也可骑行"],
+      "bestMonths": [6, 7, 8, 9, 10],
+      "note": "官方时长 1:15 疑为骑行口径，徒步实际约 3-4 小时"
+    },
+    "alp-languard-paradis-hut-pontresina": {
+      "nameZh": "阿尔普兰瓜德 - 帕拉迪斯小屋 - 蓬特雷西纳",
+      "liftStation": "Pontresina → Alp Languard",
+      "sac": "T2",
+      "highlightsZh": ["2540 米高点", "711 米下坡回镇", "伯尔尼纳山群视角"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    },
+    "wiesner-viaduct-filisur": {
+      "nameZh": "维森纳高架桥 - 菲利苏尔",
+      "liftStation": null,
+      "sac": "T1",
+      "highlightsZh": ["阿尔布拉铁路地标高架桥", "看火车穿行", "短途低难度"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "schmelzboden-zugenschlucht-filisur": {
+      "nameZh": "施梅尔茨博登 - 楚根峡谷 - 菲利苏尔",
+      "liftStation": null,
+      "sac": "T2",
+      "highlightsZh": ["楚根峡谷", "铁路与峡谷同框", "春季融雪时水量大"],
+      "bestMonths": [5, 6, 7, 8, 9, 10]
+    },
+    "preda-palpuogna-lake-lai-da-palpuogna": {
+      "nameZh": "普雷达 - 帕尔普奥尼亚湖",
+      "liftStation": null,
+      "sac": "T1",
+      "highlightsZh": ["1919 米的高山湖", "一小时内的短途", "普雷达火车站旁"],
+      "bestMonths": [6, 7, 8, 9, 10]
+    }
+  },
+  "excludedTrails": {
+    "safien-valley-rock-tunnels-and-rhine-gorge": "官方页面自述为 gravel bike（砾石骑行）路线，71 公里不属于徒步范畴，已剔除"
+  }
+}

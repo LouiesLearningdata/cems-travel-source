@@ -1,0 +1,466 @@
+{
+ "不丹": {
+  "geo": "Bhutan",
+  "en": "Bhutan"
+ },
+ "中国": {
+  "geo": "China",
+  "en": "China"
+ },
+ "丹麦": {
+  "geo": "Denmark",
+  "en": "Denmark"
+ },
+ "乌兹别克斯坦": {
+  "geo": "Uzbekistan",
+  "en": "Uzbekistan"
+ },
+ "乌干达": {
+  "geo": "Uganda",
+  "en": "Uganda"
+ },
+ "乌拉圭": {
+  "geo": "Uruguay",
+  "en": "Uruguay"
+ },
+ "亚美尼亚": {
+  "geo": "Armenia",
+  "en": "Armenia"
+ },
+ "以色列": {
+  "geo": "Israel",
+  "en": "Israel"
+ },
+ "伊朗": {
+  "geo": "Iran",
+  "en": "Iran"
+ },
+ "佛得角": {
+  "geo": "Cape Verde",
+  "en": "Cape Verde"
+ },
+ "俄罗斯": {
+  "geo": "Russia",
+  "en": "Russia"
+ },
+ "保加利亚": {
+  "geo": "Bulgaria",
+  "en": "Bulgaria"
+ },
+ "克罗地亚": {
+  "geo": "Croatia",
+  "en": "Croatia"
+ },
+ "冰岛": {
+  "geo": "Iceland",
+  "en": "Iceland"
+ },
+ "加拿大": {
+  "geo": "Canada",
+  "en": "Canada"
+ },
+ "加纳": {
+  "geo": "Ghana",
+  "en": "Ghana"
+ },
+ "匈牙利": {
+  "geo": "Hungary",
+  "en": "Hungary"
+ },
+ "北马其顿": {
+  "geo": "Macedonia",
+  "en": "North Macedonia"
+ },
+ "南非": {
+  "geo": "South Africa",
+  "en": "South Africa"
+ },
+ "博茨瓦纳": {
+  "geo": "Botswana",
+  "en": "Botswana"
+ },
+ "卡塔尔": {
+  "geo": "Qatar",
+  "en": "Qatar"
+ },
+ "卢旺达": {
+  "geo": "Rwanda",
+  "en": "Rwanda"
+ },
+ "卢森堡": {
+  "geo": "Luxembourg",
+  "en": "Luxembourg"
+ },
+ "印度": {
+  "geo": "India",
+  "en": "India"
+ },
+ "印度尼西亚": {
+  "geo": "Indonesia",
+  "en": "Indonesia"
+ },
+ "危地马拉": {
+  "geo": "Guatemala",
+  "en": "Guatemala"
+ },
+ "厄瓜多尔": {
+  "geo": "Ecuador",
+  "en": "Ecuador"
+ },
+ "古巴": {
+  "geo": "Cuba",
+  "en": "Cuba"
+ },
+ "哈萨克斯坦": {
+  "geo": "Kazakhstan",
+  "en": "Kazakhstan"
+ },
+ "哥伦比亚": {
+  "geo": "Colombia",
+  "en": "Colombia"
+ },
+ "哥斯达黎加": {
+  "geo": "Costa Rica",
+  "en": "Costa Rica"
+ },
+ "土耳其": {
+  "geo": "Turkey",
+  "en": "Turkey"
+ },
+ "坦桑尼亚": {
+  "geo": "Tanzania",
+  "en": "Tanzania"
+ },
+ "埃及": {
+  "geo": "Egypt",
+  "en": "Egypt"
+ },
+ "埃塞俄比亚": {
+  "geo": "Ethiopia",
+  "en": "Ethiopia"
+ },
+ "塞内加尔": {
+  "geo": "Senegal",
+  "en": "Senegal"
+ },
+ "塞尔维亚": {
+  "geo": "Serbia",
+  "en": "Serbia"
+ },
+ "塞浦路斯": {
+  "geo": "Cyprus",
+  "en": "Cyprus"
+ },
+ "塞舌尔": {
+  "geo": "Seychelles",
+  "en": "Seychelles"
+ },
+ "墨西哥": {
+  "geo": "Mexico",
+  "en": "Mexico"
+ },
+ "多米尼加": {
+  "geo": "Dominican Rep.",
+  "en": "Dominican Republic"
+ },
+ "奥地利": {
+  "geo": "Austria",
+  "en": "Austria"
+ },
+ "尼日利亚": {
+  "geo": "Nigeria",
+  "en": "Nigeria"
+ },
+ "尼泊尔": {
+  "geo": "Nepal",
+  "en": "Nepal"
+ },
+ "巴哈马": {
+  "geo": "Bahamas",
+  "en": "Bahamas"
+ },
+ "巴布亚新几内亚": {
+  "geo": "Papua New Guinea",
+  "en": "Papua New Guinea"
+ },
+ "巴拉圭": {
+  "geo": "Paraguay",
+  "en": "Paraguay"
+ },
+ "巴拿马": {
+  "geo": "Panama",
+  "en": "Panama"
+ },
+ "巴西": {
+  "geo": "Brazil",
+  "en": "Brazil"
+ },
+ "希腊": {
+  "geo": "Greece",
+  "en": "Greece"
+ },
+ "帕劳": {
+  "geo": "Palau",
+  "en": "Palau"
+ },
+ "德国": {
+  "geo": "Germany",
+  "en": "Germany"
+ },
+ "意大利": {
+  "geo": "Italy",
+  "en": "Italy"
+ },
+ "拉脱维亚": {
+  "geo": "Latvia",
+  "en": "Latvia"
+ },
+ "挪威": {
+  "geo": "Norway",
+  "en": "Norway"
+ },
+ "捷克": {
+  "geo": "Czech Rep.",
+  "en": "Czech Republic"
+ },
+ "摩洛哥": {
+  "geo": "Morocco",
+  "en": "Morocco"
+ },
+ "文莱": {
+  "geo": "Brunei",
+  "en": "Brunei"
+ },
+ "斐济": {
+  "geo": "Fiji",
+  "en": "Fiji"
+ },
+ "斯洛伐克": {
+  "geo": "Slovakia",
+  "en": "Slovakia"
+ },
+ "斯洛文尼亚": {
+  "geo": "Slovenia",
+  "en": "Slovenia"
+ },
+ "斯里兰卡": {
+  "geo": "Sri Lanka",
+  "en": "Sri Lanka"
+ },
+ "新加坡": {
+  "geo": "Singapore",
+  "en": "Singapore"
+ },
+ "新西兰": {
+  "geo": "New Zealand",
+  "en": "New Zealand"
+ },
+ "日本": {
+  "geo": "Japan",
+  "en": "Japan"
+ },
+ "智利": {
+  "geo": "Chile",
+  "en": "Chile"
+ },
+ "柬埔寨": {
+  "geo": "Cambodia",
+  "en": "Cambodia"
+ },
+ "格鲁吉亚": {
+  "geo": "Georgia",
+  "en": "Georgia"
+ },
+ "比利时": {
+  "geo": "Belgium",
+  "en": "Belgium"
+ },
+ "毛里求斯": {
+  "geo": "Mauritius",
+  "en": "Mauritius"
+ },
+ "沙特阿拉伯": {
+  "geo": "Saudi Arabia",
+  "en": "Saudi Arabia"
+ },
+ "法国": {
+  "geo": "France",
+  "en": "France"
+ },
+ "法属波利尼西亚": {
+  "geo": "Fr. Polynesia",
+  "en": "French Polynesia",
+  "alt": [
+   "France",
+   "French Polynesia"
+  ]
+ },
+ "波兰": {
+  "geo": "Poland",
+  "en": "Poland"
+ },
+ "波黑": {
+  "geo": "Bosnia and Herz.",
+  "en": "Bosnia and Herzegovina"
+ },
+ "泰国": {
+  "geo": "Thailand",
+  "en": "Thailand"
+ },
+ "津巴布韦": {
+  "geo": "Zimbabwe",
+  "en": "Zimbabwe"
+ },
+ "澳大利亚": {
+  "geo": "Australia",
+  "en": "Australia"
+ },
+ "爱尔兰": {
+  "geo": "Ireland",
+  "en": "Ireland"
+ },
+ "爱沙尼亚": {
+  "geo": "Estonia",
+  "en": "Estonia"
+ },
+ "牙买加": {
+  "geo": "Jamaica",
+  "en": "Jamaica"
+ },
+ "特立尼达和多巴哥": {
+  "geo": "Trinidad and Tobago",
+  "en": "Trinidad and Tobago"
+ },
+ "玻利维亚": {
+  "geo": "Bolivia",
+  "en": "Bolivia"
+ },
+ "瑞典": {
+  "geo": "Sweden",
+  "en": "Sweden"
+ },
+ "瑞士": {
+  "geo": "Switzerland",
+  "en": "Switzerland"
+ },
+ "瓦努阿图": {
+  "geo": "Vanuatu",
+  "en": "Vanuatu"
+ },
+ "秘鲁": {
+  "geo": "Peru",
+  "en": "Peru"
+ },
+ "立陶宛": {
+  "geo": "Lithuania",
+  "en": "Lithuania"
+ },
+ "约旦": {
+  "geo": "Jordan",
+  "en": "Jordan"
+ },
+ "纳米比亚": {
+  "geo": "Namibia",
+  "en": "Namibia"
+ },
+ "缅甸": {
+  "geo": "Myanmar",
+  "en": "Myanmar"
+ },
+ "罗马尼亚": {
+  "geo": "Romania",
+  "en": "Romania"
+ },
+ "美国": {
+  "geo": "United States",
+  "en": "United States of America"
+ },
+ "老挝": {
+  "geo": "Lao PDR",
+  "en": "Laos"
+ },
+ "肯尼亚": {
+  "geo": "Kenya",
+  "en": "Kenya"
+ },
+ "芬兰": {
+  "geo": "Finland",
+  "en": "Finland"
+ },
+ "英国": {
+  "geo": "United Kingdom",
+  "en": "United Kingdom"
+ },
+ "荷兰": {
+  "geo": "Netherlands",
+  "en": "Netherlands"
+ },
+ "菲律宾": {
+  "geo": "Philippines",
+  "en": "Philippines"
+ },
+ "萨摩亚": {
+  "geo": "Samoa",
+  "en": "Samoa"
+ },
+ "葡萄牙": {
+  "geo": "Portugal",
+  "en": "Portugal"
+ },
+ "蒙古": {
+  "geo": "Mongolia",
+  "en": "Mongolia"
+ },
+ "西班牙": {
+  "geo": "Spain",
+  "en": "Spain"
+ },
+ "赞比亚": {
+  "geo": "Zambia",
+  "en": "Zambia"
+ },
+ "越南": {
+  "geo": "Vietnam",
+  "en": "Vietnam"
+ },
+ "阿尔巴尼亚": {
+  "geo": "Albania",
+  "en": "Albania"
+ },
+ "阿曼": {
+  "geo": "Oman",
+  "en": "Oman"
+ },
+ "阿根廷": {
+  "geo": "Argentina",
+  "en": "Argentina"
+ },
+ "阿联酋": {
+  "geo": "United Arab Emirates",
+  "en": "United Arab Emirates"
+ },
+ "韩国": {
+  "geo": "Korea",
+  "en": "South Korea"
+ },
+ "马尔代夫": {
+  "geo": "Maldives",
+  "en": "Maldives"
+ },
+ "马来西亚": {
+  "geo": "Malaysia",
+  "en": "Malaysia"
+ },
+ "马耳他": {
+  "geo": "Malta",
+  "en": "Malta"
+ },
+ "马达加斯加": {
+  "geo": "Madagascar",
+  "en": "Madagascar"
+ },
+ "黑山": {
+  "geo": "Montenegro",
+  "en": "Montenegro"
+ }
+}

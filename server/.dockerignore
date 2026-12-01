@@ -1,0 +1,10 @@
+node_modules
+dist
+scripts
+.git
+.env
+data/account-migrations
+.DS_Store
+local-preview
+data
+tests
