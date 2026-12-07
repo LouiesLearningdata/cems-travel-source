@@ -156,16 +156,16 @@ onBeforeUnmount(() => {
 <style scoped>
 .exchange-map{height:100%;min-height:355px;isolation:isolate;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#e3eae6}
 .exchange-map-canvas{min-height:325px;flex:1 1 auto;background:#e3eae6}
-.exchange-map-controls{position:absolute;left:13px;top:13px;z-index:500;display:flex;gap:3px;padding:3px;background:var(--tt-surface,#fffdf8);border:1px solid #16284b1a;border-radius:9px;box-shadow:0 2px 9px #16284b15}
-.exchange-map-controls button,.exchange-map-legend button,.exchange-map-error button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:6px;padding:7px 10px;font:inherit;font-size:12px;color:var(--tt-primary);background:transparent;cursor:pointer;min-height:34px}
-.exchange-map-controls button[aria-pressed=true]{background:var(--tt-primary);color:var(--tt-on-primary,#fff)}
-.exchange-map-legend,.exchange-map-error{position:absolute;left:13px;bottom:23px;z-index:500;display:flex;gap:8px;align-items:center;background:var(--tt-surface,#fffdf8);padding:1px 4px 1px 10px;border-radius:7px;font-size:11px;box-shadow:0 2px 9px #16284b15}
+.exchange-map-controls{position:absolute;left:13px;top:13px;z-index:500;display:flex;gap:3px;padding:3px;background:var(--tt-surface);border:1px solid color-mix(in srgb, var(--tt-ink) 10%, transparent);border-radius:9px;box-shadow:0 2px 9px color-mix(in srgb, var(--tt-ink) 8%, transparent)}
+.exchange-map-controls button,.exchange-map-legend button,.exchange-map-error button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:6px;padding:7px 10px;font:inherit;font-size:12px;color:var(--tt-ink);background:transparent;cursor:pointer;min-height:34px}
+.exchange-map-controls button[aria-pressed=true]{background:var(--tt-primary);color:var(--tt-on-primary)}
+.exchange-map-legend,.exchange-map-error{position:absolute;left:13px;bottom:23px;z-index:500;display:flex;gap:8px;align-items:center;background:var(--tt-surface);padding:1px 4px 1px 10px;border-radius:7px;font-size:11px;box-shadow:0 2px 9px color-mix(in srgb, var(--tt-ink) 8%, transparent)}
 .exchange-map-legend i{display:inline-block;margin-right:6px;width:16px;border-top:2px dashed #826339;vertical-align:middle}
 .exchange-map-error{bottom:auto;top:62px}
 .exchange-map-legend button,.exchange-map-error button{text-decoration:underline;text-underline-offset:3px}
-:deep(.exchange-map-pin){display:grid;place-items:center;min-width:28px;min-height:28px;padding:0 3px;background:#fffdf8;color:#16284b;border:2px solid #fffdf8;box-shadow:0 1px 6px #16284b66;border-radius:50%;font:700 11px var(--tt-font-sans);white-space:nowrap}
+:deep(.exchange-map-pin){display:grid;place-items:center;min-width:28px;min-height:28px;padding:0 3px;background:var(--tt-surface);color:var(--tt-ink);border:2px solid var(--tt-surface);box-shadow:0 1px 6px color-mix(in srgb, var(--tt-ink) 40%, transparent);border-radius:50%;font:700 11px var(--tt-font-sans);white-space:nowrap}
 :deep(.exchange-map-pin.base){background:#285e55;color:#fff;border-radius:7px;font-size:10px}
 :deep(.exchange-map-pin.airport){background:#eadaa9;color:#29200d;border-radius:7px;font-size:10px}
-:deep(.exchange-map-pin.active){background:#16284b;color:#fff;border-color:#f2d48a}
+:deep(.exchange-map-pin.active){background:var(--tt-ink);color:#fff;border-color:var(--tt-accent)}
 @media(max-width:700px){.exchange-map{min-height:300px}.exchange-map-canvas{min-height:300px}}
 </style>

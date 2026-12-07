@@ -1,55 +1,6 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
-
-/**
- * 本地开发用的行政区边界接口（与线上 netlify/functions/boundary.mjs 行为一致）。
- *
- * 为什么不用 server.proxy：geoBoundaries 要先查元数据、再取几何，两步请求一次代理做不完，
- * 而前端必须拿到的就是最终的 FeatureCollection（否则本地和线上返回结构不一致）。
- */
-function boundaryDevApi(): Plugin {
-  return {
-    name: 'boundary-dev-api',
-    configureServer(server) {
-      server.middlewares.use('/api/geo/boundary', async (req, res) => {
-        const send = (status: number, body: unknown) => {
-          res.statusCode = status
-          res.setHeader('Content-Type', 'application/json')
-          res.setHeader('Access-Control-Allow-Origin', '*')
-          res.end(JSON.stringify(body))
-        }
-        const iso = (new URLSearchParams((req.url || '').split('?')[1] || '').get('iso') || '')
-          .trim()
-          .toUpperCase()
-        if (!/^[A-Z]{3}$/.test(iso)) return send(400, { error: 'iso 参数非法' })
-
-        try {
-          const metaRes = await fetch(`https://www.geoboundaries.org/api/current/gbOpen/${iso}/ADM1/`)
-          if (!metaRes.ok) throw new Error(`元数据 ${metaRes.status}`)
-          const meta = (await metaRes.json()) as { simplifiedGeometryGeoJSON?: string; gjDownloadURL?: string }
-          const url = meta.simplifiedGeometryGeoJSON || meta.gjDownloadURL
-          if (!url) throw new Error('无下载地址')
-          const geoRes = await fetch(url)
-          if (!geoRes.ok) throw new Error(`几何 ${geoRes.status}`)
-          const geo = (await geoRes.json()) as { features?: any[] }
-          const features = (geo.features ?? [])
-            .filter((f) => f?.geometry && Array.isArray(f.geometry.coordinates))
-            .map((f) => ({
-              type: 'Feature',
-              properties: { shapeName: f.properties?.shapeName ?? '', shapeISO: f.properties?.shapeISO ?? '' },
-              geometry: f.geometry,
-            }))
-          if (!features.length) throw new Error('无行政区数据')
-          send(200, { type: 'FeatureCollection', features })
-        } catch (error) {
-          server.config.logger.info(`[boundary] ${iso} 拉取失败: ${(error as Error).message}`)
-          send(502, { error: (error as Error).message })
-        }
-      })
-    },
-  }
-}
 
 /**
  * 本地开发用的瑞士山区天气接口（与线上 netlify/functions/mountain-weather.mjs 行为一致，
@@ -110,11 +61,17 @@ function routeWeatherDevApi(): Plugin {
 /** Isolated password preview; this adapter is never selected for a production build. */
 function localPreviewApi():Plugin {
  let active=false
- return{name:'local-preview-data',enforce:'pre',configResolved(config){active=config.command==='serve'&&process.env.VITE_LOCAL_PREVIEW==='true';if(active)config.server.fs.deny.push('**/server/data/**','**/server/local-preview/**','**/.build/**','**/.deploy/**')},resolveId(source,importer){if(active&&(source==='@/utils/cloudbase'||source.replace(/\.ts$/,'')===fileURLToPath(new URL('./src/utils/cloudbase',import.meta.url))||source==='./cloudbase'&&importer?.includes('/src/utils/')))return fileURLToPath(new URL('./src/utils/localPreviewCloudbase.ts',import.meta.url))}}
+ return{name:'local-preview-data',enforce:'pre',configResolved(config){active=config.command==='serve'&&process.env.VITE_LOCAL_PREVIEW==='true';config.server.fs.deny.push('**/companion-traces/**');if(active)config.server.fs.deny.push('**/server/data/**','**/server/local-preview/**','**/.build/**','**/.deploy/**')},resolveId(source,importer){
+   const companion=fileURLToPath(new URL('./src/utils/travelCompanion',import.meta.url))
+   if(active&&importer?.split('?')[0].endsWith('/travel/TravelCompanion.vue')&&
+      (source==='@/utils/travelCompanion'||source.replace(/\.ts$/,'')===companion)){
+     return fileURLToPath(new URL('./local-preview/tracedCompanion.ts',import.meta.url))
+   }
+   if(active&&(source==='@/utils/cloudbase'||source.replace(/\.ts$/,'')===fileURLToPath(new URL('./src/utils/cloudbase',import.meta.url))||source==='./cloudbase'&&importer?.includes('/src/utils/')))return fileURLToPath(new URL('./src/utils/localPreviewCloudbase.ts',import.meta.url))}}
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [localPreviewApi(),vue(), boundaryDevApi(), mountainWeatherDevApi(), routeWeatherDevApi()],
+export default defineConfig({
+  plugins: [localPreviewApi(),vue(), mountainWeatherDevApi(), routeWeatherDevApi()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -124,7 +81,7 @@ export default defineConfig(({ mode }) => ({
     port: 5173,
     fs: { allow: ['..'] },
     proxy: {
-      '/api/directions': { target:loadEnv(mode, process.cwd(), 'CEMS_').CEMS_MAP_PROXY_ORIGIN || 'http://127.0.0.1:8888', changeOrigin:true },
+      '/api/directions': { target:'https://cems-travel.netlify.app', changeOrigin:true },
       // 本地开发：地理编码同源请求转发到本地后端（线上由 Netlify Function 代理）
       '/api/geo/search': {
         target: 'http://localhost:8787',
@@ -133,7 +90,7 @@ export default defineConfig(({ mode }) => ({
       // Reuse the deployed Places/photo handler for local previews, including the demo.
       // This keeps photo attribution identical without requiring a local Agent server.
       '/api/places': {
-        target: loadEnv(mode, process.cwd(), 'CEMS_').CEMS_MAP_PROXY_ORIGIN || 'http://127.0.0.1:8888',
+        target: 'https://cems-travel.netlify.app',
         changeOrigin: true,
       },
     },
@@ -141,4 +98,4 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: 'dist',
   },
-}))
+})

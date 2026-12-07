@@ -18,7 +18,7 @@ import { useTripRuntime } from './tripRuntime'
 import { t as tr, locale } from '@/i18n'
 import { translateTemplate as tf } from '@/i18n/legacy'
 import { computed } from 'vue'
-import { BOOKING_TYPES } from '@/constants'
+import { memberNickname, bookingTypeIcon as typeIcon, bookingTypeLabel as typeLabel } from '@/constants'
 
 const props = defineProps<{
   scope?: 'team' | 'mine'
@@ -28,23 +28,15 @@ const props = defineProps<{
 const runtime = useTripRuntime(), store = runtime.trip
 const items = computed(() => store.timeline.filter(b => props.scope !== 'mine' || b.user_id === runtime.auth.uid))
 
-function nicknameOf(id: string) {
-  return props.members.find((m) => m.uid === id)?.nickname || tr('旅人')
-}
-function typeIcon(key: string) {
-  return BOOKING_TYPES.find((t) => t.key === key)?.label.split(' ')[0] || '📌'
-}
-function typeLabel(key: string) {
-  return tr(BOOKING_TYPES.find((t) => t.key === key)?.label || key)
-}
+const nicknameOf = (id: string) => memberNickname(props.members, id)
 </script>
 
 <style scoped>
 .meeting-timeline {
-  border: 1px solid var(--tt-border-light, #f5f0ee);
-  border-radius: var(--tt-radius-lg, 16px);
+  border: 1px solid var(--tt-border-light);
+  border-radius: var(--tt-radius-lg);
   padding: 14px;
-  background: var(--tt-surface, #fff);
+  background: var(--tt-surface);
 }
 .mt-head {
   font-size: 14px;
@@ -56,11 +48,11 @@ function typeLabel(key: string) {
   align-items: center;
   gap: 10px;
   padding: 6px 0;
-  border-bottom: 1px dashed var(--tt-border-light, #f5f0ee);
+  border-bottom: 1px dashed var(--tt-border-light);
   font-size: 13px;
 }
 .mt-time {
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
   font-weight: 600;
   min-width: 110px;
   font-size: 12px;
@@ -74,7 +66,7 @@ function typeLabel(key: string) {
   margin-right: 6px;
 }
 .mt-title {
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
 }
 .mt-type {
   font-size: 16px;

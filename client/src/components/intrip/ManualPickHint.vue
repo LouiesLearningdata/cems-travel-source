@@ -39,10 +39,10 @@ const hint = computed(() =>
 
 <style scoped>
 .pick-hint {
-  border: 1px dashed var(--tt-border, #ebe3e0);
-  border-radius: var(--tt-radius-md, 12px);
+  border: 1px dashed var(--tt-border);
+  border-radius: var(--tt-radius-md);
   padding: 14px;
-  background: var(--tt-surface-soft, #f7f5f3);
+  background: var(--tt-surface-soft);
 }
 .pick-hint-title {
   margin: 0;
@@ -64,12 +64,12 @@ button {
   font-weight: 600;
   border-radius: 8px;
   padding: 6px 12px;
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   cursor: pointer;
 }
 button.is-primary {
-  background: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary);
   border-color: transparent;
   color: var(--tt-on-primary);
 }

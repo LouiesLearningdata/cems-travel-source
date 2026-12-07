@@ -35,5 +35,5 @@ watch(() => props.photo.name, () => { broken.value = false })
 .idea-photo img{display:block;object-fit:cover;width:100%;height:100%}
 .idea-photo figcaption{position:absolute;right:7px;bottom:7px;max-width:calc(100% - 14px);padding:3px 6px;border-radius:4px;background:#101c31ba;color:white;font-size:10px;line-height:1.25;display:flex;flex-wrap:wrap;gap:4px 8px}
 .idea-photo a{color:inherit}
-.idea-photo-missing{height:100%;width:100%;padding:12px;color:var(--tt-primary)!important;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px}
+.idea-photo-missing{height:100%;width:100%;padding:12px;color:var(--tt-ink)!important;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px}
 </style>

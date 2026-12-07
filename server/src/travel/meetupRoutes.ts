@@ -158,25 +158,32 @@ async function firstStop(token: string, proposal: Proposal): Promise<{ name: str
   const place = (await searchGeo(proposal.destination, 1).catch(() => []))[0];
   return place ? { name: proposal.destination, lat: place.lat, lon: place.lon } : null;
 }
-function reasonFor(option: MeetingOption, start: { name: string }): string {
-  const modeName = { flight: '飞机', train: '火车', bus: '大巴' } as const;
-  const parts = option.people.map(person => `${person.origin}${person.fastest ? `坐${modeName[person.fastest.mode]}约 ${Math.round(person.fastest.minutes / 6) / 10} 小时` : '暂无可估路线'}`);
-  const onward = option.onward ? `；汇合后一起去${start.name}约 ${option.onward.minutes} 分钟` : '';
-  return `${parts.join('，')}${onward}。最晚到的人约 ${Math.round(option.slowestMinutes / 6) / 10} 小时，合计参考约 €${option.totalEuros}。`;
+/** Language-neutral facts behind a meeting option; the client words them in the reader's language. */
+function summaryFor(option: MeetingOption, start: { name: string }) {
+  return {
+    people: option.people.map(person => ({ id: person.id, origin: person.origin, mode: person.fastest?.mode ?? null, minutes: person.fastest?.minutes ?? null })),
+    onward: option.onward ? { to: start.name, minutes: option.onward.minutes } : null,
+    slowestMinutes: option.slowestMinutes, totalEuros: option.totalEuros,
+  };
 }
 meetupRouter.post('/proposals/:id/meeting-options', run(async (req, res) => {
   const { token, proposal } = await proposalFor(req);
   const start = await firstStop(token, proposal);
   const people = await travellers(token, proposal.id);
   if (!start) { res.json({ start: null, options: [], ...people }); return; }
-  const options = people.located.length ? meetingOptions(people.located, start).map(option => ({ ...option, reason: reasonFor(option, start) })) : [];
+  const options = people.located.length ? meetingOptions(people.located, start).map(option => ({ ...option, summary: summaryFor(option, start) })) : [];
   const names = await nicknames(token, [...people.located.map(p => p.id), ...people.unlocated.map(p => p.id), ...people.missing]);
   res.json({ start, options, names, missing: people.missing, unlocated: people.unlocated, located: people.located.map(({ id, origin }) => ({ id, origin })) });
 }));
 
 const meetingInput = z.object({
   kind: z.enum(['station', 'airport', 'start', 'custom']), name: z.string().trim().min(1).max(120), city: z.string().trim().max(80).default(''),
-  lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180), reason: z.string().trim().max(600).default(''),
+  lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180),
+  summary: z.object({
+    people: z.array(z.object({ id: z.string().max(80), origin: z.string().max(120), mode: z.enum(['flight', 'train', 'bus']).nullable(), minutes: z.number().int().min(0).max(10000).nullable() }).strict()).max(30),
+    onward: z.object({ to: z.string().max(120), minutes: z.number().int().min(0).max(10000) }).strict().nullable(),
+    slowestMinutes: z.number().min(0).max(10000), totalEuros: z.number().min(0).max(100000),
+  }).strict(),
 }).strict();
 meetupRouter.post('/proposals/:id/meeting', run(async (req, res) => {
   const { token, user, proposal } = await proposalFor(req);

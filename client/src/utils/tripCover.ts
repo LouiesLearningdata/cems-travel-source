@@ -107,7 +107,7 @@ export function heroSrcSet(url: string): string {
 export interface TripCoverMedia extends TravelMedia { srcset: string }
 
 /**
- * 逐个候选查找真实照片，第一个命中即返回；
+ * 逐个候选查找真实地点（词条带坐标）的照片，第一个命中即返回；
  * 任何候选都没有可用图片时返回 null（调用方保持无图版式，不替用其他地点图片）。
  */
 export async function resolveTripCover(candidates: string[]): Promise<TripCoverMedia | null> {
@@ -115,7 +115,8 @@ export async function resolveTripCover(candidates: string[]): Promise<TripCoverM
     const titles = [countryCoverTitle(candidate), mediaTitle(candidate)].filter((title, index, all) => title && all.indexOf(title) === index)
     for (const title of titles) {
       const media = await getTravelMedia(title)
-      if (media) return { ...media, url: heroImageUrl(media.url), srcset: heroSrcSet(media.url) }
+      // Trip covers must show a place: "Harpa" alone resolves to a sea-snail genus, not the concert hall.
+      if (media?.place) return { ...media, url: heroImageUrl(media.url), srcset: heroSrcSet(media.url) }
     }
   }
   return null

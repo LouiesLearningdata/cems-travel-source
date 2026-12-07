@@ -17,7 +17,7 @@ const mocks = {
   'test:state': `import {reactive} from 'vue';export const state={auth:reactive({uid:'me'}),route:reactive({params:{id:''},query:{}}),reads:[],saves:[],get:null,save:null,companion:null};`,
   'vue-router': `import {state} from 'test:state';export const useRoute=()=>state.route,useRouter=()=>({replace:async({query})=>{state.route.query=query}});export function onBeforeRouteLeave(){};export function onBeforeRouteUpdate(){}`,
   '@/stores/auth': `import {state} from 'test:state';export const useAuthStore=()=>state.auth;`,
-  '@/stores/agent': 'export const useAgentStore=()=>({assistantOpen:false});',
+  '@/stores/agent': 'export const useAgentStore=()=>({});',
   '@/travel/service': `import {state} from 'test:state';export async function getTrip(id){state.reads.push(id);return state.get(id)};export async function saveTrip(data,row){state.saves.push({data:structuredClone(data),row:JSON.parse(JSON.stringify(row))});return state.save(data,row)};export const canEditTrip=async()=>true,members=async()=>[],rpc=async()=>({}),publishedPlaces=async()=>[],api=async()=>({days:[]});`,
   '@/utils/geoLocation': 'export async function locateOnce(){return {lat:47,lon:8}}',
 }

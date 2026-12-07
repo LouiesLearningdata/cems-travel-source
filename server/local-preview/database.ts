@@ -29,7 +29,7 @@ export async function openDatabase(folder:string,expiresAt:string){
  await db.exec(`CREATE OR REPLACE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$SELECT coalesce(nullif(current_setting('preview.role',true),''),current_user::text)$$;`)
  await db.query("INSERT INTO auth.users(sub,id,name,created_from,status) VALUES($1,$1,'本地测试','local-preview',1) ON CONFLICT(sub) DO NOTHING",[previewUid])
  await db.query('INSERT INTO public.cems_test_access(uid,enabled_at,expires_at) VALUES($1,now(),$2) ON CONFLICT(uid) DO UPDATE SET enabled_at=now(),expires_at=excluded.expires_at',[previewUid,expiresAt])
- await db.query("INSERT INTO profiles(uid,nickname) VALUES($1,'本地测试') ON CONFLICT(uid) DO NOTHING",[previewUid])
+ await db.query("INSERT INTO profiles(uid,nickname) VALUES($1,'Test Student') ON CONFLICT(uid) DO NOTHING",[previewUid])
  async function asUser<T>(run:(tx:import('@electric-sql/pglite').Transaction)=>Promise<T>){return db.transaction(async tx=>{await tx.query("SELECT set_config('preview.uid',$1,true),set_config('preview.role','authenticated',true)",[previewUid]);await tx.exec('SET LOCAL ROLE authenticated');return run(tx)})}
  async function rpc(name:string,args:Record<string,unknown>={}){
   identifier(name);const keys=Object.keys(args);keys.forEach(identifier)

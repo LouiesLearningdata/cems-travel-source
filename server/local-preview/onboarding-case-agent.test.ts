@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {planTeachingCase} from './onboardingCaseAgent.js'
+import {planTeachingCase} from '../src/onboarding/caseAgent.js'
 import {config} from '../src/config.js'
 import {caseTravelDays} from '../shared/onboardingCase.js'
 test('self-contained teaching case repairs a failed schedule on Hy4 without a delegation round',async()=>{

@@ -266,6 +266,8 @@ export async function searchPlace(params: {
   /** 偏置半径：用户行动的合理范围，默认 20km */
   biasRadius?: number
   limit?: number
+  /** Google language for names and addresses; follows the UI language. */
+  language?: string
 }): Promise<NearbyResult> {
   const text = String(params.text ?? '').trim();
   const limit = Math.min(Math.max(Number(params.limit) || 5, 1), 10);
@@ -287,7 +289,7 @@ export async function searchPlace(params: {
       },
       body: JSON.stringify({
         textQuery: text,
-        languageCode: 'zh-CN',
+        languageCode: params.language === 'en-US' ? 'en' : 'zh-CN',
         maxResultCount: limit,
         ...(hasCenter
           ? {

@@ -5,7 +5,7 @@ import { t } from '@/i18n'
 type Outcome = 'idle' | 'success' | 'error'
 const props = withDefaults(defineProps<{
   type?: 'button' | 'submit' | 'reset'
-  variant?: 'primary' | 'secondary' | 'danger'
+  variant?: 'primary' | 'secondary' | 'danger' | 'ink'
   disabled?: boolean
   loading?: boolean
   status?: Outcome

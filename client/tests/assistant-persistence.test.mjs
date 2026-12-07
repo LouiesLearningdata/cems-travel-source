@@ -29,6 +29,8 @@ const mocks = {
   'test:state':stateModule,
   '@/stories/service':`import {state} from 'test:state';export async function searchPeerRoutes(query,country){state.peerReads??=[];state.peerReads.push({query,country});return {routes:[],note:'No authorized matching stories'}}`,
   './cloudbase':dbModule,
+  './sessionHeaders':`export async function sessionHeaders(){throw new Error('Unexpected supplier call in a persistence test')}`,
+  '@/onboarding/service':`export const onboardingEnabled=false;export const localPreview=false;export const travellerContext=async()=>undefined`,
  '@/semester/service':`import {state} from 'test:state';export const getSemester=async id=>{if(state.semester?.id!==id)throw Error('Denied');state.semesterRead?.();return structuredClone(state.semester)};`,
   '@/stores/auth':`import {state} from 'test:state'; export function useAuthStore(){return {get uid(){return state.uid}}}`,
   '@/stores/group':`export function useGroupStore(){return {}}`,

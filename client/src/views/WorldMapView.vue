@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { t, locale } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 import TravelIcon from '@/components/common/TravelIcon.vue'
-import GuideTip from '@/onboarding/GuideTip.vue'
+import { useStartGuide } from '@/onboarding/startGuide'
 import SwissMountainExplorer from '@/components/worldmap/SwissMountainExplorer.vue'
 import ExchangeMapCanvas, { type ExchangeLine, type ExchangePin } from '@/exchange/ExchangeMapCanvas.vue'
 import {
@@ -24,11 +24,16 @@ import { ideaDays, type IdeaTier } from '../../../server/shared/exchangeIdeas'
 import { kmBetween, localDate, shiftDate } from '../../../server/shared/travel'
 import { referenceAirportTransfers, referenceRailRoutes } from '../../../server/shared/exchangeRailReferences'
 
-const route = useRoute(), router = useRouter(), auth = useAuthStore()
+const route = useRoute(), router = useRouter(), auth = useAuthStore(), startGuide = useStartGuide()
 const map = ref<InstanceType<typeof ExchangeMapCanvas>>()
 const layers = ref({ wishes: true, routes: true, season: true })
 const circle = ref<Circle | 'all'>('all')
 const month = ref(new Date().getMonth() + 1)
+/** Layers sheet (Figma 11 · R5): toggles, legend dots and the season month in one place. */
+const layersOpen = ref(false)
+const monthOrder = Array.from({ length: 12 }, (_, index) => (new Date().getMonth() + index) % 12 + 1)
+const monthName = (number: number) => new Intl.DateTimeFormat(locale.value, { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, number - 1, 1)))
+const searchInput = ref<HTMLInputElement>()
 const rows = ref<TravelPlace[]>([])
 const releases = ref<RouteRelease[]>([])
 const semesters = ref<SemesterSummary[]>([])
@@ -69,16 +74,16 @@ function persistPreferences() {
 watch(preferenceKey, readPreferences, { flush: 'sync' })
 
 const circles = computed(() => [
-  { id: 'all', name: t('全部心愿圈', 'All circles') },
-  { id: 'rail', name: t('一日游', 'Day trip') },
-  { id: 'short_flight', name: t('周末游', 'Weekend') },
-  { id: 'long_flight', name: t('学期假期', 'Semester break') },
+  { id: 'rail', name: t('一日游', 'Day trips') },
+  { id: 'short_flight', name: t('周末游', 'Weekends') },
+  { id: 'long_flight', name: t('假期', 'Breaks') },
+  { id: 'all', name: t('我的心愿', 'My wishes') + (wishes.value.length ? ' ' + wishes.value.length : '') },
   { id: 'unassigned', name: t('未分圈', 'Unassigned') },
 ] as const)
 const layerOptions = computed(() => [
-  { id: 'wishes', name: t('我的心愿圈', 'My wish circles'), icon: 'heart' },
-  { id: 'routes', name: t('学长姐路线', 'Peer routes'), icon: 'map' },
-  { id: 'season', name: t('季节地图', 'Seasonal map'), icon: 'sun' },
+  { id: 'routes', name: t('同学路线', 'Classmates’ routes') },
+  { id: 'wishes', name: t('我想去的地方', 'Places I want to go') },
+  { id: 'season', name: t('最佳季节', 'Best season') },
 ] as const)
 const circleName = (value: Circle) => circles.value.find(option => option.id === value)?.name || ''
 const placeName = (place: ExchangePlace) => locale.value === 'zh-CN' ? place.zh || place.name : place.name
@@ -93,8 +98,10 @@ const cities = computed(() => knowledgePlaces(rows.value))
 const base = computed<ExchangePlace | null>(() => {
   const data = semester.value?.data
   if (!data?.city) return null
-  const position = data.locations?.city || data.locations?.school || matchingPlace(data.city, cities.value, data.countryCode)
-  return position ? { ...position, id: 'base', name: data.city, country: data.countryCode } : null
+  const known = matchingPlace(data.city, cities.value, data.countryCode)
+  const position = data.locations?.city || data.locations?.school || known
+  // The city is typed by the student (often in Chinese); show the catalogue's English name where it has one.
+  return position ? { ...position, id: 'base', name: known?.name || data.city, zh: known?.zh || data.city, country: data.countryCode } : null
 })
 const example = computed(() => !busy.value && !wishesBusy.value && !semester.value && !dataErrors.value.wishes)
 const mapBase = computed(() => base.value || (example.value ? { ...exchangeBaseExample, id: 'base' } : null))
@@ -242,6 +249,12 @@ function findGuidePlace(id: unknown) {
   return guide ? matchingPlace(guide.name, cities.value) || matchingPlace(guide.english, cities.value) : undefined
 }
 
+/** ♥ in the search row: save the place in view, otherwise search for one to add. */
+function wishButton() {
+  if (selected.value && !activeWish.value) { void addWish(); return }
+  searchOpen.value = true
+  searchInput.value?.focus()
+}
 function choosePlace(place: ExchangePlace, clearRoute = true) {
   selected.value = place
   if (clearRoute) selectedRouteId.value = ''
@@ -446,52 +459,54 @@ function airline(flight: FlightReference) { return flight.label + ' · ' + fligh
         <h1>{{ t('交换地图', 'Exchange map') }}</h1>
         <div class="exchange-base">
           <TravelIcon name="pin" :size="16" />
-          <span v-if="mapBase">{{ example ? t('示例出发地', 'Example base') : t('交换城市', 'Exchange city') }} <b>{{ placeName(mapBase) }}</b></span>
+          <span v-if="mapBase"><span class="exchange-base-label">{{ example ? t('示例出发地', 'Example base') : t('交换城市', 'Exchange city') }} </span><b>{{ placeName(mapBase) }}</b></span>
           <RouterLink v-else to="/semester">{{ semester?.data.city || t('设置交换城市', 'Set exchange city') }}</RouterLink>
           <select v-if="semesters.length > 1" v-model="semesterId" :aria-label="t('交换学期','Exchange semester')" :disabled="saving || wishesBusy" @change="loadSemester(semesterId)">
             <option v-for="item in semesters" :key="item.id" :value="item.id">{{ item.title || item.city || item.startDate }}</option>
           </select>
-          <label v-if="airport" class="exchange-airport">{{ t('出发机场', 'Departure airport') }}
-            <select :value="airport.code" @change="setAirport">
+          <label v-if="airport" class="exchange-airport"><span class="exchange-base-label">{{ t('出发机场', 'Departure airport') }}</span>
+            <select :value="airport.code" :aria-label="t('出发机场', 'Departure airport')" @change="setAirport">
               <option v-for="item in airports" :key="item.code" :value="item.code">{{ airportName(item) }} {{ item.code }}</option>
             </select>
           </label>
           <span v-if="airport && !flightRows.length" class="exchange-hint">{{ t('该机场暂无直飞航线参考','No published nonstop routes from this airport yet') }}</span>
-          <a v-if="transfer" :href="transfer.source.url" target="_blank" rel="noopener">{{ t('机场接驳约','Airport transfer about') }} {{ minutesLabel(transfer.access.minutes) }}</a>
+          <a v-if="transfer" :href="transfer.source.url" target="_blank" rel="noopener"><span class="exchange-base-label">{{ t('机场接驳约','Airport transfer about') + ' ' }}</span>{{ minutesLabel(transfer.access.minutes) }}<span class="exchange-base-short">{{ t(' 到机场',' to the airport') }}</span></a>
         </div>
       </div>
-      <div class="exchange-actions">
-        <button type="button" class="exchange-button" :aria-expanded="searchOpen" @click="searchOpen = !searchOpen"><TravelIcon name="search" :size="17" />{{ t('搜索目的地','Search destinations') }}</button>
-        <button type="button" class="exchange-button primary" @click="selected && !activeWish ? addWish() : (searchOpen = true)"><TravelIcon name="plus" :size="17" />{{ t('添加心愿','Add a wish') }}</button>
-      </div>
-    </header>
+</header>
 
-    <form v-if="searchOpen" class="exchange-search" @submit.prevent="lookup">
-      <label class="exchange-search-label"><TravelIcon name="search" :size="17" /><input v-model="query" type="search" maxlength="120" :placeholder="t('输入城市或景点', 'Enter a city or landmark')" :aria-label="t('搜索地点','Search places')" /></label>
-      <button class="exchange-button" type="submit" :disabled="!query.trim() || remoteBusy">{{ remoteBusy ? t('正在搜索…','Searching…') : t('搜索更多地点','Search more places') }}</button>
-      <ul v-if="localResults.length || remote.length">
-        <li v-for="place in [...localResults, ...remote]" :key="place.id"><button type="button" @click="choosePlace(place)">{{ placeName(place) }} <small>{{ countryName(place.country) }}</small></button></li>
-      </ul>
-      <p v-else-if="searched && !remoteBusy">{{ t('没有找到地点，试试当地名称。','No places found. Try the local name.') }}</p>
-    </form>
-
-    <div class="exchange-toolbar">
-      <div class="exchange-layer-list" :aria-label="t('地图图层', 'Map layers')">
-        <span>{{ t('图层','Layers') }}</span>
-        <button v-for="item in layerOptions" :key="item.id" type="button" :class="item.id" :aria-pressed="layers[item.id]" @click="layers[item.id] = !layers[item.id]">
-          <TravelIcon :name="item.icon" :size="16" />{{ item.name }}<TravelIcon v-if="layers[item.id]" name="check" :size="13" />
-        </button>
+    <div class="exchange-bar">
+      <form class="exchange-search" role="search" @submit.prevent="lookup">
+        <TravelIcon name="search" :size="18" />
+        <input ref="searchInput" v-model="query" type="search" maxlength="120" :placeholder="t('搜索地点', 'Search places')" :aria-label="t('搜索地点','Search places')" :aria-expanded="searchOpen" @focus="searchOpen = true" @keydown.esc="searchOpen = false" />
+      </form>
+      <button type="button" class="exchange-round" :disabled="saving" :aria-label="selected && !activeWish ? t('把这里加入心愿','Add this place to my wishes') : t('添加心愿','Add a wish')" :title="selected && !activeWish ? t('把这里加入心愿','Add this place to my wishes') : t('添加心愿','Add a wish')" @click="wishButton"><TravelIcon name="heart" :size="17" /></button>
+      <button type="button" class="exchange-round" :aria-pressed="layersOpen" :aria-label="t('图层','Layers')" :title="t('图层','Layers')" @click="layersOpen = !layersOpen"><TravelIcon name="layers" :size="17" /></button>
+      <el-popover trigger="click" placement="bottom-end" :width="300" popper-class="exchange-help-popper" @show="startGuide.markTip('map')">
+        <template #reference><button type="button" class="exchange-round" :aria-label="t('这张地图怎么用','How this map works')">?</button></template>
+        <strong class="exchange-help-title">{{ t('三个圈 + 心愿单，怎么用？', 'How the three circles and your wishlist work') }}</strong>
+        <ul class="exchange-help">
+          <li>{{ t('三个虚线圈以交换城市为圆心：内圈一日游（火车当天往返），中圈周末游（直飞 3 小时内），外圈学期假期（直飞 3–7 小时）。', 'The dashed circles center on your exchange city: inner for day trips by train, middle for weekends within a 3-hour nonstop flight, outer for semester breaks of 3–7 hours.') }}</li>
+          <li>{{ t('点上方的「一日游 / 周末游 / 假期」只看这一圈的目的地和航线。', 'Use Day trips / Weekends / Breaks to show one circle at a time.') }}</li>
+          <li>{{ t('点地图上的地点，按 ♥ 加入心愿单，再给它选一个圈和出发日期。', 'Tap a place, press ♥ to add it to your wishlist, then pick its circle and a date.') }}</li>
+          <li>{{ t('心愿可以分享给旅行小组，大家据此挑下一次一起去哪。', 'Share wishes with your travel group to pick where to go together next.') }}</li>
+          <li>{{ t('圈线为示意，航程只计直飞航段。', 'Circles are approximate; flight times count nonstop segments only.') }}</li>
+        </ul>
+      </el-popover>
+      <div v-if="searchOpen && (localResults.length || remote.length || query.trim())" class="exchange-results">
+        <ul v-if="localResults.length || remote.length">
+          <li v-for="place in [...localResults, ...remote]" :key="place.id"><button type="button" @click="choosePlace(place)">{{ placeName(place) }} <small>{{ countryName(place.country) }}</small></button></li>
+        </ul>
+        <p v-else-if="searched && !remoteBusy">{{ t('没有找到地点，试试当地名称。','No places found. Try the local name.') }}</p>
+        <div class="exchange-results-actions">
+          <button v-if="query.trim()" type="button" class="exchange-text" :disabled="remoteBusy" @click="lookup">{{ remoteBusy ? t('正在搜索…','Searching…') : t('搜索更多地点','Search more places') }}</button>
+          <button type="button" class="exchange-text" @click="searchOpen = false">{{ t('关闭','Close') }}</button>
+        </div>
       </div>
-      <label v-if="layers.season" class="exchange-month"><TravelIcon name="calendar" :size="16" />{{ t('季节月份','Seasonal month') }}
-        <select v-model.number="month"><option v-for="number in 12" :key="number" :value="number">{{ new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, number - 1, 1))) }}</option></select>
-      </label>
     </div>
-    <GuideTip tip="map" icon="globe" :title="t('三个圈 + 心愿单，怎么用？', 'How the three circles and your wishlist work')" :points="[
-      t('三个虚线圈以交换城市为圆心：内圈一日游（火车当天往返），中圈周末游（直飞 3 小时内），外圈学期假期（直飞 3–7 小时）。', 'The dashed circles center on your exchange city: inner for day trips by train, middle for weekends within a 3-hour nonstop flight, outer for semester breaks of 3–7 hours.'),
-      t('点上方的「一日游 / 周末游 / 学期假期」只看这一圈的目的地和航线。', 'Use Day trip / Weekend / Semester break above the map to show one circle at a time.'),
-      t('点地图上的地点，按右侧 ♥ 加入心愿单，再给它选一个圈和出发日期。', 'Tap a place, press ♥ on the right to add it to your wishlist, then pick its circle and a date.'),
-      t('心愿可以分享给旅行小组，大家据此挑下一次一起去哪。', 'Share wishes with your travel group to pick where to go together next.'),
-    ]" />
+    <div v-if="layers.wishes" class="exchange-circles" role="group" :aria-label="t('筛选心愿圈','Filter circles')">
+      <button v-for="item in circles" :key="item.id" type="button" :aria-pressed="circle === item.id" @click="circle = item.id">{{ item.name }}</button>
+    </div>
     <p v-if="busy || wishesBusy" class="exchange-notice" role="status">{{ t('正在加载交换地图…','Loading your exchange map…') }}</p>
     <p v-if="Object.values(dataErrors).some(Boolean)" class="exchange-notice" role="status">{{ t('部分图层暂未加载。','Some layers could not load.') }} <button type="button" @click="load(auth.uid)">{{ t('重试','Retry') }}</button></p>
     <p v-if="error || notice" class="exchange-notice" :role="error ? 'alert' : 'status'">{{ error || notice }}</p>
@@ -499,26 +514,37 @@ function airline(flight: FlightReference) { return flight.label + ' · ' + fligh
     <div class="exchange-layout">
       <div class="exchange-map-panel">
         <ExchangeMapCanvas ref="map" :pins="pins" :lines="lines" :base="mapBase" :rings="rings" :extent="extent" :selected="selected?.id || ''" @select="selectPin" />
-        <div v-if="layers.wishes" class="exchange-map-top">
-          <div class="exchange-circles" :aria-label="t('筛选心愿圈','Filter circles')">
-            <button v-for="item in circles" :key="item.id" type="button" :aria-pressed="circle === item.id" @click="circle = item.id">{{ item.name }}</button>
-          </div>
-          <div v-if="visibleFlights.length" class="exchange-flight-key">
-            <span><i></i>{{ t('外圈 · 直飞超过 3 小时至 7 小时','Outer · nonstop over 3 h to 7 h') }}</span>
-            <span><i></i>{{ t('中圈 · 直飞 3 小时以内','Middle · nonstop up to 3 h') }}</span>
-          </div>
-        </div>
         <div class="exchange-zoom">
           <button type="button" :aria-label="t('放大地图','Zoom in')" @click="map?.zoomBy(1)">+</button>
           <button type="button" :aria-label="t('缩小地图','Zoom out')" @click="map?.zoomBy(-1)">−</button>
           <button type="button" :aria-label="t('查看欧洲全图','Fit Europe')" @click="map?.fit()"><TravelIcon name="compass" :size="18" /></button>
         </div>
-        <div v-if="layers.season" class="exchange-legend">
-          <span><i class="best"></i>{{ t('最佳赏味期','Best season') }}</span>
-          <span><i class="caution"></i>{{ t('行前核查','Check before travel') }}</span>
-          <span><i class="unknown"></i>{{ t('暂无该月建议','No advice') }}</span>
-        </div>
-        <p v-if="layers.wishes" class="exchange-footnote">{{ t('圈线为示意 · 航程只计直飞航段','Illustrative circles · flight times are nonstop segments') }}</p>
+        <section v-if="layersOpen" class="exchange-layers" :aria-label="t('图层','Layers')" @keydown.esc="layersOpen = false">
+          <button type="button" class="exchange-grabber" :aria-label="t('收起图层','Close layers')" @click="layersOpen = false"></button>
+          <h2>{{ t('图层','Layers') }}</h2>
+          <div v-for="item in layerOptions" :key="item.id" class="exchange-layer">
+            <div class="exchange-layer-row">
+              <span :class="['layer-dot', item.id]" aria-hidden="true"></span>
+              <span :id="'layer-' + item.id">{{ item.name }}</span>
+              <button type="button" role="switch" class="exchange-switch" :aria-checked="layers[item.id]" :aria-labelledby="'layer-' + item.id" @click="layers[item.id] = !layers[item.id]"><span></span></button>
+            </div>
+            <div v-if="item.id === 'wishes' && layers.wishes && visibleFlights.length" class="layer-key">
+              <span><i class="short"></i>{{ t('周末 · 直飞 3 小时以内','Weekends · nonstop up to 3 h') }}</span>
+              <span><i class="long"></i>{{ t('假期 · 直飞 3–7 小时','Breaks · nonstop 3–7 h') }}</span>
+            </div>
+            <div v-if="item.id === 'season' && layers.season" class="layer-key">
+              <span><i class="dot best"></i>{{ t('最佳季节','Best season') }}</span>
+              <span><i class="dot caution"></i>{{ t('行前核查','Check before travel') }}</span>
+              <span><i class="dot unknown"></i>{{ t('暂无建议','No advice') }}</span>
+            </div>
+          </div>
+          <template v-if="layers.season">
+            <p class="layer-label">{{ t('季节月份','Season month') }}</p>
+            <div class="exchange-months" role="group" :aria-label="t('季节月份','Season month')">
+              <button v-for="number in monthOrder" :key="number" type="button" :aria-pressed="month === number" @click="month = number">{{ monthName(number) }}</button>
+            </div>
+          </template>
+        </section>
       </div>
 
       <aside class="exchange-details" :aria-label="t('地点与路线','Place and routes')">
@@ -535,7 +561,7 @@ function airline(flight: FlightReference) { return flight.label + ' · ' + fligh
                 <h3>{{ t('我的心愿','My wish') }} <small v-if="activeCircle">{{ circleName(activeCircle) }}</small></h3>
                 <p v-if="distance !== null">{{ t('直线距离','Straight-line distance') }} · {{ new Intl.NumberFormat(locale).format(distance) }} km</p>
                 <label v-if="activeWish" class="exchange-field">{{ t('心愿圈','Wish circle') }}
-                  <select :value="activeCircle" :aria-label="t('心愿圈', 'Wish circle')" @change="setCircle"><option v-for="item in circles.slice(1)" :key="item.id" :value="item.id">{{ item.name }}</option></select>
+                  <select :value="activeCircle" :aria-label="t('心愿圈', 'Wish circle')" @change="setCircle"><option v-for="item in circles.filter(option => option.id !== 'all')" :key="item.id" :value="item.id">{{ item.name }}</option></select>
                 </label>
                 <button v-if="!dateOpen" class="exchange-text" type="button" @click="dateOpen = true"><TravelIcon name="calendar" :size="15" />{{ travelDate || t('选择出发日期','Choose a departure date') }}</button>
                 <input v-else v-model="travelDate" type="date" :min="today" :aria-label="t('出发日期','Departure date')" @change="setDate" />
@@ -611,3 +637,11 @@ function airline(flight: FlightReference) { return flight.label + ' · ' + fligh
 </template>
 
 <style src="../exchange/exchange-map.css" scoped></style>
+<style>
+/* The ? popover is teleported to <body>, outside the scoped page styles. */
+.exchange-help-popper.el-popover.el-popper{background:var(--tt-surface);border-color:var(--tt-border);color:var(--tt-ink);box-shadow:var(--tt-shadow-lg)}
+.exchange-help-popper.el-popper .el-popper__arrow::before{background:var(--tt-surface);border-color:var(--tt-border)}
+.exchange-help-popper .exchange-help-title{display:block;margin-bottom:6px;font-size:14px;color:var(--tt-ink)}
+.exchange-help-popper .exchange-help{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--tt-text-secondary)}
+.exchange-help-popper .exchange-help li+li{margin-top:6px}
+</style>

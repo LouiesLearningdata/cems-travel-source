@@ -1,0 +1,142 @@
+<div class="prototype-shell" :class="'variant-' + variant">
+  <div class="review-notice">
+    <span>设计评审原型</span>
+    <p>攻略、人物、天气和费用均为演示内容</p>
+    <button class="review-trigger" @click="controlsOpen=!controlsOpen" :aria-expanded="controlsOpen" aria-label="展开或收起设计评审栏">方案 {{variant}} · 切换页面 <Icon :name="controlsOpen?'up':'down'" :size="14"/></button>
+  </div>
+
+  <header class="site-header" :class="{expanded:mobileMenu}">
+    <button class="brand-lockup" @click="go('map')" aria-label="CEMS Travel 首页">
+      <img :src="asset('logo-' + variant + '.svg')" alt="" />
+      <span><strong>CEMS<span class="brand-travel">Travel</span></strong><small>交换的日子，一起去远方</small></span>
+    </button>
+    <button class="mobile-menu icon-btn" @click="mobileMenu=!mobileMenu" aria-label="展开导航"><Icon :name="mobileMenu ? 'close' : 'grid'"/></button>
+    <nav class="main-nav" aria-label="主导航">
+      <button :class="{active:screen==='map' || screen==='guide'}" @click="go('map')"><Icon name="globe" :size="18"/>欧洲地图</button>
+      <button :class="{active:['planner','today','expenses'].includes(screen)}" @click="go('planner')"><Icon name="bag" :size="18"/>我的旅行</button>
+      <button :class="{active:screen==='memories'}" @click="go('memories')"><Icon name="book" :size="18"/>同学手记</button>
+    </nav>
+    <div class="header-actions"><button class="text-btn header-new" @click="go('planner')"><Icon name="plus" :size="18"/>计划一次出发</button><button class="avatar" @click="notify('个人设置将在正式改版中沿用当前账号体系')" aria-label="个人设置">J</button></div>
+    <div class="club-sidebar-note"><img :src="asset('swiss.jpg')" alt="瑞士山谷"/><p>下一个周末，<br/>留给欧洲。</p><button @click="openGuide('swiss')">看看瑞士路线 <Icon name="arrow" :size="15"/></button></div>
+  </header>
+
+  <main id="main-content" :class="['main-content', 'screen-' + screen]">
+    <template v-if="screen==='map'">
+      <template v-if="variant==='A'">
+        <section class="atlas-intro">
+          <div><h1>把交换的日子，<br/>过成一段好旅程<span class="heading-dot">。</span></h1><p>从同学走过的路线开始，发现属于你的欧洲。</p></div>
+          <div class="intro-note"><span class="mini-route"><i></i><b></b><i></i><b></b><i></i></span><strong>第一站，从这里出发</strong><p>巴塞罗那、瑞士、维也纳<br/>三个目的地，慢慢深耕。</p></div>
+        </section>
+      </template>
+      <template v-else-if="variant==='B'">
+        <section class="dispatch-hero">
+          <div class="dispatch-cover"><img :src="asset(destination.image)" :alt="destination.zh+'旅行风景'"/><div class="photo-caption"><Icon name="pin" :size="16"/>{{destination.zh}}<span>{{destination.en}}</span></div></div>
+          <div class="dispatch-story"><h1>先去一趟<br/>{{destination.zh}}<span>。</span></h1><p>{{destination.description}}</p><button class="btn gold" @click="openGuide(selected)">打开这份旅行手记 <Icon name="arrow"/></button><div class="story-author"><span class="avatar small">{{destination.author[0]}}</span><span>{{destination.author}} 的路线提案<small>内容与作者均为原型示例</small></span></div></div>
+        </section>
+        <div class="dispatch-section-heading"><h2>在欧洲，找到下一站</h2><p>地图上的每一个亮点，都有一份值得打开的旅行资料。</p></div>
+      </template>
+      <template v-else>
+        <section class="club-intro"><div><h1>这次，和同学去哪里？</h1><p>先挑一个准备好的目的地，再把路线变成你们的计划。</p></div><button class="btn primary" @click="go('planner')"><Icon name="plus"/>创建旅行</button></section>
+        <div class="club-destinations"><button v-for="d in destinations" :key="d.id" class="club-destination" :class="{active:selected===d.id}" @click="selectDestination(d.id)"><img :src="asset(d.image)" :alt="d.zh"/><span><small>{{d.country}}</small><strong>{{d.zh}}</strong><span>{{d.days}}</span></span><Icon name="chevron" :size="18"/></button></div>
+      </template>
+
+      <section class="discovery-tools" aria-label="目的地筛选">
+        <div class="filter-tabs"><button v-for="f in ['全部目的地','周末短途','自然放空','城市文化']" :key="f" :class="{active:filter===f}" @click="filter=f">{{f}}</button></div>
+        <label class="search-field"><Icon name="search" :size="18"/><input v-model="query" placeholder="找一个想去的地方" aria-label="搜索目的地"/><button v-if="query" class="clear-search" @click="query=''" aria-label="清空搜索"><Icon name="close" :size="15"/></button></label>
+      </section>
+
+      <div class="discovery-grid">
+        <EuropeMap :selected="selected" @select="selectDestination"/>
+        <aside class="destination-preview">
+          <div class="preview-heading"><h2>{{variant==='B' ? '同学推荐的下一站' : '从这三个地方开始'}}</h2><span>首期精选</span></div>
+          <template v-if="filteredDestinations.length">
+            <button v-for="d in filteredDestinations" :key="d.id" class="destination-row" :class="{active:selected===d.id}" @click="selectDestination(d.id)">
+              <img :src="asset(d.image)" :alt="d.zh"/>
+              <span><strong>{{d.zh}}<small>{{d.en}}</small></strong><span>{{d.tag}}</span></span><Icon name="chevron" :size="17"/>
+            </button>
+            <article class="selected-story">
+              <img :src="asset(destination.image)" :alt="destination.zh+'旅行风景'"/>
+              <div class="selected-story-body"><span class="destination-country">{{destination.country}}<span v-if="selected==='swiss'"> · 部分城市与区域</span></span><h3>{{destination.title}}</h3><p><Icon name="calendar" :size="15"/>{{destination.days}}<span class="author-inline"><span class="avatar tiny">{{destination.author[0]}}</span>{{destination.author}}</span></p><button class="btn primary" @click="openGuide(selected)">查看攻略与路线 <Icon name="arrow" :size="18"/></button></div>
+            </article>
+          </template>
+          <div v-else class="empty-state"><Icon name="search" :size="30"/><h3>这次没有找到目的地</h3><p>首期先从巴塞罗那、瑞士和维也纳开始。</p><button class="btn secondary" @click="query='';filter='全部目的地'">查看全部目的地</button></div>
+        </aside>
+      </div>
+
+      <section class="travel-note-strip"><div><Icon name="users" :size="25"/><span><strong>同学的经验，成为你的起点</strong><p>看见走过的路线，留下自己的选择。</p></span></div><button class="text-btn" @click="go('memories')">打开旅行手记 <Icon name="arrow" :size="18"/></button></section>
+      <section class="destination-covers" v-if="variant!=='C'"><button v-for="d in destinations" :key="d.id" @click="openGuide(d.id)"><img :src="asset(d.image)" :alt="d.zh"/><div><span>{{d.days}}</span><h3>{{d.zh}}</h3><p>{{d.tag}}</p></div><span class="cover-arrow"><Icon name="arrow"/></span></button></section>
+    </template>
+
+    <template v-else-if="screen==='guide'">
+      <div class="breadcrumbs"><button @click="go('map')">欧洲地图</button><Icon name="chevron" :size="14"/><span>{{destination.zh}}</span></div>
+      <section class="guide-header"><div><div class="guide-location"><Icon name="pin" :size="17"/>{{destination.country}}<span v-if="selected==='swiss'"> · 国家专题，展示部分地区</span></div><h1>{{destination.zh}}<span class="english-title">{{destination.en}}</span></h1><p>{{destination.title}}</p></div><div class="guide-actions"><button class="btn secondary" :class="{saved:favoriteGuide}" @click="bookmark"><Icon name="bookmark" :size="18"/>{{favoriteGuide?'已收藏':'加入想去'}}</button><button class="btn primary" @click="selected==='barcelona' ? copyRoute() : notify('该目的地的路线复制将在正式版接入；可切换巴塞罗那体验编辑原型')">用这份路线规划 <Icon name="arrow" :size="18"/></button></div></section>
+      <section class="guide-gallery"><img class="gallery-main" :src="asset(destination.image)" :alt="destination.zh+'主图'"/><div class="gallery-side"><div class="gallery-map"><EuropeMap :selected="selected" compact @select="openGuide"/></div><div class="gallery-caption"><Icon name="camera" :size="20"/><p>给风景留一点时间，<br/>也给自己留一点空白。</p></div></div><span class="gallery-credit">摄影参考：Unsplash · 原型素材</span></section>
+      <div class="guide-layout">
+        <article class="guide-article"><div class="author-byline"><span class="avatar author">{{destination.author[0]}}</span><span><strong>{{destination.author}} 的旅行手记</strong><small>CEMS 同学分享 · 演示内容</small></span><span class="updated">资料更新时间将在发布时显示</span></div><h2>这座{{selected==='swiss'?'山与湖的国度':'城市'}}，值得慢慢认识</h2><p>{{destination.description}}</p><p>一份好用的路线，应该有明确的起点，也应该留得下临时的决定。这里把每天的重点、交通和休息时间整理在一起，你可以保留喜欢的部分，再按自己的日期和节奏调整。</p>
+          <div class="guide-facts"><div><Icon name="calendar"/><span>建议天数<strong>{{destination.days}}</strong></span></div><div><Icon name="wallet"/><span>预算示例<strong>{{destination.cost}} / 人</strong></span></div><div><Icon name="users"/><span>同行方式<strong>独自或结伴</strong></span></div></div>
+          <h2>把想去的地方，串成一条路线</h2><div class="guide-route-list"><button v-for="(label,i) in (selected==='barcelona'?['高迪建筑与城市漫步','哥特区、小巷与海边日落','市场早餐与山上风景']:selected==='swiss'?['卢塞恩：湖边与古城','因特拉肯：山间铁路','劳特布伦嫩：山谷慢行']:['老城、艺术与咖啡','美泉宫与城市花园'])" :key="label" @click="selected==='barcelona' ? (copyRoute(),day=i+1) : notify('路线详情为设计展示，地点与交通须在正式内容中补齐')"><span class="route-day-number">{{String(i+1).padStart(2,'0')}}</span><span><small>第 {{i+1}} 天</small><strong>{{label}}</strong></span><Icon name="arrow" :size="20"/></button></div>
+          <div class="classmate-note"><Icon name="book" :size="24"/><div><h3>同学留给下一位旅行者的话</h3><p>“别把每一天都排满。旅行中临时发现的那条小路，可能会成为最想记住的部分。”</p><small>示例文字，正式上线后由分享者提供。</small></div></div>
+        </article>
+        <aside class="guide-sidebar"><h3>带着这份路线出发</h3><p>先收藏，再调整成适合自己的计划。</p><div class="route-summary"><span>出行节奏<strong>舒适，有留白</strong></span><span>路线类型<strong>{{destination.tag}}</strong></span><span>交通建议<strong>{{selected==='swiss'?'铁路与步行':'公共交通与步行'}}</strong></span><span>适用范围<strong>{{selected==='swiss'?'卢塞恩及伯尔尼高地示例':'城市及近郊'}}</strong></span></div><button class="btn primary full" @click="selected==='barcelona' ? copyRoute() : notify('可切换巴塞罗那，体验可编辑路线原型')">创建我的旅行 <Icon name="plus" :size="18"/></button><p class="fine-print">预算与交通为原型示例，实际信息需核实。</p></aside>
+      </div>
+    </template>
+
+    <template v-else-if="screen==='planner'">
+      <div class="breadcrumbs"><button @click="go('map')">我的旅行</button><Icon name="chevron" :size="14"/><span>巴塞罗那的三个日常</span></div>
+      <section class="trip-heading"><div><span class="trip-status"><i></i>筹备中</span><h1>巴塞罗那的三个日常</h1><p><Icon name="calendar" :size="16"/>11 月 6 日 — 8 日 <span class="separator">/</span>3 天 <span class="separator">/</span><Icon name="users" :size="16"/>我、Lin、Mia <span class="demo-text">示例旅行</span></p></div><div class="trip-heading-actions"><div class="avatar-stack"><span class="avatar small">J</span><span class="avatar small gold-avatar">L</span><span class="avatar small blue-avatar">M</span></div><button class="btn secondary" @click="shareOpen=true"><Icon name="share" :size="17"/>分享计划</button><button class="btn primary" @click="go('today')">进入旅行中 <Icon name="arrow" :size="17"/></button></div></section>
+      <nav class="workspace-tabs"><button class="active" @click="go('planner')">每日行程</button><button @click="go('expenses')">费用与分摊</button><button @click="go('memories')">照片与手记</button><button @click="notify('同行人角色与权限将在正式方案中细化')">同行人</button></nav>
+      <div class="planner-layout"><section class="itinerary-panel">
+        <div class="day-tabs"><button v-for="d in [1,2,3]" :key="d" :class="{active:day===d}" @click="day=d;focusStop=0"><span>第 {{d}} 天</span><small>11 月 {{5+d}} 日</small></button><button class="day-add" @click="notify('当前原型展示三天行程，正式版支持调整旅行日期')" aria-label="添加一天"><Icon name="plus" :size="18"/></button></div>
+        <div class="day-heading"><div><h2>{{day===1?'高迪的光与城市漫步':day===2?'把时间交给老城与海风':'给这座城再留一个上午'}}</h2><p><Icon name="cloud" :size="17"/>天气示例 · 18°C，多云 <span>舒适节奏</span></p></div><button class="icon-btn" @click="notify('行程顺序可用每条地点旁的上下按钮调整')" aria-label="行程操作"><Icon name="more"/></button></div>
+        <div class="stay-start"><span class="stay-symbol"><Icon name="bag" :size="17"/></span><div><strong>从住宿出发</strong><small>扩展区 · 住宿位置示例</small></div><span>09:00</span></div>
+        <div class="itinerary-list">
+          <template v-for="(item,i) in items" :key="item.id"><div v-if="i" class="transport-leg"><Icon name="walk" :size="14"/>{{i===1?'步行约 20 分钟':'交通时间待核实'}}</div><article class="itinerary-stop" :class="{focused:focusStop===i}" @click="focusStop=i"><div class="stop-number">{{i+1}}</div><div class="stop-details"><div class="stop-top"><span class="stop-category">{{item.type}}</span><span class="stop-time">{{item.time}}</span></div><h3>{{item.name}}</h3><p>{{item.note}}</p><div class="stop-bottom"><span><Icon name="clock" :size="14"/>{{item.duration}}</span><button class="lock-control" @click.stop="item.locked=!item.locked" :aria-label="item.locked?'解锁'+item.name:'锁定'+item.name"><Icon :name="item.locked?'lock':'unlock'" :size="14"/>{{item.locked?'已锁定':'可调整'}}</button></div></div><div class="stop-order"><button :disabled="i===0 || item.locked" @click.stop="reorder(i,-1)" aria-label="上移地点"><Icon name="up" :size="14"/></button><button :disabled="i===items.length-1 || item.locked" @click.stop="reorder(i,1)" aria-label="下移地点"><Icon name="down" :size="14"/></button></div></article></template>
+        </div>
+        <form v-if="addOpen" class="add-place-form" @submit.prevent="addPlace"><input v-model="newPlace" placeholder="写下你想去的地方" aria-label="新地点名称"/><button class="btn primary" type="submit">添加</button></form><button v-else class="add-stop" @click="addOpen=true"><Icon name="plus" :size="18"/>添加一个想去的地方</button>
+      </section><aside class="planner-map-panel"><CityMap :items="items" :active="focusStop" @select="focusStop=$event"/><div class="map-trip-summary"><div><Icon name="pin"/><span><strong>{{items.length}} 个地点</strong><small>点击地点，与左侧行程联动</small></span></div><button class="text-btn" @click="notify('已定位到当前选中的行程地点')">查看全程 <Icon name="compass" :size="17"/></button></div><div class="planner-suggestion"><Icon name="sun" :size="22"/><div><strong>给旅行留一点弹性</strong><p>已锁定的安排会保留，调整前可以先看变化。</p></div><button @click="go('today')">试试调整 <Icon name="arrow" :size="17"/></button></div></aside></div>
+    </template>
+
+    <template v-else-if="screen==='today'">
+      <section class="today-heading"><div><span class="trip-status"><i></i>旅行中 · 第 1 天</span><h1>今天，让城市慢一点。</h1><p>巴塞罗那 · 当前时间与天气均为原型示例</p></div><div class="weather-card"><Icon name="sun" :size="33"/><span><strong>18°</strong><small>多云 · 天气示例</small></span></div></section>
+      <div class="today-layout"><section class="today-route"><CityMap :items="todayItems" :active="focusStop" today @select="focusStop=$event"/><article class="next-stop"><span class="next-stop-icon"><Icon name="pin" :size="25"/></span><div><small>下一站</small><h2>巴特罗之家</h2><p>格拉西亚大道 · 路线示意</p></div><button class="btn primary" @click="notify('正式版将打开你选择的地图导航服务')">去这里 <Icon name="arrow" :size="18"/></button></article></section>
+      <aside class="today-assistant"><div class="assistant-title"><span class="assistant-icon"><Icon name="compass" :size="21"/></span><div><h2>计划可以跟着你走</h2><p>说说现在的情况，一起调整。</p></div></div><div class="today-mini-timeline"><div class="complete"><span><Icon name="check" :size="12"/></span><p>圣家堂<small>上午 · 已完成（示例）</small></p></div><div class="current"><span></span><p>巴特罗之家<small>下一站 · 12:00</small></p></div><div><span></span><p>{{adjusted?'咖啡馆与附近散步':'奎尔公园'}}<small>{{adjusted?'已调整为轻松版':'下午 · 待出发'}}</small></p></div></div>
+        <label class="adjustment-label" for="adjustment">现在想怎么调整？</label><div class="adjustment-input"><textarea id="adjustment" v-model="adjustmentText" rows="3"></textarea><button class="icon-btn" @click="adjustmentText='语音交互演示：我有点累，下午想少走一点。';notify('这是语音交互示例，没有启用麦克风')" aria-label="语音输入演示"><Icon name="mic" :size="18"/></button></div><div class="quick-prompts"><button @click="adjustmentText='我有点累，想少走一点。'">我有点累</button><button @click="adjustmentText='下雨了，换成室内安排。'">天气变了</button><button @click="adjustmentText='交通延误了，晚到一个小时。'">晚到一小时</button></div><button class="btn primary full" @click="preview=true">看看怎么调整 <Icon name="arrow" :size="18"/></button>
+        <section v-if="preview" class="replan-preview"><div class="replan-title"><h3>轻松一点的下午</h3><span>建议预览</span></div><p>保留已锁定的上午安排，把需要上坡的公园换成咖啡馆与附近散步。</p><div class="replan-diff"><span class="old-plan">16:00 奎尔公园</span><Icon name="down" :size="17"/><span>16:00 咖啡馆与附近散步</span></div><small>这是交互示例，正式建议需结合地点、天气与交通核实。</small><div class="replan-actions"><button class="btn secondary" @click="preview=false">保留原计划</button><button class="btn primary" @click="confirmAdjustment">应用调整</button></div></section>
+        <div v-if="adjusted" class="applied-change"><Icon name="check" :size="18"/><span>下午安排已更新</span><button @click="adjusted=false;notify('已恢复原来的下午安排')"><Icon name="undo" :size="15"/>撤销</button></div>
+      </aside></div>
+    </template>
+
+    <template v-else-if="screen==='expenses'">
+      <div class="breadcrumbs"><button @click="go('planner')">巴塞罗那的三个日常</button><Icon name="chevron" :size="14"/><span>费用与分摊</span></div>
+      <section class="page-heading"><div><h1>把花费记下来，把心思留给旅行。</h1><p>原币、付款人和分摊，在同一本旅行账本里。</p></div><button class="btn secondary" @click="go('planner')">返回行程 <Icon name="arrow" :size="18"/></button></section>
+      <div class="expense-layout"><section class="expense-main"><div class="expense-overview"><div><span>旅行总支出 · EUR</span><strong><small>€</small>{{expenseTotal}}</strong><p>示例账本 · 仅汇总 EUR 条目</p></div><div class="expense-summary-right"><span><Icon name="users" :size="18"/>3 位同行人（示例）</span><span>{{expenses.length}} 笔支出</span><button @click="notify('费用分摊规则将在正式方案中确认')">查看分摊 <Icon name="arrow" :size="16"/></button></div></div><div class="expense-toolbar"><div class="filter-tabs"><button v-for="tab in ['全部支出','我的付款']" :key="tab" :class="{active:ledgerTab===tab}" @click="ledgerTab=tab">{{tab}}</button></div><span>按录入时间</span></div><div class="expense-list"><article v-for="(e,i) in expenses" :key="i"><span class="expense-icon"><Icon :name="e.icon" :size="21"/></span><div><h3>{{e.title}}</h3><p>{{e.date}} · {{e.category}} · {{e.paidBy}}付款</p></div><div class="expense-amount"><strong>{{e.currency==='EUR'?'€':e.currency+' '}}{{Number(e.amount).toFixed(2)}}</strong><small>{{e.currency}}</small></div></article></div><div class="exchange-note"><Icon name="wallet" :size="21"/><div><strong>跨币种的每一笔，都有依据</strong><p>正式版记录汇率来源、获取时间和入账快照。本原型没有获取实时汇率。</p></div></div></section>
+      <aside class="expense-entry"><h2>记一笔旅行开销</h2><p>先核对草稿，再放进账本。</p><div class="capture-methods"><button @click="receiptDemo=true;expenseForm={title:'票据识别示例',amount:'18.60',currency:'EUR',category:'餐饮'}"><Icon name="camera"/>票据示例</button><button @click="expenseForm={title:'语音录入示例：午餐',amount:'24.80',currency:'EUR',category:'餐饮'};notify('已生成演示草稿，未开启麦克风')"><Icon name="mic"/>语音示例</button></div><div v-if="receiptDemo" class="draft-banner"><Icon name="edit" :size="16"/>识别草稿示例，请核对后确认</div><form @submit.prevent="confirmExpense"><label>这笔花费是什么<input v-model="expenseForm.title" required placeholder="例如：午餐、车票"/></label><div class="form-pair"><label>金额<input type="number" min="0.01" step="0.01" v-model="expenseForm.amount" required/></label><label>币种<select v-model="expenseForm.currency"><option>EUR</option><option>CHF</option><option>CNY</option></select></label></div><label>类别<select v-model="expenseForm.category"><option>餐饮</option><option>交通</option><option>住宿</option><option>景点</option><option>其他</option></select></label><div class="payer-row"><span>付款人</span><span class="avatar tiny">J</span><strong>我</strong></div><button type="submit" class="btn primary full"><Icon name="check" :size="18"/>确认入账</button></form><small class="entry-footnote">仅在本次原型中演示，不会生成真实账目。</small></aside></div>
+    </template>
+
+    <template v-else-if="screen==='memories'">
+      <section class="page-heading memories-heading"><div><h1>交换的日子，有迹可循。</h1><p>留住照片，也留住那一天的自己。</p></div><button class="btn primary" @click="$refs.diaryComposer.scrollIntoView({behavior:'smooth'})"><Icon name="edit" :size="18"/>写一页旅行手记</button></section>
+      <section class="memory-hero"><img :src="asset('swiss.jpg')" alt="瑞士劳特布伦嫩山谷"/><div><h2>有些风景，<br/>想和同学再看一次。</h2><p>瑞士 · 湖山之旅</p></div><span class="memory-privacy"><Icon name="lock" :size="15"/>仅自己可见（示例）</span></section>
+      <div class="memories-layout"><section class="journal-stream"><div class="section-heading"><h2>旅行里的几页</h2><span>按时间收藏</span></div><article v-for="(entry,i) in diaryEntries" :key="i" class="journal-entry"><div class="journal-date"><Icon name="pin" :size="16"/>{{entry.place}}<span>{{entry.date}}</span></div><div class="journal-content"><img :src="photo(entry.image)" :alt="entry.place"/><div><h3>{{entry.title}}</h3><p>{{entry.body}}</p><button class="text-btn" @click="shareOpen=true"><Icon name="share" :size="16"/>选择分享范围</button></div></div></article><div class="memory-photo-pair"><figure><img :src="asset('barcelona.jpg')" alt="巴塞罗那奎尔公园的傍晚"/><figcaption>巴塞罗那 · 把傍晚留给城市</figcaption></figure><figure><img :src="asset('vienna.jpg')" alt="维也纳的暮色"/><figcaption>维也纳 · 今天的最后一杯咖啡</figcaption></figure></div></section><aside class="diary-composer" ref="diaryComposer"><h2>今天，想记住什么？</h2><p>一段小事，一句话，也是一页旅行。</p><textarea v-model="draftText" rows="7" placeholder="那天的风、一起走过的人，或者一杯很好喝的咖啡……" aria-label="旅行手记正文"></textarea><input type="file" accept="image/*" ref="fileInput" @change="readFile" hidden/><button class="photo-upload" @click="fileInput.click()"><img v-if="uploadedImage" :src="uploadedImage" alt="待添加照片"/><template v-else><Icon name="image" :size="23"/><span>添一张旅行照片</span></template></button><div class="privacy-row"><Icon name="lock" :size="15"/>默认仅自己可见</div><button class="btn primary full" @click="addDiary">留下这一页 <Icon name="check" :size="18"/></button></aside></div>
+    </template>
+
+    <template v-else-if="screen==='brand'">
+      <section class="page-heading"><div><h1>同一段旅程，三种表达。</h1><p>为 CEMS Travel 设计的原创标识与全站视觉提案。</p></div><span class="brand-review-label">候选方案 · 等待你的选择</span></section>
+      <section class="brand-proposal" v-for="v in variants" :key="v.key" :class="['brand-proposal-'+v.key,{chosen:variant===v.key}]"><div class="brand-proposal-intro"><span class="brand-option">{{v.key}}</span><div><h2>{{v.name}}<small>{{v.english}}</small></h2><p>{{v.key==='A'?'开放轨迹与抵达点，让“出发”成为一个清晰的记号。':v.key==='B'?'字母 C 与罗盘相遇，让同学的经验指向下一段旅程。':'交汇的路线与向上的转角，把同行的连接装进一个图标。'}}</p></div><button class="btn secondary" @click="chooseVariant(v.key);go('map')">预览这套 UI <Icon name="arrow" :size="17"/></button></div><div class="logo-display"><div class="large-lockup"><img :src="asset('logo-'+v.key+'.svg')" :alt="'CEMS Travel '+v.key+' 标识'"/><span>CEMS<strong>Travel</strong></span></div><div class="logo-sizes"><span>小尺寸应用</span><img :src="asset('logo-'+v.key+'.svg')" alt="48 像素标识" width="48" height="48"/><img :src="asset('logo-'+v.key+'.svg')" alt="32 像素标识" width="32" height="32"/><img :src="asset('logo-'+v.key+'.svg')" alt="24 像素标识" width="24" height="24"/></div><div class="logo-on-dark"><img :src="asset('logo-'+v.key+'-inverse.svg')" alt="深色背景标识"/><span>CEMS Travel</span></div></div><div class="brand-tokens"><div class="swatches"><span v-for="color in v.colors" :key="color" :style="{background:color,color:['#172554','#16284B','#142A46'].includes(color)?'#FFFFFF':'#172554'}">{{color}}</span></div><div class="type-sample" :style="{fontFamily:v.font}"><strong>Let’s go somewhere.</strong><span>{{v.font}} · 英文标题与界面 / Noto Sans SC · 中文</span></div></div></section>
+      <section class="identity-reference"><div><h2>从参考走向自己的标识</h2><p>沿用深蓝与金色的关联，重新设计图形比例、线条和数字端字标。三个候选分别强调旅程、方向与同行。</p><p>原型仅确定名称为 CEMS Travel；最终 Logo 与全站视觉以你的选择为准。</p></div><figure><img :src="asset('cems-reference.png')" alt="用户提供的 CEMS Logo 参考"/><figcaption>你提供的 CEMS Logo 参考</figcaption></figure></section>
+      <section class="component-board"><div class="section-heading"><h2>这套风格，也要在细节里成立。</h2><span>当前：{{currentVariant.name}}</span></div><div class="component-examples"><div><h3>按钮与状态</h3><button class="btn primary" @click="notify('主操作示例')">开始规划 <Icon name="arrow" :size="17"/></button><button class="btn secondary" @click="notify('次操作示例')">收藏路线</button><button class="btn primary" disabled>等待内容准备</button></div><div><h3>信息与标记</h3><span class="trip-status"><i></i>内容已准备</span><span class="component-tag">城市漫步</span><span class="component-tag">周末短途</span><p class="fine-print">地图状态、选中项和主操作使用统一语义。</p></div><div><h3>同学与旅行</h3><div class="avatar-stack"><span class="avatar small">J</span><span class="avatar small gold-avatar">L</span><span class="avatar small blue-avatar">M</span></div><p>字体、间距、图标与边角，跨页面保持一致。</p></div></div></section>
+    </template>
+
+    <footer class="site-footer"><span>CEMS Travel</span><p>把同学的经验，变成自己的旅程。</p><small>UI 设计原型 · 2026 / 所有行程与人物为演示</small></footer>
+  </main>
+
+  <div class="prototype-controls" v-if="controlsOpen" aria-label="设计原型切换">
+    <button class="collapse-controls" @click="controlsOpen=false" aria-label="收起设计评审栏"><Icon name="close" :size="14"/></button>
+    <button class="variant-arrow" @click="cycle(-1)" aria-label="上一个设计方案"><Icon name="back" :size="16"/></button>
+    <div class="variant-options"><button v-for="v in variants" :key="v.key" :class="{active:variant===v.key}" @click="chooseVariant(v.key)" :aria-pressed="variant===v.key"><span>{{v.key}}</span>{{v.name}}</button></div>
+    <button class="variant-arrow" @click="cycle(1)" aria-label="下一个设计方案"><Icon name="chevron" :size="16"/></button>
+    <span class="controls-divider"></span>
+    <label class="screen-selector"><Icon :name="screens.find(s=>s.id===screen).icon" :size="16"/><select :value="screen" @change="go($event.target.value)" aria-label="切换原型页面"><option v-for="s in screens" :key="s.id" :value="s.id">{{s.label}}</option></select><Icon name="down" :size="13"/></label>
+  </div>
+  <div class="toast" v-if="toast" role="status"><Icon name="check" :size="18"/>{{toast}}</div>
+  <div v-if="shareOpen" class="dialog-backdrop" @click.self="shareOpen=false"><section class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title"><div><h2 id="share-title">选择分享给谁</h2><button class="icon-btn" @click="shareOpen=false" aria-label="关闭分享预览"><Icon name="close"/></button></div><p>只有你选择的内容和受众会进入分享版本。</p><button v-for="audience in ['仅自己','同行人','CEMS 同学']" :key="audience" class="audience-option" :class="{active:shareAudience===audience}" @click="shareAudience=audience"><Icon :name="audience==='仅自己'?'lock':'users'" :size="20"/><span>{{audience}}</span><Icon v-if="shareAudience===audience" name="check" :size="18"/></button><small>分享权限为设计示例，本次不会发布真实资料。</small><button class="btn primary full" @click="share">确认分享范围</button></section></div>
+</div>

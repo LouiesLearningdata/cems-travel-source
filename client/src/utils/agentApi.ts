@@ -1,6 +1,7 @@
 import { auth } from './cloudbase'
 import { sessionHeaders } from './sessionHeaders'
 import { locale } from '@/i18n'
+import { travellerContext } from '@/onboarding/service'
 import { parseAssistantResult, record, type AssistantResult, type AssistantPayload } from '../../../server/shared/assistant'
 /**
  * Agent 服务 HTTP 客户端。
@@ -399,14 +400,17 @@ export interface AssistantStreamHandlers {
   onError?: (message: string) => void
 }
 /** The introductory travel interview remains a conversation-only endpoint, without account tools. */
-export function chatWithAssistant(payload: AssistantPayload): Promise<AssistantResult & { truncated?: boolean }> {
-  return request('/api/assistant/chat', { method:'POST', body:JSON.stringify(payload) })
+export async function chatWithAssistant(payload: AssistantPayload): Promise<AssistantResult & { truncated?: boolean }> {
+  const traveller = payload.traveller ?? await travellerContext()
+  return request('/api/assistant/chat', { method:'POST', body:JSON.stringify(traveller ? { ...payload, traveller } : payload) })
 }
 export async function chatWithAssistantStream(payload: AssistantPayload, handlers: AssistantStreamHandlers, signal?: AbortSignal): Promise<void> {
   if (!BASE) throw new Error('AI 服务尚未配置')
   const session = await auth.getSession()
   if (session.error || !session.data?.session) throw new AgentApiError('assistant_login_required', '登录已失效，请重新登录', 401)
   const headers = await sessionHeaders()
+  const traveller = payload.traveller ?? await travellerContext()
+  if (traveller) payload = { ...payload, traveller }
   const controller = new AbortController()
   const abort = () => controller.abort(signal?.reason)
   signal?.addEventListener('abort', abort, { once:true })

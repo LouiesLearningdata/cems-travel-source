@@ -18,13 +18,13 @@ const level = computed(() => !entry.value ? '' : entry.value.level === 'high' ? 
     <p>→ {{ t(entry.advice.zh, entry.advice.en) }}</p>
     <p class="punctuality-muted">
       <template v-for="(source, index) in entry.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }}</a><span v-if="index < entry.sources.length - 1"> · </span></template>
-      · {{ t('预留时间是 CEMS 按准点数据给的建议，不是运营方承诺', 'Buffers are CEMS advice based on punctuality data, not operator promises') }}
+      · {{ t('预留时间是 Sense 按准点数据给的建议，不是运营方承诺', 'Buffers are Sense advice based on punctuality data, not operator promises') }}
     </p>
   </details>
 </template>
 
 <style scoped>
-.punctuality{margin:0 13px 9px;border-radius:8px;background:#f3f1ea;font-size:.72rem;color:#16284b;line-height:1.45}
+.punctuality{margin:0 13px 9px;border-radius:8px;background:var(--tt-surface-soft);font-size:.72rem;color:var(--tt-ink);line-height:1.45}
 .punctuality summary{cursor:pointer;padding:6px 9px;color:#4a4f5a}
 .punctuality summary:focus-visible{outline:2px solid #37567f;outline-offset:2px}
 .punctuality p{margin:0;padding:0 9px 6px}

@@ -73,7 +73,7 @@ function sayHi() {
   <section v-if="match && !dismissed" class="panel classmates" aria-labelledby="classmates-title">
     <p class="cm-kicker">{{ t('附近的同学', 'CLASSMATES NEARBY') }} <span class="cm-new">{{ t('新功能', 'NEW') }}</span></p>
     <h2 id="classmates-title">{{ t(`${dayLabel} 另一组 CEMS 同学也在 ${match.city}`, `Another CEMS group is in ${match.city} on ${dayLabel}`) }}</h2>
-    <div class="cm-people" aria-hidden="true"><span v-for="(name, i) in match.names.slice(0, 4)" :key="name" :style="{ background: ['#36715F', '#C79235', '#16284B', '#A2462B'][i] }">{{ name.slice(0, 1) }}</span></div>
+    <div class="cm-people" aria-hidden="true"><span v-for="(name, i) in match.names.slice(0, 4)" :key="name" :style="{ background: ['#36715F', '#F87808', '#D9392A', '#A2462B'][i] }">{{ name.slice(0, 1) }}</span></div>
     <p class="cm-names">{{ match.names.join(' · ') }}</p>
     <p class="muted">{{ t('与你们重叠：', 'Overlap: ') }}{{ dayLabel }} · {{ match.place || match.city }}</p>
     <p class="muted">{{ t('他们为这段时间开启了「同学发现」。打个招呼后，双方都同意才会交换联系方式。', 'They turned on discovery for this window. Say hi to share contact details; both sides have to agree.') }}</p>
@@ -102,10 +102,10 @@ function sayHi() {
 .cm-people span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;border:2px solid var(--tt-surface);margin-right:-6px}
 .cm-names{font-weight:700;margin:0 0 4px}
 .classmates .muted{margin:0 0 8px}
-.cm-free{border-top:1px solid var(--tt-line,#e3e1da);margin:6px 0 12px;padding-top:12px}
+.cm-free{border-top:1px solid var(--tt-border-light);margin:6px 0 12px;padding-top:12px}
 .cm-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
-.cm-slot+.cm-slot{border-top:1px dashed var(--tt-line,#e3e1da)}
+.cm-slot+.cm-slot{border-top:1px dashed var(--tt-border-light)}
 .cm-slot strong{display:block}
-.cm-slot span{color:var(--tt-muted,#5c677b);font-size:14px}
-.cm-slot .cm-added{color:var(--tt-success,#36715f);font-weight:700;font-size:14px}
+.cm-slot span{color:var(--tt-text-secondary);font-size:14px}
+.cm-slot .cm-added{color:var(--tt-success);font-weight:700;font-size:14px}
 </style>

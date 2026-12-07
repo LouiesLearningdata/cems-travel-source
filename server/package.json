@@ -18,9 +18,11 @@
     "smoke:travel-crosscheck": "tsx scripts/test-travel-crosscheck.ts",
     "smoke:travel-research": "tsx scripts/test-travel-research.ts",
     "smoke:agent-models": "tsx scripts/check-agent-models.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p local-preview/tsconfig.json --noEmit",
+    "presets:exchange": "node --import ./node_modules/tsx/dist/loader.mjs src/onboarding/exchange-ideas/build-presets.ts",
     "dev:test": "node --import ./node_modules/tsx/dist/loader.mjs scripts/local-test.ts",
     "dev:test:stop": "node --import ./node_modules/tsx/dist/loader.mjs scripts/local-test.ts --stop",
+    "trace:local": "node local-preview/viewTrace.mjs",
     "dev:local": "node --import ./node_modules/tsx/dist/loader.mjs local-preview/launcher.ts"
   },
   "dependencies": {

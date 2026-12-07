@@ -2,6 +2,7 @@
 const paths = {
   circle: '',
   message: 'M4 4h16v12H9l-5 4V4zm4 6h1m3 0h1m3 0h1',
+  mail: 'M3 6h18v12H3V6Zm0 0 9 7 9-7',
   bed: 'M3 19v-9m18 9V9H9v6M3 17h18M5 13h3',
   bus: 'M5 6c0-2 14-2 14 0v11H5V6zm0 5h14m-11 3h1m6 0h1M8 17v3m8-3v3',
   globe: 'M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z',
@@ -35,6 +36,9 @@ const paths = {
   coffee: 'M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Zm12 1h2a3 3 0 1 1 0 6h-2M7 3v2m4-2v2M2 22h18',
   wallet: 'M20 7H5a2 2 0 0 1 0-4h13v4m2 0v14H5a2 2 0 0 1-2-2V5m17 7h-6v5h6',
   image: 'm3 18 6-6 4 4 3-3 5 5',
+  layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5',
+  more: 'M4.5 12h1M11.5 12h1M18.5 12h1',
+  sparkles: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z',
 } as const
 withDefaults(defineProps<{ name: keyof typeof paths; size?: number }>(), { size: 20 })
 </script>

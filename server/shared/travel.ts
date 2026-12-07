@@ -94,10 +94,6 @@ export function plannedPlaceIds(trip: TripData): Set<string> {
   if (stops?.length) return new Set(stops.flatMap(stop => stop.placeId ? [stop.placeId] : []));
   return new Set(Object.entries(trip.selected).filter(([, choice]) => choice === 'want' || choice === 'must').map(([id]) => id));
 }
-export function weatherNodes(trip: TripData, today: string): { node: string; dueDate: string }[] {
-  return [{ node: 'creation', dueDate: today }, { node: 'seven_days', dueDate: shiftDate(trip.startDate, -7) }, { node: 'one_day', dueDate: shiftDate(trip.startDate, -1) }]
-    .filter(n => n.node === 'creation' || n.dueDate >= today)
-}
 export function newTrip(destination: DestinationId, start = '', end = ''): TripData {
   const info = destinationInfo[destination]
   return { schemaVersion: 2, destination, title: info.name + '旅行', startDate: start, endDate: end, timeZone: info.timeZone, travelerCount: 1, memberCountConfirmed: false, pace: 'balanced', budget: null, currency: info.currency, interests: [], needs: '', departure: '', lodgingMode: 'unbooked', selected: {}, stays: [], itinerary: [], candidate: null, candidateReason: '', undo: null, weather: [], notes: '' }
@@ -222,7 +218,4 @@ export function parseExpenseText(text: string, today: string): ExpenseDraft {
   const match = matches.length === 1 ? matches[0] : null
   const currencyMatch = text.match(/CHF|EUR|CNY|GBP|USD|瑞郎|欧元|人民币|英镑|美元|元|欧/i)?.[0]
   return { title: text.trim().slice(0, 160), amount: match ? Number(match[1]) : null, currency: currencyMatch ? currencies[currencyMatch.toUpperCase()] ?? currencies[currencyMatch] ?? null : null, date: today, category: /饭|餐|咖啡/.test(text) ? '餐饮' : /车|交通|机票/.test(text) ? '交通' : /酒店|住宿/.test(text) ? '住宿' : '其他', payer: '', note: '', uncertain: ['请检查识别结果', ...(!match ? ['金额不明确'] : []), ...(!currencyMatch ? ['币种不明确'] : [])] }
-}
-export function safeShare(trip: TripData, title: string, author: string, now: string) {
-  return { title, destination: trip.destination, author, publishedAt: now, source: 'CEMS 同学分享', days: datesBetween(trip.startDate, trip.endDate).length, itinerary: trip.itinerary.map(i => ({ name: i.name, day: datesBetween(trip.startDate, trip.endDate).indexOf(i.date) + 1, durationMinutes: i.durationMinutes, source: i.source })), note: '作者选择分享的路线版本；不包含住宿地址、费用、收据、私人备注、日记或照片。' }
 }

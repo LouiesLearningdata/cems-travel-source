@@ -747,7 +747,7 @@ button:disabled { opacity: .54; cursor: default; }
 .back, .location-shortcut {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-width: 44px; min-height: 44px; border: 1px solid var(--tt-border); background: var(--tt-surface);
-  border-radius: 10px; color: var(--tt-primary); font-size: 13px; font-weight: 700;
+  border-radius: 10px; color: var(--tt-ink); font-size: 13px; font-weight: 700;
 }
 .location-shortcut { padding: 0 10px; }
 .trip-heading { flex: 1; min-width: 0; }
@@ -763,7 +763,7 @@ button:disabled { opacity: .54; cursor: default; }
 .map-stop {
   display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 600;
   background: var(--tt-surface); border: 1px solid var(--tt-border); border-radius: 13px; padding: 10px 12px;
-  box-shadow: 0 5px 22px rgb(22 40 75 / 16%);
+  box-shadow: 0 5px 22px rgb(28 14 8 / 16%);
 }
 .map-stop span { display: block; font-size: 12px; color: var(--tt-text-secondary); }
 .map-stop strong { display: block; overflow-wrap: anywhere; }
@@ -777,7 +777,7 @@ button:disabled { opacity: .54; cursor: default; }
   min-height: 48px; padding: 4px 2px; border: 0; border-radius: 9px; background: transparent;
   color: var(--tt-text-secondary); font-size: 13px; font-weight: 650;
 }
-.live-nav button.current { background: var(--tt-primary-soft); color: var(--tt-primary); }
+.live-nav button.current { background: var(--tt-primary-soft); color: var(--tt-ink); }
 .live-nav .nav-map { display: none; }
 .change-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tt-accent); }
 .live-panel { grid-area: panel; min-width: 0; min-height: 0; border-inline-start: 1px solid var(--tt-border); }
@@ -788,7 +788,7 @@ button:disabled { opacity: .54; cursor: default; }
 .plan-heading p, .panel-heading p { margin: 0; color: var(--tt-text-secondary); font-size: 13px; line-height: 1.45; }
 .plan-heading h2, .panel-heading h2 { margin: 3px 0; color: var(--tt-ink); font-size: 22px; line-height: 1.2; }
 .progress-count { display: grid; flex: none; justify-items: end; font-size: 12px; color: var(--tt-text-secondary); }
-.progress-count strong { color: var(--tt-primary); font-size: 17px; font-variant-numeric: tabular-nums; }
+.progress-count strong { color: var(--tt-ink); font-size: 17px; font-variant-numeric: tabular-nums; }
 .day-progress { appearance: none; width: 100%; height: 5px; margin: 10px 0 14px; border: 0; border-radius: 4px; background: var(--tt-primary-soft); vertical-align: middle; }
 .day-progress::-webkit-progress-bar { background: var(--tt-primary-soft); border-radius: 4px; }
 .day-progress::-webkit-progress-value { background: var(--tt-accent); border-radius: 4px; }
@@ -802,7 +802,7 @@ button:disabled { opacity: .54; cursor: default; }
 .next-actions > *, .navigate-button, .stop-nav, .stop-skip, .panel-heading button, .location-settings button, .change-card button {
   display: inline-flex; justify-content: center; align-items: center; gap: 5px; min-height: 44px;
   padding: 5px 10px; border: 1px solid var(--tt-border); border-radius: 8px; background: var(--tt-surface);
-  font-size: 13px; font-weight: 700; text-decoration: none; color: var(--tt-primary);
+  font-size: 13px; font-weight: 700; text-decoration: none; color: var(--tt-ink);
 }
 .next-actions button { background: transparent; color: inherit; border-color: currentColor; }
 .next-actions .navigate-button { background: var(--tt-accent-light); color: var(--tt-accent-ink); border-color: transparent; }
@@ -814,7 +814,7 @@ button:disabled { opacity: .54; cursor: default; }
 }
 .stop-list li:has(.stop-skip):has(.stop-nav) { grid-template-columns: 28px minmax(0, 1fr) auto auto; }
 .stop-list li.is-next { border-color: var(--tt-primary-border); }
-.stop-index { display: grid; place-items: center; height: 26px; border-radius: 50%; background: var(--tt-primary-soft); color: var(--tt-primary); font-size: 12px; font-weight: 750; }
+.stop-index { display: grid; place-items: center; height: 26px; border-radius: 50%; background: var(--tt-primary-soft); color: var(--tt-ink); font-size: 12px; font-weight: 750; }
 .is-handled .stop-index { background: var(--tt-surface-soft); color: var(--tt-text-secondary); }
 .stop-copy { display: grid; min-width: 0; }
 .stop-copy a, .stop-copy strong { color: var(--tt-ink); font-size: 14px; font-weight: 700; line-height: 1.38; overflow-wrap: anywhere; }
@@ -831,7 +831,7 @@ button:disabled { opacity: .54; cursor: default; }
 .assistant-view { display: flex; flex-direction: column; }
 .assistant-view > .panel-heading, .live-sharing { flex: none; }
 .live-sharing { padding: 0 18px; border-bottom: 1px solid var(--tt-border); font-size: 12px; color: var(--tt-text-secondary); }
-.live-sharing summary { display: list-item; align-content: center; padding: 7px 0; min-height: 36px; cursor: pointer; color: var(--tt-primary); font-weight: 700; }
+.live-sharing summary { display: list-item; align-content: center; padding: 7px 0; min-height: 36px; cursor: pointer; color: var(--tt-ink); font-weight: 700; }
 .location-settings { display: grid; gap: 8px; padding-bottom: 10px; }
 .location-settings label { display: flex; align-items: center; gap: 5px; line-height: 1.45; min-height: 38px; }
 .location-settings button { justify-self: start; }
@@ -841,7 +841,7 @@ button:disabled { opacity: .54; cursor: default; }
 .change-card strong { font-size: 14px; overflow-wrap: anywhere; }
 .change-card p { color: var(--tt-danger); overflow-wrap: anywhere; font-size: 13px; }
 .change-card div { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-.intrip :is(button, a, summary):focus-visible { outline: 2px solid var(--tt-accent); outline-offset: 2px; }
+.intrip :is(button, a, summary):focus-visible { outline: 2px solid var(--tt-primary); outline-offset: 2px; }
 @media (max-width: 760px) {
   .intrip[data-view='assistant'] { top: var(--live-viewport-top, 0px); bottom: auto; height: var(--live-viewport-height, 100dvh); }
   .intrip-top { min-height: 66px; padding: calc(8px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)); gap: 9px; }

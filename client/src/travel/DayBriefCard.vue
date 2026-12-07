@@ -183,12 +183,12 @@ onBeforeUnmount(() => controller?.abort())
 .brief-start:hover{background:var(--tt-surface-hover)}
 .brief-start span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .brief-start small{color:var(--tt-text-secondary);font-size:12px}
-.brief-start em{font-style:normal;font-weight:600;color:var(--tt-primary);white-space:nowrap}
+.brief-start em{font-style:normal;font-weight:600;color:var(--tt-ink);white-space:nowrap}
 .day-brief.open{padding:14px 16px}
 .brief-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brief-head h4{display:flex;align-items:center;gap:6px;margin:0;font-size:14px}
 .brief-actions{display:flex;gap:12px}
-.link{border:0;background:none;padding:0;font:inherit;color:var(--tt-primary);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.link{border:0;background:none;padding:0;font:inherit;color:var(--tt-ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .brief-loading{margin:10px 0 2px;color:var(--tt-text-secondary);background:linear-gradient(90deg,var(--tt-surface-soft),var(--tt-surface-hover),var(--tt-surface-soft));background-size:200% 100%;animation:brief-shine 1.6s linear infinite;padding:10px 12px;border-radius:8px}
 .brief-loading.small{padding:6px 10px;font-size:12px}
 @keyframes brief-shine{to{background-position:-200% 0}}
@@ -206,7 +206,7 @@ onBeforeUnmount(() => controller?.abort())
 .brief-block p{margin:0 0 6px;line-height:1.7;color:var(--tt-ink-soft)}
 .brief-block ul{margin:0 0 8px;padding-left:18px;line-height:1.7;color:var(--tt-ink-soft)}
 .verdict{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
-.verdict.good{background:var(--tt-primary-soft);color:var(--tt-primary)}
+.verdict.good{background:var(--tt-primary-soft);color:var(--tt-ink)}
 .verdict.adjust{background:color-mix(in srgb,var(--tt-accent) 18%,transparent);color:var(--tt-accent)}
 .brief-pairs{list-style:none;padding:0!important}
 .brief-pairs li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;padding:6px 0;border-top:1px solid var(--tt-border-light)}
@@ -223,7 +223,7 @@ onBeforeUnmount(() => controller?.abort())
 .tip-group{padding:6px 0;border-top:1px solid var(--tt-border-light)}
 .tip-group:first-of-type{border-top:0}
 .tip-group>strong{display:block;margin-bottom:2px}
-.tip-link{display:inline-block;margin-left:6px;max-width:100%;font-size:12px;color:var(--tt-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.tip-link{display:inline-block;margin-left:6px;max-width:100%;font-size:12px;color:var(--tt-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .tip-link::before{content:'↗ '}
 .brief-foot{display:block;margin-top:12px;color:var(--tt-text-muted);font-size:11px}
 @media (max-width:600px){.brief-pairs li{grid-template-columns:1fr}.day-brief.open{padding:12px}}

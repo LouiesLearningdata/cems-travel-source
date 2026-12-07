@@ -1,5 +1,5 @@
 // Captures the real Iceland UI states for the "Meet along the way" short (needs serve-iceland.mts running).
-import { chromium } from 'playwright'
+import { chromium } from 'file:///Users/johnchen/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs'
 import { readFileSync, mkdirSync } from 'node:fs'
 const L = JSON.parse(readFileSync('video/.demo-iceland/links.json', 'utf8'))
 const out = 'video/remotion/public/ui/'; mkdirSync(out, { recursive: true })

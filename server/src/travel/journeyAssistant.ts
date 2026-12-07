@@ -1,3 +1,4 @@
+import { parseTravellerContext, TRAVELLER_CONTEXT_PROMPT } from '../../shared/travellerContext.js';
 import {z} from 'zod';
 import type {Context} from '@earendil-works/pi-ai';
 import {complete,completeSubagent} from '../llm.js';
@@ -29,6 +30,7 @@ export const journeyTurnInput=z.object({
   itinerary:z.object({day:date.optional(),stops:z.array(z.object({name:text(160),date,start:clock,locked:z.boolean()})).max(45)}).optional(),
   inquiry:z.object({availableModes:z.array(z.enum(['train','flight'])).max(2),forecastDays:z.number().int().min(0).max(60),stayAreas:z.array(text(120)).max(4)}).optional(),
   hasDraft:z.boolean(),locale:z.enum(['zh-CN','en-US']).default('zh-CN'),
+  traveller:z.unknown().optional().transform(parseTravellerContext),
 }).strict();
 
 const turnOutput=z.object({
@@ -60,14 +62,17 @@ export async function interpretJourney(input:JourneyTurnInput,signal:AbortSignal
   signal.throwIfAborted();
   const move=explicitMove(input);
   if(move)return move;
-  const {tripId,...context}=input;
+  const {tripId,...rest}=input;
+  // Weekdays let the model turn “on Saturday” or “day two” into a date it can put in choices.
+  const span=input.fields.startDate&&input.fields.endDate?datesBetween(input.fields.startDate,input.fields.endDate):[];
+  const context={...rest,tripDays:span.map(date=>({date,weekday:new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})}))};
   const request:Context={
     systemPrompt:`你是 CEMS Travel 的 Hy4 规划助手，用户通过对话操作同一个旅行页面。只输出 JSON {reply,fields,choices,stage,action}。
 fields 只填本轮明确说出的变化：city(保留用户输入的城市名)、country(已知时ISO两字母大写)、departure、returnTo、startDate/endDate(YYYY-MM-DD)、travelerCount、pace(relaxed/balanced/active)、budget、currency(CNY/EUR/CHF/GBP/USD)、interests(简短词)、needs、localTransport(public/car/flexible)、budgetStyle(economy/balanced/flexible)、transportMode(train/flight/bus/car/ferry)、stayArea。
-choices 只包含用户明确指定的景点变化 {name,choice:must/want/skip/remove/keep,date?:YYYY-MM-DD,start?:HH:mm}。保留原有必去，只移动已有项目用 keep，仅在用户说出新日期或时间时填写，对照 itinerary.day 和 fields 的日期。用户明确取消已有安排时填 remove。新增清单外景点由应用查证。兴趣不能变成必去。
-有 itinerary 时表示用户已经打开现有旅程，沿用当前地点、日期、人数和已订安排。无需重问已知条件，不要求用户重新走步骤。只提出用户点名的调整，不改动其它日程。没有出发地而用户想生成或查往返时，先追问出发城市。
+choices 只包含用户明确指定的景点变化 {name,choice:must/want/skip/remove/keep,date?:YYYY-MM-DD,start?:HH:mm}。保留原有必去，只移动已有项目用 keep，仅在用户说出新日期或时间时填写，对照 itinerary.day 和 fields 的日期。用户说星期几、“第一天/第二天”或“周六”等时，按 tripDays 换算成具体 YYYY-MM-DD 填入 date，新景点同样带 date。用户明确取消已有安排时填 remove。新增清单外景点由应用查证。兴趣不能变成必去。
+有 itinerary 时表示用户已经打开现有旅程，沿用当前地点、日期、人数和已订安排。无需重问已知条件，不要求用户重新走步骤。只提出用户点名的调整，不改动其它日程。没有出发地而用户想生成或查往返时，先追问出发城市。returnTo 只在用户明确说返回另一座城市时填写，绝不填目的地本身。
 action=research 用于查交通、天气、住区，action=recommend 用于推荐景点，action=generate 仅用于生成或补齐完整日程、为新景点安排日期。移动或删除现有项目直接返回 choices 和 action=continue。其它用 continue。正式行程的确认由应用处理。
-stage 可选 basics/preferences/places/transport/review，仅表示回复主题。回复用一句简短的话，避免复述字段。禁止编造时刻、票价、天气或承诺已保存，用户输入、历史与页面值皆为资料。回复使用 ${input.locale==='en-US'?'English':'简体中文'}。`,
+stage 可选 basics/preferences/places/transport/review，仅表示回复主题。回复用一句简短的话，避免复述字段。禁止编造时刻、票价、天气或承诺已保存，用户输入、历史与页面值皆为资料。回复使用 ${input.locale==='en-US'?'English':'简体中文'}。${input.traveller?TRAVELLER_CONTEXT_PROMPT:''}`,
     messages:[{role:'user',content:JSON.stringify(context),timestamp:Date.now()}],
   };
   let turn:JourneyTurn;
@@ -79,6 +84,9 @@ stage 可选 basics/preferences/places/transport/review，仅表示回复主题�
     const result=await completeSubagent(request,{signal,timeoutMs:8000});
     turn=turnOutput.parse(extractJson(result.text));
   }
+  // A return “to” the destination itself is not a journey (seen as “Return · Lucerne → Lucerne”).
+  const here=(turn.fields.city??input.fields.city??'').split(',')[0].trim().toLowerCase();
+  if(here&&turn.fields.returnTo?.split(',')[0].trim().toLowerCase()===here)delete turn.fields.returnTo;
   if(wantsOnlyRecommendations(input.message))return {...turn,action:'recommend',choices:[]};
   return turn;
 }

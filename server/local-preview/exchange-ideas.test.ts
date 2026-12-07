@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import { blankOnboarding, type OnboardingRecord } from '../shared/onboarding.js'
 import { newSemester, type SemesterRecord } from '../shared/semester.js'
 import type { TransitLeg } from '../shared/exchangeIdeas.js'
-import { findIdeaWindows } from './exchange-ideas/availability.js'
+import { findIdeaWindows } from '../src/onboarding/exchange-ideas/availability.js'
 import { config } from '../src/config.js'
-import { diversifyCountries, getExchangeIdeas, ideasRequest, routeSample, semesterIdeaRecord } from './exchange-ideas/index.js'
-import { confirmedFlightMinutes, dayTripPair, flightBand, qualifiesForDayTrip } from './exchange-ideas/transport.js'
+import { diversifyCountries, getExchangeIdeas, ideasRequest, routeSample, semesterIdeaRecord } from '../src/onboarding/exchange-ideas/index.js'
+import { confirmedFlightMinutes, dayTripPair, flightBand, qualifiesForDayTrip } from '../src/onboarding/exchange-ideas/transport.js'
 
 const record:OnboardingRecord={
   profile:{...blankOnboarding(),hostSchool:'Example University',hostCity:'St. Gallen',hostCountryCode:'CH',
@@ -63,9 +63,7 @@ test('flight results lead with different countries before repeating a country',(
 
 test('St. Gallen can find verified UK and Iceland routes and a rail reference when Google services fail',async context=>{
   context.mock.method(globalThis,'fetch',async ()=>new Response(null,{status:503}))
-  const db={
-    withUser:async (run:(tx:{query:()=>Promise<{rows:never[]}>})=>Promise<unknown>)=>run({query:async()=>({rows:[]})}),
-  } as unknown as Parameters<typeof getExchangeIdeas>[0]
+  const db=(async (name:string)=>name==='cems_onboarding_busy'?{timeZone:null,busy:[]}:null) as unknown as Parameters<typeof getExchangeIdeas>[0]
   const exchange={...record,semesterId:null,profile:{...record.profile,hostCity:'圣加仑'}}
   const now=new Date('2026-11-22T10:00:00Z')
   const uk=await getExchangeIdeas(db,exchange,ideasRequest.parse({tier:'short_flight',destinationCountry:'GB'}),undefined,now)
@@ -94,9 +92,7 @@ test('a geocoded destination remains a wishlist recommendation when its photos a
       address_components:[{long_name:'Reykjavík',types:['locality']},{short_name:'IS',types:['country']}],
       geometry:{location:{lat:64.146,lng:-21.940}}}]})
   })
-  const db={
-    withUser:async (run:(tx:{query:()=>Promise<{rows:never[]}>})=>Promise<unknown>)=>run({query:async()=>({rows:[]})}),
-  } as unknown as Parameters<typeof getExchangeIdeas>[0]
+  const db=(async (name:string)=>name==='cems_onboarding_busy'?{timeZone:null,busy:[]}:null) as unknown as Parameters<typeof getExchangeIdeas>[0]
   const result=await getExchangeIdeas(db,{...record,semesterId:null},ideasRequest.parse({tier:'long_flight',destinationCountry:'IS'}),
     undefined,new Date('2026-11-22T10:00:00Z'))
   assert.equal(result.status,'ready')

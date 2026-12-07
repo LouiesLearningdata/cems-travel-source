@@ -17,6 +17,7 @@ import type { Context } from '@earendil-works/pi-ai';
 import { runMainAgent } from './mainAgent.js';
 import { extractJson } from '../utils/http.js';
 import { inTripActionSchema, type InTripPlanStop, type InTripPlanContext, type InTripAction } from '../../shared/intripPlan.js';
+import { hideInternalIds } from './replyCleanup.js';
 
 /** 前端可执行的地图工具（全部只读） */
 export const INTRIP_TOOLS: Record<string, { description: string; args: string; returns: string }> = {
@@ -207,7 +208,7 @@ export async function chatInTrip(
       // 纯工具调用轮：给一句过渡语，避免移动端出现空白气泡
       if (tool_calls.length && !reply) reply = '我看一下地图…';
 
-      if(!tool_calls.length)reply=retainDayTourSources(reply,toolResults??[],undefined,12000);
+      if(!tool_calls.length)reply=retainDayTourSources(hideInternalIds(reply),toolResults??[],undefined,12000);
       return { reply, tool_calls, actions: tool_calls.length ? [] : parsed.actions.slice(0, 8).filter(action => ctx.plan?.editable || action.type === 'focus_place' || action.type === 'suggest_next_step') };
     } catch (error) {
       if (signal.aborted) throw error;

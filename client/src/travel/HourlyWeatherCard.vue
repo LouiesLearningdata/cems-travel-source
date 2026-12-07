@@ -54,8 +54,8 @@ const num = (v: number | null, unit: string, digits = 1) => v === null ? '—' :
 <style scoped>
 .hourly{margin-top:12px;padding-top:12px;border-top:1px solid var(--tt-border)}
 .hourly-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hourly-kicker{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--tt-accent-ink,#73521F)}
-.hourly-head .link{border:0;background:none;color:var(--tt-accent-ink,#73521F);font:inherit;font-size:12px;cursor:pointer;padding:4px}
+.hourly-kicker{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--tt-accent-ink)}
+.hourly-head .link{border:0;background:none;color:var(--tt-accent-ink);font:inherit;font-size:12px;cursor:pointer;padding:4px}
 .hourly-points{margin:8px 0;padding-left:18px;font-size:13px;line-height:1.55}
 .hourly-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
 .hourly-table th{color:var(--tt-text-secondary);font-weight:600;text-align:left;padding:5px 4px;border-bottom:1px solid var(--tt-border)}

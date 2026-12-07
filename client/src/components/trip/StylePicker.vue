@@ -53,9 +53,9 @@ const list = computed(() => props.styles || TRIP_STYLES)
 .sp-prompt {
   font-size: 14px;
   font-weight: 600;
-  color: var(--tt-ink, #222);
-  background: var(--tt-primary-soft, rgba(255, 56, 92, 0.08));
-  border-radius: var(--tt-radius-md, 12px);
+  color: var(--tt-ink);
+  background: var(--tt-primary-soft);
+  border-radius: var(--tt-radius-md);
   padding: 10px 14px;
 }
 .sp-grid {
@@ -69,33 +69,33 @@ const list = computed(() => props.styles || TRIP_STYLES)
   gap: 4px;
   text-align: left;
   padding: 14px;
-  border: 1.5px solid var(--tt-border, #ebe3e0);
-  border-radius: var(--tt-radius-lg, 16px);
-  background: var(--tt-surface, #fff);
+  border: 1.5px solid var(--tt-border);
+  border-radius: var(--tt-radius-lg);
+  background: var(--tt-surface);
   cursor: pointer;
-  transition: border-color var(--tt-transition-fast, 0.15s ease), box-shadow var(--tt-transition-fast, 0.15s ease);
+  transition: border-color var(--tt-transition-fast), box-shadow var(--tt-transition-fast);
 }
 .sp-card:hover {
-  border-color: var(--tt-primary-border, rgba(255, 56, 92, 0.3));
-  box-shadow: var(--tt-shadow-hover, 0 4px 12px rgba(0, 0, 0, 0.08));
+  border-color: var(--tt-primary-border);
+  box-shadow: var(--tt-shadow-hover);
 }
 .sp-card.active {
-  border-color: var(--tt-primary, var(--tt-primary));
-  background: var(--tt-primary-soft, rgba(255, 56, 92, 0.06));
+  border-color: var(--tt-primary);
+  background: var(--tt-primary-soft);
 }
 .sp-label {
   font-size: 15px;
   font-weight: 700;
-  color: var(--tt-ink, #222);
+  color: var(--tt-ink);
 }
 .sp-desc {
   font-size: 12px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   line-height: 1.5;
 }
 .sp-meta {
   font-size: 11px;
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
   margin-top: 2px;
 }
 .sp-followups {
@@ -105,9 +105,9 @@ const list = computed(() => props.styles || TRIP_STYLES)
 }
 .sp-followup {
   font-size: 12px;
-  color: var(--tt-text-secondary, #717171);
-  background: var(--tt-surface-hover, #f2f0ee);
-  border-radius: var(--tt-radius-full, 9999px);
+  color: var(--tt-text-secondary);
+  background: var(--tt-surface-hover);
+  border-radius: var(--tt-radius-full);
   padding: 4px 10px;
 }
 </style>

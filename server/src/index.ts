@@ -54,7 +54,7 @@ app.get('/health', async (_req, res) => {
     status: 'ok',
     service: 'wondertravel-agent-server',
     version: '1.0.0',
-    release: '2026-11-25-transport-passes',
+    release: '2026-12-07-dida-callback',
     llmConfigured: Boolean(config.llm.apiKey),
     assistant: { engine: 'pi', protocol: 1, reviewBeforeWrite: true, conversationPlanning: true, models: agentModelRouting(), specialists: ['research', 'decision', 'transport', 'weather', 'tickets', 'stays', 'day_tours'] },
     routeStories: { protocol: 1, photosPerStop: 3, costs: 'daily_category_ranges', peerEvidence: 'caller_revalidated' },
@@ -78,6 +78,8 @@ import { placesRouter } from './routes/places.js';
 import { intripRouter } from './routes/intrip.js';
 import { calendarRouter } from './routes/calendar.js';
 import { travelRouter, startTravelWorker } from './travel/routes.js';
+import { onboardingRouter } from './onboarding/routes.js';
+import { didaRouter } from './dida/routes.js';
 
 app.use('/api/weather', weatherRouter);
 app.use('/api/guide', guideRouter);
@@ -89,6 +91,8 @@ app.use('/api/places', placesRouter);
 app.use('/api/intrip', intripRouter);
 app.use('/api/calendar', calendarRouter);
 app.use('/api/travel', travelRouter);
+app.use('/api/onboarding', onboardingRouter);
+app.use('/api/dida', didaRouter);
 startTravelWorker();
 
 app.listen(config.port, config.localTest.enabled ? '127.0.0.1' : '0.0.0.0', () => {

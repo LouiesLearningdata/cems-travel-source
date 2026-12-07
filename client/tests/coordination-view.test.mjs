@@ -48,6 +48,7 @@ function node(type,text=''){return {type,text,props:{},children:[],parent:null,s
 const renderer=createRenderer({createElement:type=>node(type),createText:text=>node('#text',text),createComment:()=>node('#comment'),setText:(item,text)=>{item.text=text},setElementText:(item,text)=>{item.text=text;item.children=[]},parentNode:item=>item.parent,nextSibling:item=>item.parent?.children[item.parent.children.indexOf(item)+1]||null,insert(item,parent,anchor){if(item.parent)item.parent.children.splice(item.parent.children.indexOf(item),1);item.parent=parent;const index=anchor?parent.children.indexOf(anchor):-1;if(index<0)parent.children.push(item);else parent.children.splice(index,0,item)},remove(item){if(item.parent)item.parent.children.splice(item.parent.children.indexOf(item),1)},patchProp(item,key,old,value){item.props[key]=value}})
 const text=item=>item.text+(item.props.innerHTML||'')+item.children.map(text).join(''),all=(item,match)=>[...(match(item)?[item]:[]),...item.children.flatMap(child=>all(child,match))]
 const find=(host,match)=>{const item=all(host,match)[0];assert.ok(item,'expected rendered control');return item}
+const tripTitles=(host,title)=>all(host,n=>n.type==='strong'&&n.parent?.props.class==='row-text'&&text(n)===title)
 const click=(host,label)=>find(host,item=>item.type==='button'&&text(item)===label).props.onClick({stopPropagation(){},preventDefault(){}})
 const clickId=(host,id)=>find(host,item=>item.type==='button'&&item.props['data-testid']===id).props.onClick()
 function field(host,label,value){const group=find(host,item=>item.type==='label'&&text(item).startsWith(label));const input=find(group,item=>['input','textarea','select'].includes(item.type));assert.ok(input.props['onUpdate:modelValue'],label+' must be a bound input');input.props['onUpdate:modelValue'](value)}
@@ -85,10 +86,10 @@ test('home cards label group trips without presenting estimated travelers as con
   const record=(id,title,groupId,count)=>({id,owner_id:'captain',group_id:groupId,version:1,created_at:'',updated_at:'',data:{...newTrip('swiss','2026-11-06','2026-11-08'),title,travelerCount:count}})
   state.homeTrips=[record('group-trip','Team weekend',42,1),record('private-trip','My own plan',null,4)];state.listTripsCount=0
   setLocale('en-US');const {app,host}=mount(TravelHome)
-  const meta=title=>text(find(find(host,item=>item.type==='div'&&item.children.some(child=>child.type==='h3'&&text(child)===title)),item=>item.type==='span'&&item.props.class==='muted')).replace(/\s+/g,' ')
+  const meta=title=>text(find(find(host,item=>item.type==='article'&&tripTitles(item,title).length),item=>item.type==='small')).replace(/\s+/g,' ')
   try{
-    await flush();assert.ok(meta('Team weekend').includes('Team trip'));assert.ok(!meta('Team weekend').includes('1 travelers'));assert.ok(meta('My own plan').includes('4 travelers'))
-    setLocale('zh-CN');await flush();assert.ok(meta('Team weekend').includes('团队旅行'));assert.ok(!meta('Team weekend').includes('1 人'));assert.ok(meta('My own plan').includes('4 人'))
+    await flush();assert.ok(meta('Team weekend').includes('Team trip'));assert.ok(!meta('Team weekend').includes('traveler'));assert.ok(meta('My own plan').includes('Personal trip'));assert.ok(!meta('My own plan').includes('traveler'))
+    setLocale('zh-CN');await flush();assert.ok(meta('Team weekend').includes('团队旅行'));assert.ok(!meta('Team weekend').includes('1 人'));assert.ok(meta('My own plan').includes('个人旅行'));assert.ok(!meta('My own plan').includes('4 人'))
     assert.equal(state.listTripsCount,1);assert.equal(state.homeTrips[0].data.travelerCount,1)
   }finally{app.unmount();setLocale('en-US');state.homeTrips=null}
 })
@@ -98,7 +99,7 @@ test('My trips includes plans from every group and keeps group filters tied to t
   state.proposalTrips=[{key:'proposal:11',id:11,source:'proposal',groupId:7,title:'Iceland',startDate:'2099-11-05',endDate:'2099-11-09',timeZone:'Atlantic/Reykjavik',itemCount:6,status:'pending',participation:'organizer',href:'/group/7/trip/11?tab=plan',coordinationHref:'/group/7/trip/11?tab=plan'},
     {key:'proposal:12',id:12,source:'proposal',groupId:8,title:'Norway',startDate:'2099-11-12',endDate:'2099-11-16',timeZone:'Europe/Oslo',itemCount:4,status:'pending',participation:'pending',href:'/group/8/trip/12?tab=plan',coordinationHref:'/group/8/trip/12?tab=plan'}];
   const {app,host}=mount(TravelHome);try{await flush();assert.ok(text(host).includes('Iceland'));assert.ok(text(host).includes('Norway'));assert.ok(text(host).includes('Europe team'));assert.ok(text(host).includes('Nordic team'));
-    const select=find(host,item=>item.type==='select'&&item.props['aria-label']==='Filter by group');select.props['onUpdate:modelValue'](8);await flush();assert.ok(text(host).includes('Norway'));assert.equal(all(host,item=>item.type==='h3'&&text(item)==='Iceland').length,0);
+    field(host,'Filter by group',8);await flush();assert.equal(tripTitles(host,'Norway').length,1);assert.equal(tripTitles(host,'Iceland').length,0);
     const links=all(host,item=>item.type==='a');assert.ok(links.some(item=>item.props.href==='/group/8/trip/12?tab=plan'));
   }finally{app.unmount();state.homeTrips=null;state.overviewGroups=null;state.proposalTrips=null}
 })
@@ -108,28 +109,29 @@ test('Team coordination displays existing groups even when no new workspace trip
   const {app,host}=mount(CoordinationHome);try{await flush();assert.ok(text(host).includes('Europe team'));assert.ok(text(host).includes('Nordic team'));assert.ok(text(host).includes('5 members'));const links=all(host,item=>item.type==='a');assert.ok(links.some(item=>item.props.href==='/group/7'));assert.ok(links.some(item=>item.props.href==='/group/8'))}finally{app.unmount();state.teamHome=null}
 })
 
+const homeTrip=(id,groupId)=>({key:'workspace:'+id,id,source:'workspace',groupId,title:id,startDate:'2099-11-06',endDate:'2099-11-08',timeZone:'Europe/Zurich',itemCount:0,status:'planning',participation:'member',href:'/travel/'+id,coordinationHref:'/travel/'+id+'/coordinate'})
 test('a delayed My trips response cannot replace the next account and the group filter resets',async()=>{
-  let release;state.auth.uid='captain';state.overviewRead=uid=>uid==='captain'?new Promise(resolve=>{release=resolve}):Promise.resolve({groups:[{id:99,group_name:'Second account group'}],trips:[],errors:[]});
-  const {app,host}=mount(TravelHome);try{await flush();state.auth.uid='second';await flush();assert.ok(text(host).includes('Second account group'));release({groups:[{id:7,group_name:'Previous private group'}],trips:[],errors:[]});await flush();assert.ok(!text(host).includes('Previous private group'));assert.ok(text(host).includes('Second account group'))}finally{app.unmount();state.overviewRead=null;state.auth.uid='captain'}
+  let release;state.auth.uid='captain';state.overviewRead=uid=>uid==='captain'?new Promise(resolve=>{release=resolve}):Promise.resolve({groups:[{id:99,group_name:'Second account group'}],trips:[homeTrip('second-trip',99)],errors:[]});
+  const {app,host}=mount(TravelHome);try{await flush();state.auth.uid='second';await flush();assert.ok(text(host).includes('Second account group'));release({groups:[{id:7,group_name:'Previous private group'}],trips:[homeTrip('previous-trip',7)],errors:[]});await flush();assert.ok(!text(host).includes('Previous private group'));assert.ok(text(host).includes('Second account group'))}finally{app.unmount();state.overviewRead=null;state.auth.uid='captain'}
 })
 
 test('a member can only hide a trip card; hiding survives remount and the card can be shown again',async()=>{
   cardStorage.clear();state.homeTrips=[{id:'card-trip',owner_id:'peer',group_id:7,data:{...newTrip('swiss','2099-11-06','2099-11-08'),title:'Card journey'}}];let mounted=mount(TravelHome)
-  try{await flush();const menu=()=>find(mounted.host,n=>n.type==='button'&&n.props['aria-label']==='Card options: Card journey').props.onClick({stopPropagation(){}});menu();await flush();assert.ok(text(mounted.host).includes('Choose cover'));assert.ok(!text(mounted.host).includes('Delete trip'));click(mounted.host,'Hide from my list');await flush();assert.equal(all(mounted.host,n=>n.type==='h3'&&text(n)==='Card journey').length,0);assert.ok(text(mounted.host).includes('Undo'));assert.equal(state.homeTrips.length,1);assert.equal(state.homeTrips[0].group_id,7)
-    mounted.app.unmount();mounted=mount(TravelHome);await flush();assert.equal(all(mounted.host,n=>n.type==='h3'&&text(n)==='Card journey').length,0);click(mounted.host,'1 hidden card · View');await flush();click(mounted.host,'Show again');await flush();assert.equal(all(mounted.host,n=>n.type==='h3'&&text(n)==='Card journey').length,1)
+  try{await flush();const menu=()=>find(mounted.host,n=>n.type==='button'&&n.props['aria-label']==='Trip options: Card journey').props.onClick({stopPropagation(){}});menu();await flush();assert.ok(text(mounted.host).includes('Choose cover'));assert.ok(!text(mounted.host).includes('Delete trip'));click(mounted.host,'Hide from my list');await flush();assert.equal(tripTitles(mounted.host,'Card journey').length,0);assert.ok(text(mounted.host).includes('Undo'));assert.equal(state.homeTrips.length,1);assert.equal(state.homeTrips[0].group_id,7)
+    mounted.app.unmount();mounted=mount(TravelHome);await flush();assert.equal(tripTitles(mounted.host,'Card journey').length,0);click(mounted.host,'1 hidden trip · View');await flush();click(mounted.host,'Show again');await flush();assert.equal(tripTitles(mounted.host,'Card journey').length,1)
   }finally{mounted.app.unmount();cardStorage.clear();state.homeTrips=null}
 })
 
 test('the trip creator can permanently delete a trip from its card after confirming',async()=>{
   cardStorage.clear();state.deletedTrips=[];state.homeTrips=[{id:'own-trip',owner_id:state.auth.uid,group_id:null,data:{...newTrip('swiss','2099-11-06','2099-11-08'),title:'Own journey'}}];const mounted=mount(TravelHome)
-  try{await flush();find(mounted.host,n=>n.type==='button'&&n.props['aria-label']==='Card options: Own journey').props.onClick({stopPropagation(){}});await flush();assert.ok(!text(mounted.host).includes('Hide from my list'));click(mounted.host,'Delete trip');await flush();await flush()
-    assert.deepEqual(state.deletedTrips,['workspace:own-trip']);assert.equal(all(mounted.host,n=>n.type==='h3'&&text(n)==='Own journey').length,0);assert.ok(text(mounted.host).includes('Trip deleted: Own journey'))
+  try{await flush();find(mounted.host,n=>n.type==='button'&&n.props['aria-label']==='Trip options: Own journey').props.onClick({stopPropagation(){}});await flush();assert.ok(!text(mounted.host).includes('Hide from my list'));click(mounted.host,'Delete trip');await flush();await flush()
+    assert.deepEqual(state.deletedTrips,['workspace:own-trip']);assert.equal(tripTitles(mounted.host,'Own journey').length,0);assert.ok(text(mounted.host).includes('Trip deleted: Own journey'))
   }finally{mounted.app.unmount()}
 })
 
 test('choosing a cover persists only after apply and keeps both card links pointing to the trip',async()=>{
   cardStorage.clear();state.homeTrips=[{id:'cover-trip',owner_id:'captain',group_id:null,data:{...newTrip('swiss','2099-11-06','2099-11-08'),title:'Cover journey'}}];const {app,host}=mount(TravelHome)
-  try{await flush();find(host,n=>n.type==='button'&&n.props['aria-label']==='Card options: Cover journey').props.onClick({stopPropagation(){}});await flush();await click(host,'Choose cover');await flush();assert.ok(text(host).includes('Automatic cover'));assert.equal(cardStorage.size,0);const photo=find(host,n=>n.type==='button'&&Object.hasOwn(n.props,'aria-pressed')&&text(n)==='Cover journey');photo.props.onClick();await flush();click(host,'Use this cover');await flush();const saved=JSON.parse(cardStorage.get('cems:trip-cards:v1:captain'));assert.equal(saved['workspace:cover-trip'].cover.title,'Cover journey');assert.ok(all(host,n=>n.type==='a'&&n.props.href==='/travel/cover-trip').length>=2);assert.equal(state.homeTrips[0].data.title,'Cover journey')
+  try{await flush();find(host,n=>n.type==='button'&&n.props['aria-label']==='Trip options: Cover journey').props.onClick({stopPropagation(){}});await flush();await click(host,'Choose cover');await flush();assert.ok(text(host).includes('Automatic cover'));assert.equal(cardStorage.size,0);const photo=find(host,n=>n.type==='button'&&Object.hasOwn(n.props,'aria-pressed')&&text(n)==='Cover journey');photo.props.onClick();await flush();click(host,'Use this cover');await flush();const saved=JSON.parse(cardStorage.get('cems:trip-cards:v1:captain'));assert.equal(saved['workspace:cover-trip'].cover.title,'Cover journey');const cardLinks=all(find(host,n=>n.type==='article'),n=>n.type==='a');assert.ok(cardLinks.length>=1);assert.ok(cardLinks.every(n=>n.props.href==='/travel/cover-trip'));assert.equal(state.homeTrips[0].data.title,'Cover journey')
   }finally{app.unmount();cardStorage.clear();state.homeTrips=null}
 })
 

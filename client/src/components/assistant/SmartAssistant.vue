@@ -1,23 +1,30 @@
 <template>
-  <button v-if="!embedded && authStore.isAuthed && !visible && !tripId" class="assistant-fab" type="button" @click="visible = true" :aria-label="t('打开旅行助手')">
-    <TravelIcon name="compass" :size="25" /><span>{{ t("旅行助手") }}</span>
-  </button>
-  <component :is="embedded ? 'section' : 'el-drawer'" v-model="visible" :class="{'assistant-embedded':embedded}" direction="rtl" size="min(440px, 100vw)" :modal="false" :modal-penetrable="true" :lock-scroll="false" :trap-focus="false" aria-modal="false" append-to-body class="cems-assistant" @opened="scroll" @closed="focusLauncher">
-    <template #header><div class="assistant-title"><TravelIcon name="compass" :size="26" /><div><strong>{{ t("旅行助手") }}</strong><span>CEMS TRAVEL · YOUR COPILOT</span></div></div></template>
+  <component :is="embedded ? 'section' : 'el-drawer'" v-model="visible" :class="['cems-assistant', { 'assistant-embedded': embedded, 'is-sheet': phone }]" :direction="phone ? 'btt' : 'rtl'" :size="phone ? '92%' : 'min(420px, 100vw)'" :with-header="!embedded" :show-close="false" :modal="phone" :modal-penetrable="!phone" :lock-scroll="phone" :trap-focus="phone" :aria-modal="phone ? 'true' : 'false'" append-to-body @opened="scroll" @closed="onClosed">
+    <template #header>
+      <div class="sense-head" @pointerdown="dragStart" @pointermove="dragMove" @pointerup="dragEnd" @pointercancel="dragEnd">
+        <span v-if="phone" class="sense-grabber" aria-hidden="true"></span>
+        <div class="sense-title"><span class="sense-orb" aria-hidden="true"><TravelIcon name="sparkles" :size="18" /></span><strong>{{ t('问问 Sense', 'Ask Sense') }}</strong></div>
+        <div class="sense-actions">
+          <button type="button" class="sense-round" :disabled="busy || signingIn || !messages.length" :aria-label="t('新对话', 'New chat')" :title="t('新对话', 'New chat')" @click="newChat"><TravelIcon name="plus" :size="18" /></button>
+          <button type="button" class="sense-round" :aria-label="t('关闭', 'Close')" @click="visible = false"><TravelIcon name="close" :size="18" /></button>
+        </div>
+      </div>
+    </template>
     <div class="assistant-body">
-      <div class="assistant-toolbar"><span><i aria-hidden="true"></i>{{ t("CEMS Travel 专属助手") }}</span><button type="button" :disabled="busy || signingIn" @click="newChat">{{ t("新对话") }}</button></div>
-      <div class="assistant-context"><TravelIcon name="pin" :size="16" /><span>{{ currentDestination || t('直接聊聊你的下一趟旅行') }}</span></div>
+      <p class="sense-looking"><TravelIcon name="map" :size="14" />{{ t('正在看：', 'Looking at:') }} <strong>{{ lookingAt }}</strong></p>
       <section v-if="!tripId && !proposalId && Object.keys(planningSession.draft).length" class="planning-brief" :aria-label="t('已收集的旅行条件')"><strong>{{ t("正在一起设计") }}{{ currentDestination || t('你的旅行') }}</strong><p>{{ planningSession.draft.startDate || t('出发日期待定') }} — {{ planningSession.draft.endDate || t('结束日期待定') }} · {{ planningSession.draft.travelerCount ? planningSession.draft.travelerCount + t(' 人') : t('人数待定') }}</p><small>{{ t("直接在下面告诉我，其余条件可以边聊边补。") }}</small></section>
       <div ref="chatList" class="assistant-messages" aria-live="polite" aria-relevant="additions">
-        <div v-if="!messages.length" class="assistant-welcome">
-          <span class="assistant-eyebrow">A LITTLE HELP, ALONG THE WAY</span>
-          <h2>{{ t("把想法，变成") }}<br />{{ t("下一步安排。") }}</h2>
-          <p v-if="embedded">{{ t('告诉我你的预算、偏好或想去的地方。明确回答的规划条件会保存到右侧表单；正式行程由你确认后应用。') }}</p><p v-else-if="tripId">{{ t("告诉我想怎么改，我会结合这趟旅行直接生成每日安排。你确认后，再保存为正式行程。") }}</p>
-          <p v-else>{{ t("告诉我去哪儿和哪几天，我会把草案排到网页日程里。") }}</p>
-          <button v-for="sample in samples" :key="sample" type="button" :disabled="waitingForSemester" @click="ask(sample)"><span>{{ sample }}</span><TravelIcon name="arrow" :size="16" /></button>
+        <div v-if="!messages.length" class="sense-welcome">
+          <h2 class="sense-heading">{{ heading }}</h2>
+          <button v-for="item in suggestions" :key="item.text[1]" type="button" class="sense-suggestion" :disabled="waitingForSemester || busy" @click="ask(t(item.text[0], item.text[1]), item.readOnly)"><span class="sense-suggestion-icon"><TravelIcon :name="item.icon" :size="18" /></span><span>{{ t(item.text[0], item.text[1]) }}</span><TravelIcon name="chevron" :size="16" /></button>
+          <p v-if="scope === 'trip'" class="sense-privacy"><TravelIcon name="lock" :size="16" />{{ embedded ? t('你确认的条件会存进规划表单；正式行程要你保存后才会改动。', 'Details you confirm go into the planning form. The itinerary only changes after you save.') : t('草案要你保存后才会改动行程。', 'Drafts only change the trip after you save.') }}</p>
+          <template v-else>
+            <p class="sources-title">{{ t('我能查', 'What I can check') }}</p>
+            <ul class="sources"><li v-for="source in senseSources" :key="source[1]">{{ t(source[0], source[1]) }}</li></ul>
+          </template>
         </div>
         <article v-for="(message, index) in messages" :key="index" :class="['assistant-message', message.role]">
-          <small>{{ message.role === 'user' ? t('你') : t('旅行助手') }}</small>
+          <small>{{ message.role === 'user' ? t('你') : 'Sense' }}</small>
           <div v-if="message.role === 'assistant'" class="md-body" v-html="renderMarkdown(message.content)"></div>
           <p v-else>{{ message.content }}</p>
           <RouterLink v-if="message.draftTripId" :to="{path:'/travel/'+message.draftTripId,query:{tab:'plan'}}">{{ t('打开日程草案','Open schedule draft') }}</RouterLink>
@@ -32,7 +39,7 @@
             <span v-else class="review-status">{{ ({saving:t('正在保存…'), applied:t('已保存'), dismissed:t('未应用'), error:t('未确认保存，请重新读取核对')} as Record<string,string>)[review.state] }}</span>
           </section>
         </article>
-        <div v-if="busy" class="assistant-thinking" role="status"><span class="thinking-dot"></span>{{ stopping ? t('已停止，正在结束当前请求…') : operation || t('正在整理你的问题…') }}<button v-if="!stopping" type="button" @click="stop">{{ t("停止") }}</button></div>
+        <div v-if="busy" class="assistant-thinking" role="status"><span class="thinking-dot"></span><span class="thinking-text">{{ stopping ? t('已停止，正在结束当前请求…') : operation || t('正在整理你的问题…') }}<template v-if="!stopping"> · {{ elapsed }} s</template></span><button v-if="!stopping" type="button" class="stop" @click="stop"><span aria-hidden="true">■</span>{{ t("停止", "Stop") }}</button></div>
       </div>
       <p v-if="notice" class="assistant-notice" role="status">{{ t(notice) }}</p>
       <form v-if="pendingSignIn && localReconnect" class="assistant-reconnect" @submit.prevent="reconnect">
@@ -44,10 +51,12 @@
         <p v-if="reconnectError" role="alert">{{ reconnectError }}</p>
       </form>
       <RouterLink v-else-if="pendingSignIn" class="assistant-sign-in" :to="{path:'/auth',query:{redirect:route.fullPath}}" target="_blank" rel="noopener">{{ t('重新登录','Sign in again') }}</RouterLink>
-      <form v-if="!pendingSignIn || !localReconnect" class="assistant-input" @submit.prevent="send">
-        <label class="sr-only" for="assistant-message">{{ t("向旅行助手提问") }}</label>
-        <textarea id="assistant-message" v-model="input" rows="2" maxlength="4000" :disabled="busy || !configured" :readonly="voiceActive" :placeholder="embedded?t('例如：公共交通优先，预算节省一些，想看火山'):t('例如：11月1日出发，3日回来，两个人，想轻松看湖')" @keydown.enter.exact="sendOnEnter"></textarea>
-        <div><VoiceButton :disabled="busy||!configured||!visible" :show-error="false" @active="voiceActive=$event" @start="voiceStart" @result="voiceResult" @end="listening = false" @error="voiceError" /><small>{{ listening ? t('正在聆听…') : waitingForSemester ? t('正在读取学期资料…','Loading your semester…') : embedded ? t('规划条件同步保存 · 正式行程需确认') : proposalId ? t('修改前先展示，应用后再保存') : t('说出想法，确认后保存正式行程') }}</small><button type="submit" :disabled="busy || !input.trim() || !configured || voiceActive || waitingForSemester" :aria-label="t('发送消息')"><TravelIcon name="arrow" :size="19" /></button></div>
+      <form v-if="!pendingSignIn || !localReconnect" class="sense-composer" @submit.prevent="send">
+        <label class="sr-only" for="assistant-message">{{ t('问问 Sense', 'Ask Sense') }}</label>
+        <textarea id="assistant-message" v-model="input" rows="1" maxlength="4000" :disabled="!configured" :readonly="voiceActive" :placeholder="busy ? t('Sense 正在处理…你可以先输入', 'Sense is working… you can still type') : scope === 'trip' ? t('问问这趟旅行…', 'Ask about this trip…') : t('问问旅行或某个地方…', 'Ask about a trip or a place…')" @keydown.enter.exact="sendOnEnter"></textarea>
+        <VoiceButton compact :disabled="busy||!configured||!visible" :show-error="false" @active="voiceActive=$event" @start="voiceStart" @result="voiceResult" @end="listening = false" @error="voiceError" />
+        <button type="submit" class="sense-send" :disabled="busy || !input.trim() || !configured || voiceActive || waitingForSemester" :aria-label="t('发送消息', 'Send')"><TravelIcon name="arrow" :size="18" /></button>
+        <small v-if="listening || waitingForSemester" class="composer-hint">{{ listening ? t('正在聆听…') : t('正在读取学期资料…','Loading your semester…') }}</small>
       </form>
     </div>
   </component>
@@ -67,6 +76,8 @@ import { cancelActiveVoiceInput } from '@/composables/useVoiceInput'
 import { useAuthStore } from '@/stores/auth'
 import { useGroupStore } from '@/stores/group'
 import { useAgentStore } from '@/stores/agent'
+import { askSenseRequest, focusAskSense } from '@/composables/askSense'
+import { scopeLabels, scopeSuggestions, senseScope, senseSources } from './askSenseCopy'
 import { chatWithAssistantStream, isAgentConfigured } from '@/utils/agentApi'
 import { renderAssistantMarkdown as renderMarkdown } from '@/utils/markdown'
 import { requiresAssistantSignIn, runAssistantLoop } from '@/utils/assistantLoop'
@@ -87,7 +98,7 @@ import { localTest } from '@/utils/localTest'
 import type { PlanItem, TripRecord } from '../../../../server/shared/travel'
 
 interface PlanCard { uid:string; tripId:string; version:number; items:PlanItem[]; dates:string[]; reason:string; state:'pending'|'saving'|'applied'|'dismissed'; error?:string }
-interface Message { role:'user'|'assistant'; content:string; reviews?:ChangeReview[]; log?:{ text:string; ok:boolean }[]; plan?:PlanCard; draftTripId?:string }
+interface Message { ephemeralQuote?:boolean; role:'user'|'assistant'; content:string; reviews?:ChangeReview[]; log?:{ text:string; ok:boolean }[]; plan?:PlanCard; draftTripId?:string }
 const props=withDefaults(defineProps<{embedded?:boolean}>(),{embedded:false})
 const authStore = useAuthStore(), groups = useGroupStore(), agent = useAgentStore()
 const route = useRoute(), router = useRouter()
@@ -113,7 +124,52 @@ const currentDestination = computed(() => {
   const page = tripId.value ? assistantWorkspace(tripId.value, authStore.uid) : undefined
   return page ? (page.draft.destination==='custom'?page.draft.customDestination?.city||t('欧洲自选城市','European city'):t(destinationInfo[page.draft.destination].name)) : groups.proposals.find(item => item.id === proposalId.value)?.destination || planningSession.value.draft.customDestination?.city || findDestination(planningSession.value.draft.destination || pageDestination.value)?.name || ''
 })
-const samples = computed(() => route.path==='/semester'?[t('结合我的学期预算和心愿，推荐下一次出行','Recommend my next trip using my semester budget and wishlist'),t('帮我看看心愿城市适合哪些月份','Which months suit my wish cities?'),t('帮我把一次旅行做成网页日程','Turn a trip into a schedule on the website')]:proposalId.value || tripId.value ? [t('帮我结合现有条件设计每日安排'), t('我想把节奏改得轻松一点'), t('带我查看正式行程')] : [t('直接帮我规划一趟')+(currentDestination.value||t('旅行')), t('我还没定日期，先聊聊怎么玩')])
+/* ---------- Ask Sense sheet (Figma 10 · A1–A4) ---------- */
+const phoneQuery = typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)') : null
+const phone = ref(!props.embedded && !!phoneQuery?.matches)
+function onPhoneChange() { phone.value = !props.embedded && !!phoneQuery?.matches }
+onMounted(() => phoneQuery?.addEventListener('change', onPhoneChange))
+onUnmounted(() => phoneQuery?.removeEventListener('change', onPhoneChange))
+const scope = computed(() => senseScope(route.path))
+const lookingAt = computed(() => currentDestination.value || (scope.value === 'group' ? groups.myGroups.find(g => Number(g.id) === Number(route.params.id))?.group_name : '') || t(scopeLabels[scope.value][0], scopeLabels[scope.value][1]))
+const suggestions = computed(() => scopeSuggestions[scope.value])
+/** Inside a trip (Figma 10 · A5) Sense asks what should change; elsewhere it greets you (A1). */
+const heading = computed(() => scope.value === 'trip'
+  ? (currentDestination.value ? t(`${currentDestination.value}要怎么调整？`, `What should change in ${currentDestination.value}?`) : t('这趟旅行要怎么调整？', 'What should change in this trip?'))
+  : firstName.value ? t(`${firstName.value}，想规划点什么？`, `Hi ${firstName.value}. What should we plan?`) : t('想规划点什么？', 'What should we plan?'))
+const firstName = computed(() => (authStore.nickname || '').trim().split(/\s+/)[0] || '')
+/** Seconds since the current run started, for the status line next to Stop. */
+const elapsed = ref(0)
+let elapsedTimer: ReturnType<typeof setInterval> | undefined
+watch(busy, running => {
+  clearInterval(elapsedTimer)
+  elapsed.value = 0
+  if (running) { const started = Date.now(); elapsedTimer = setInterval(() => { elapsed.value = Math.round((Date.now() - started) / 1000) }, 1000) }
+})
+onUnmounted(() => clearInterval(elapsedTimer))
+/** Drag the sheet down by its header to close it (phones only). */
+let dragFrom = 0, dragBy = 0, sheet: HTMLElement | null = null
+function dragStart(event: PointerEvent) {
+  if (!phone.value || (event.target as HTMLElement).closest('button')) return
+  sheet = (event.currentTarget as HTMLElement).closest('.el-drawer')
+  if (!sheet) return
+  dragFrom = event.clientY; dragBy = 0
+  sheet.style.transition = 'none'
+  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+}
+function dragMove(event: PointerEvent) {
+  if (!sheet) return
+  dragBy = Math.max(0, event.clientY - dragFrom)
+  sheet.style.transform = `translateY(${dragBy}px)`
+}
+function dragEnd() {
+  if (!sheet) return
+  sheet.style.transition = ''
+  if (dragBy > 90) visible.value = false
+  else sheet.style.transform = ''
+  if (dragBy <= 90) sheet = null
+}
+function onClosed() { if (sheet) { sheet.style.transform = ''; sheet = null } focusAskSense() }
 function context(): PageContext {const semester=route.path==='/semester'?assistantSemester(authStore.uid):undefined; return {...(semester?{semesterId:semester.id,wishId:semester.wishId}:{}), route:route.path + ([...tripTabs, ...workspaceTabs].some(tab => tab === route.query.tab) ? '?tab=' + String(route.query.tab) : ''), proposalId:proposalId.value, tripId:tripId.value, ...(!tripId.value && positiveId(Number(route.params.id)) ? { groupId:Number(route.params.id) } : {}), proposalDestination:currentDestination.value, destinationId:pageDestination.value, planningDraft:parsePlanningDraft(planningSession.value.draft), currentDate:new Date().toLocaleDateString('en-CA') } }
 function persistPlanning() { try { localStorage.setItem(planningStorageKey(authStore.uid,assistantContextKey(context())),JSON.stringify(planningSession.value)) } catch { /* Local preferences are optional. */ } }
 function loadPlanning() {
@@ -125,7 +181,7 @@ function loadPlanning() {
 }
 function historyKey() { return 'cems-pi-assistant-v2:' + authStore.uid + ':' + assistantContextKey(context()) }
 function persist() {
-  try { localStorage.setItem(historyKey(), JSON.stringify(messages.value.slice(-30).map(({ role, content, draftTripId }) => ({ role, content, draftTripId })))) } catch { /* Storage is optional. */ }
+  try { localStorage.setItem(historyKey(), JSON.stringify(messages.value.filter(message=>!message.ephemeralQuote).slice(-30).map(({ role, content, draftTripId }) => ({ role, content, draftTripId })))) } catch { /* Storage is optional. */ }
 }
 function loadHistory() {
   try {
@@ -136,6 +192,8 @@ function loadHistory() {
   } catch { messages.value = [] }
 }
 function clearReconnect() { pendingSignIn.value=null;testPassword.value='';reconnectError.value='' }
+/** The trip page's own header carries the New chat button for the embedded copy. */
+defineExpose({ newChat })
 function newChat() { if (busy.value || signingIn.value) return; cancelActiveVoiceInput();clearReconnect();messages.value = []; notice.value = ''; planningSession.value=freshPlanningSession(pageDestination.value);persistPlanning();persist() }
 async function reconnect() {
   const request=pendingSignIn.value
@@ -163,11 +221,12 @@ function stop() {
   controller?.abort(); operation.value = ''
   notice.value = saving ? t('已停止后续操作。已经开始的保存请求仍可能完成，请核对保存状态。') : t('已停止后续操作。尚未应用的修改没有保存。')
 }
-function focusLauncher() { document.querySelector<HTMLButtonElement>('.assistant-fab')?.focus() }
+
 async function execute(call: ToolCall, captured: PageContext, signal: AbortSignal, uid: string, message: Message): Promise<unknown> {
   check(signal,captured,uid); validateTool(call)
   const started = performance.now()
-  const names = {query_knowledge:t('查阅 CEMS 知识库','Checking the CEMS knowledge base'),research_trip_plan:t('研究景点、交通、费用与住宿区域','Researching sights, transport, costs and stay areas'), get_current_trip:t('读取当前旅行'), get_itinerary:t('读取正式行程'), get_my_groups:t('读取你的群组'), get_my_schedule:t('读取你的排期'), show_trip_section:t('切换旅行页面'), search_peer_routes:t('检索可阅读的同学路线','Finding authorized peer routes'), search_library:t('检索平台资料库'), get_my_trips:t('读取我的旅行'), search_day_tours:t('一日游与天气研究','Researching day tours and weather'), search_travel_info:t('搜索交通与旅行资料', 'Searching transport and travel sources'), get_planning_options:t('挑选适合你的真实地点') }
+  const names = {search_partner:call.args.kind==='booking'?t('查询 Booking.com 住宿','Searching Booking.com stays'):t('查询 Trainline 列车','Searching Trainline services'),query_knowledge:t('查阅 CEMS 知识库','Checking the CEMS knowledge base'),research_trip_plan:t('研究景点、交通、费用与住宿区域','Researching sights, transport, costs and stay areas'), get_current_trip:t('读取当前旅行'), get_itinerary:t('读取正式行程'), get_my_groups:t('读取你的群组'), get_my_schedule:t('读取你的排期'), show_trip_section:t('切换旅行页面'), search_peer_routes:t('检索可阅读的同学路线','Finding authorized peer routes'), search_library:t('检索平台资料库'), get_my_trips:t('读取我的旅行'), search_day_tours:t('一日游与天气研究','Researching day tours and weather'), search_dida:t('查询 Dida 航班或酒店','Searching Dida flights or hotels'), search_travel_info:t('搜索交通与旅行资料', 'Searching transport and travel sources'), get_planning_options:t('挑选适合你的真实地点') }
+  if (call.tool === 'search_partner') message.ephemeralQuote=true
   operation.value = names[call.tool]
   try {
     let result: unknown
@@ -379,7 +438,8 @@ watch(() => assistantContextKey(context()), () => {
   notice.value = ''
   loadPlanning();loadHistory()
 })
-watch(() => agent.assistantOpen, value => { if (value) { visible.value = true; agent.assistantOpen = false } })
+/** The tab bar's Ask Sense button opens the drawer; the embedded copy is always open and ignores it. */
+watch(askSenseRequest, () => { if (!props.embedded) visible.value = true })
 function onSemesterResearch(event:Event) {
   if(route.path!=='/semester')return
   const detail=record((event as CustomEvent).detail),semester=assistantSemester(authStore.uid)
@@ -408,39 +468,45 @@ onUnmounted(() => controller?.abort())
 <style scoped>
 .assistant-reconnect{padding:14px 0;border-top:1px solid var(--tt-border);font-size:13px;display:grid;gap:8px}
 .assistant-reconnect>div{display:flex;gap:8px}
-.assistant-reconnect input{min-width:0;flex:1;padding:9px;border:1px solid var(--tt-border);border-radius:6px;background:var(--tt-surface);color:var(--tt-text-primary)}
+.assistant-reconnect input{min-width:0;flex:1;padding:9px;border:1px solid var(--tt-border);border-radius:6px;background:var(--tt-surface);color:var(--tt-text)}
 .assistant-reconnect button,.assistant-sign-in{background:var(--tt-primary);color:var(--tt-on-primary);padding:9px 12px;border:0;border-radius:6px;font:inherit;cursor:pointer}
 .assistant-reconnect button:disabled{opacity:.55;cursor:default}
-.assistant-reconnect p{margin:0;color:var(--tt-danger,#a22)}
-.assistant-embedded{height:100%;min-height:0;display:block;background:#fffdf8}.assistant-embedded .assistant-body{padding:18px;box-sizing:border-box}.assistant-embedded .assistant-welcome h2{font-size:25px}.assistant-embedded .assistant-messages{padding-top:18px}
+.assistant-reconnect p{margin:0;color:var(--tt-danger)}
+.assistant-embedded{height:100%;min-height:0;display:block;background:var(--tt-bg)}.assistant-embedded .assistant-body{padding:8px 16px 12px;box-sizing:border-box}
 
 .planning-brief{padding:13px 0 0;font-size:12px}.planning-brief strong{font-weight:600}.planning-brief p{margin:7px 0;color:var(--tt-text-secondary);font-size:11px}.planning-brief small{font-size:10px;color:var(--tt-text-secondary)}.planning-days{padding:4px 14px;max-height:390px;overflow:auto}.planning-days section{padding:12px 0;border-bottom:1px solid var(--tt-border)}.planning-days section>strong{font:600 12px 'DM Sans',sans-serif}.planning-days ul{list-style:none;padding:0;margin:9px 0 0}.planning-days li{display:flex;gap:12px;align-items:baseline;margin:9px 0;font-size:12px}.planning-days time{font:500 11px 'DM Sans',sans-serif;color:var(--tt-text-secondary);flex-shrink:0}.planning-days li small{display:block;color:var(--tt-text-secondary);font-size:10px}.planning-basis{font-size:11px;padding:12px 14px;color:var(--tt-text-secondary)}.planning-basis summary{cursor:pointer}.planning-basis p{white-space:pre-wrap;margin-top:10px}
-.assistant-fab{position:fixed;right:28px;bottom:28px;z-index:1200;display:flex;align-items:center;gap:9px;border:1px solid #c79235;background:#16284b;color:#fff;padding:14px 19px;border-radius:30px;box-shadow:0 8px 28px #16284b26;font:600 13px 'DM Sans','Noto Sans SC',sans-serif;cursor:pointer}
-.assistant-fab:hover{background:#233c66;transform:translateY(-2px)}
-.assistant-title{display:flex;gap:11px;align-items:center;color:var(--tt-ink,#16284b)}.assistant-title strong{display:block;font-size:18px}.assistant-title span{display:block;margin-top:5px;font:10px 'DM Sans',sans-serif;letter-spacing:1.3px;color:#867857}
-.assistant-body{height:100%;display:flex;flex-direction:column;min-height:0;font-family:'DM Sans','Noto Sans SC',sans-serif;color:var(--tt-ink,#16284b)}
-.assistant-toolbar{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--tt-text-secondary,#6f777f);padding:0 0 14px}.assistant-toolbar>span{display:flex;align-items:center;gap:7px}.assistant-toolbar i{width:6px;height:6px;border-radius:50%;background:#658275}.assistant-toolbar button{border:0;background:transparent;color:var(--tt-ink,#16284b);padding:7px;cursor:pointer}
-.assistant-context{display:flex;gap:7px;align-items:center;padding:10px 12px;background:var(--tt-primary-soft,#f0ede5);font-size:12px;border-left:2px solid #c79235}
+.assistant-title{display:flex;gap:11px;align-items:center;color:var(--tt-ink)}.assistant-title strong{display:block;font-size:18px}.assistant-title span{display:block;margin-top:5px;font:10px 'DM Sans',sans-serif;letter-spacing:1.3px;color:var(--tt-text-muted)}
+.assistant-body{height:100%;display:flex;flex-direction:column;gap:var(--tt-space-md);min-height:0;font-family:'DM Sans','Noto Sans SC',sans-serif;color:var(--tt-ink)}
 .assistant-messages{flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:26px 0 12px}
-.assistant-eyebrow{font-size:9px;letter-spacing:1.4px;color:#947747}.assistant-welcome h2{font-size:28px;line-height:1.5;letter-spacing:-.8px;font-weight:500;margin:16px 0}.assistant-welcome p{font-size:13px;line-height:1.9;color:var(--tt-text-secondary,#6f777f);margin:0 0 24px}
-.assistant-welcome>button{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;background:none;border:0;border-top:1px solid var(--tt-border,#e3dfd4);font:inherit;font-size:12px;color:inherit;cursor:pointer}.assistant-welcome>button:hover{color:#9a6f28}
-.assistant-message{margin:0 0 23px;font-size:13px;line-height:1.85;overflow-wrap:anywhere}.assistant-message>small{display:block;color:#82765e;font-size:10px;margin-bottom:8px}.assistant-message.user{margin-left:28px;padding:12px 15px;background:var(--tt-primary-soft,#ecebe6);border-radius:12px 12px 0 12px}.assistant-message p{white-space:pre-wrap;margin:0}.assistant-message :deep(.md-body p){margin:0 0 10px}.assistant-message :deep(.md-body ul),.assistant-message :deep(.md-body ol){padding-left:20px}.assistant-message :deep(table){display:block;overflow-x:auto}
-.assistant-log{list-style:none;padding:0;margin:12px 0 0;font-size:11px;color:#6b7d6e}.assistant-log li{display:flex;align-items:center;gap:6px}
-.assistant-review{margin:15px 0 0;border:1px solid var(--tt-border,#e3dfd4);border-radius:10px;overflow:hidden;background:var(--tt-surface,#fff)}.assistant-review-head{display:flex;gap:8px;align-items:center;padding:12px 14px;background:var(--tt-primary-soft,#f5f1e7);font-size:12px}
-.assistant-review dl{padding:0 14px;margin:0;max-height:min(420px,55vh);overflow:auto}.assistant-review dl>div{padding:12px 0;border-bottom:1px solid var(--tt-border,#eee)}.assistant-review dt{font-size:11px;color:#7c7568}.assistant-review dd{margin:4px 0;white-space:pre-wrap;font-size:12px}.before{color:#8a8a83;text-decoration:line-through}.after{color:#3f6552}.review-buttons{display:flex;gap:8px;justify-content:flex-end;padding:12px}.review-buttons button{padding:8px 13px;border:1px solid #ded9cd;background:transparent;border-radius:5px;color:inherit;font:inherit;font-size:11px;cursor:pointer}.review-buttons .primary{background:#16284b;border-color:#16284b;color:#fff}.review-status{display:block;padding:12px 14px;font-size:11px}.review-error,.review-note{padding:8px 14px;font-size:11px!important;color:#9b533d}
-.assistant-thinking{display:flex;gap:8px;align-items:center;font-size:12px;color:#817457;padding:8px 0}.assistant-thinking button{margin-left:auto;border:0;background:none;color:#16284b;cursor:pointer}.thinking-dot{width:6px;height:6px;border-radius:50%;background:#c79235;animation:assistant-pulse 1.5s ease infinite}
-.assistant-notice{font-size:11px;line-height:1.6;padding:10px;background:var(--tt-primary-soft,#f0ede5);margin:0 0 8px}
-.assistant-input{flex-shrink:0;border:1px solid var(--tt-border,#d6d1c6);border-radius:10px;padding:10px 12px;background:var(--tt-surface,#fff)}.assistant-input textarea{resize:none;width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.7;outline:none}.assistant-input>div{display:flex;align-items:center;gap:7px}.assistant-input small{font-size:10px;color:#8a8478;flex:1}.assistant-input button[type=submit]{display:grid;place-items:center;background:#16284b;color:#fff;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer}.assistant-input button:disabled,.review-buttons button:disabled{opacity:.45;cursor:default}
-button:focus-visible{outline:2px solid #c79235;outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.assistant-message{margin:0 0 23px;font-size:13px;line-height:1.85;overflow-wrap:anywhere}.assistant-message>small{display:block;color:var(--tt-text-muted);font-size:10px;margin-bottom:8px}.assistant-message.user{margin-left:28px;padding:12px 15px;background:var(--tt-primary-soft);border-radius:12px 12px 0 12px}.assistant-message p{white-space:pre-wrap;margin:0}.assistant-message :deep(.md-body p){margin:0 0 10px}.assistant-message :deep(.md-body ul),.assistant-message :deep(.md-body ol){padding-left:20px}.assistant-message :deep(table){display:block;overflow-x:auto}
+.assistant-log{list-style:none;padding:0;margin:12px 0 0;font-size:11px;color:var(--tt-text-secondary)}.assistant-log li{display:flex;align-items:center;gap:6px}
+.assistant-review{margin:15px 0 0;border:1px solid var(--tt-border);border-radius:10px;overflow:hidden;background:var(--tt-surface)}.assistant-review-head{display:flex;gap:8px;align-items:center;padding:12px 14px;background:var(--tt-primary-soft);font-size:12px}
+.assistant-review dl{padding:0 14px;margin:0;max-height:min(420px,55vh);overflow:auto}.assistant-review dl>div{padding:12px 0;border-bottom:1px solid var(--tt-border)}.assistant-review dt{font-size:11px;color:var(--tt-text-muted)}.assistant-review dd{margin:4px 0;white-space:pre-wrap;font-size:12px}.before{color:var(--tt-text-muted);text-decoration:line-through}.after{color:var(--tt-success)}.review-buttons{display:flex;gap:8px;justify-content:flex-end;padding:12px}.review-buttons button{padding:8px 13px;border:1px solid var(--tt-border-strong);background:transparent;border-radius:5px;color:inherit;font:inherit;font-size:11px;cursor:pointer}.review-buttons .primary{background:var(--tt-primary);border-color:var(--tt-primary);color:var(--tt-on-primary)}.review-status{display:block;padding:12px 14px;font-size:11px}.review-error,.review-note{padding:8px 14px;font-size:11px!important;color:var(--tt-danger)}
+.assistant-thinking{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--tt-text-muted);padding:8px 0}.assistant-thinking button{margin-left:auto;border:0;background:none;color:var(--tt-ink);cursor:pointer}.thinking-dot{width:6px;height:6px;border-radius:50%;background:var(--tt-accent);animation:assistant-pulse 1.5s ease infinite}
+.assistant-notice{font-size:11px;line-height:1.6;padding:10px;background:var(--tt-primary-soft);margin:0 0 8px}
+.sources-title{margin:var(--tt-space-lg) 0 var(--tt-space-sm);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tt-text-muted)}
+.sources{display:flex;flex-wrap:wrap;gap:var(--tt-space-sm);margin:0;padding:0;list-style:none}
+.sources li{padding:6px 12px;border-radius:var(--tt-radius-full);background:var(--tt-surface-soft);font-size:13px;color:var(--tt-text-secondary)}
+.thinking-text{flex:1;min-width:0}
+.assistant-thinking .stop{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--tt-space-base);border:1px solid var(--tt-border-strong);border-radius:var(--tt-radius-full);background:var(--tt-surface);color:var(--tt-ink);font:inherit;font-size:14px;font-weight:600}
+.assistant-thinking .stop span{font-size:10px}
+.composer-hint{flex-basis:100%;padding:0 0 4px;font-size:11px;color:var(--tt-text-muted)}
+.cems-assistant .assistant-messages{padding-top:var(--tt-space-sm)}
+.cems-assistant .assistant-message.user{margin-left:48px;padding:10px 14px;border-radius:var(--tt-radius-lg) var(--tt-radius-lg) var(--tt-radius-sm) var(--tt-radius-lg);background:var(--tt-ink);color:var(--tt-bg);font-size:15px;line-height:22px}
+.cems-assistant .assistant-message.user>small{display:none}
+.cems-assistant .assistant-message.assistant{font-size:15px;line-height:24px}
+button:focus-visible{outline:2px solid var(--tt-primary);outline-offset:3px}
 @keyframes assistant-pulse{50%{opacity:.35}}
-@media(max-width:600px){.assistant-fab{right:16px;bottom:86px;padding:12px}.assistant-fab span{display:none}.assistant-welcome h2{font-size:26px}}
-@media(prefers-reduced-motion:reduce){.thinking-dot{animation:none}.assistant-fab:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.thinking-dot{animation:none}}
 </style>
 <style>
-.cems-assistant.el-drawer{background:var(--tt-bg,#faf8f1);box-shadow:-8px 0 40px #16284b1a}.cems-assistant .el-drawer__header{margin-bottom:0;padding:24px 22px 18px}.cems-assistant .el-drawer__body{padding:0 22px 20px;overflow:hidden}
-.agent-execution-edge{position:fixed;inset:0;z-index:4000;pointer-events:none;border-radius:12px;padding:5px;background:conic-gradient(from var(--agent-edge-angle,0deg),#f59b69,#e7cc61,#8bc89a,#5daae3,#ad8fd1,#ed8cb2,#f59b69);mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:agent-edge-turn 4s linear infinite;filter:drop-shadow(0 0 5px #8aa4ef)}
+.cems-assistant.el-drawer{background:var(--tt-bg);box-shadow:-8px 0 40px color-mix(in srgb, var(--tt-ink) 10%, transparent)}.cems-assistant .el-drawer__header{margin-bottom:0;padding:24px 22px 18px}.cems-assistant .el-drawer__body{padding:0 22px 20px;overflow:hidden}
+.cems-assistant.is-sheet.el-drawer{border-radius:var(--tt-radius-xl) var(--tt-radius-xl) 0 0;box-shadow:var(--tt-shadow-xl);transition:transform var(--tt-transition-slow)}
+.cems-assistant.is-sheet .el-drawer__header{padding:26px 16px 12px}
+.cems-assistant.is-sheet .el-drawer__body{padding:0 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.agent-execution-edge{position:fixed;inset:0;z-index:4000;pointer-events:none;border-radius:12px;padding:5px;background:conic-gradient(from var(--agent-edge-angle,0deg),var(--tt-primary),var(--tt-accent),var(--tt-info),var(--tt-primary));mask:linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0);-webkit-mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:agent-edge-turn 4s linear infinite;filter:drop-shadow(0 0 5px var(--tt-primary))}
 @property --agent-edge-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes agent-edge-turn{to{--agent-edge-angle:360deg}}
-.agent-execution-status{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:4001;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);width:max-content;padding:10px 12px 10px 16px;border:1px solid #e1dcd2;border-radius:30px;background:#faf8f1;color:#16284b;box-shadow:0 4px 24px #16284b22;font:12px 'DM Sans','Noto Sans SC',sans-serif}.execution-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#e7a06e,#929ddd)}.agent-execution-status button{background:#16284b;color:#fff;border:0;border-radius:20px;padding:6px 12px;cursor:pointer;font:inherit}.agent-execution-status button:focus-visible{outline:2px solid #c79235;outline-offset:2px}
+.agent-execution-status{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:4001;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);width:max-content;padding:10px 12px 10px 16px;border:1px solid var(--tt-border);border-radius:30px;background:var(--tt-bg);color:var(--tt-ink);box-shadow:0 4px 24px color-mix(in srgb, var(--tt-ink) 13%, transparent);font:12px 'DM Sans','Noto Sans SC',sans-serif}.execution-dot{width:8px;height:8px;border-radius:50%;background:var(--tt-agent-gradient)}.agent-execution-status button{background:var(--tt-ink);color:var(--tt-bg);border:0;border-radius:20px;padding:6px 12px;cursor:pointer;font:inherit}.agent-execution-status button:focus-visible{outline:2px solid var(--tt-primary);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.agent-execution-edge{animation:none}}
 </style>

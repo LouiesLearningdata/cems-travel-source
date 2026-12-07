@@ -94,7 +94,7 @@ watch(() => props.points.map(p => p.name + p.lat).join('|') + props.unresolved.j
     <div v-if="!hasPlaces" class="sa-locked">🔒 {{ tr('先在第 3 步选好景点，助手再按景点位置推荐住处。已经订好的住宿可以直接在下面手动填写。', 'Choose your places in step 3 first; the assistant then works out where to stay. Booked stays can be entered below.') }}</div>
     <template v-else>
       <header class="sa-head">
-        <div><h4>{{ tr('按你的景点推荐住处', 'Where to stay, from your places') }} <span class="sa-pill">{{ tr('旅行助手', 'Assistant') }}</span></h4>
+        <div><h4>{{ tr('按你的景点推荐住处', 'Where to stay, from your places') }} <span class="sa-pill">{{ tr('Sense', 'Sense') }}</span></h4>
           <p>{{ tr('根据你选的景点，算出每天往返最省时间的位置，再用携程问道查这一片的酒店。', 'Finds the spot with the shortest daily trips to your places, then searches hotels there with Ctrip.') }}</p></div>
         <button type="button" class="tp-btn tp-btn-primary" :disabled="busy" @click="recommend">{{ busy ? tr('正在计算…', 'Working…') : segments.length ? tr('重新计算', 'Recalculate') : tr('推荐住处', 'Recommend') }}</button>
       </header>
@@ -136,35 +136,35 @@ watch(() => props.points.map(p => p.name + p.lat).join('|') + props.unresolved.j
 </template>
 
 <style scoped>
-.stay-advisor{border:1px solid var(--tt-border,#dfdfd8);border-radius:12px;background:var(--tt-surface,#fffdf8);padding:14px 16px;margin-bottom:14px}
-.sa-locked{font-size:13px;color:var(--tt-text-secondary,#5c677b);background:var(--tt-surface-soft,#f2f1ea);border:1px dashed var(--tt-border-strong,#bec6cc);border-radius:10px;padding:10px 12px}
+.stay-advisor{border:1px solid var(--tt-border);border-radius:12px;background:var(--tt-surface);padding:14px 16px;margin-bottom:14px}
+.sa-locked{font-size:13px;color:var(--tt-text-secondary);background:var(--tt-surface-soft);border:1px dashed var(--tt-border-strong);border-radius:10px;padding:10px 12px}
 .sa-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .sa-head h4{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
-.sa-head p{margin:4px 0 0;font-size:13px;color:var(--tt-text-secondary,#5c677b);max-width:60ch}
-.sa-pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--tt-accent-light,#f5ead4);color:var(--tt-accent-ink,#73521f)}
-.sa-pill.ok{background:var(--tt-success-bg,#e8f1ec);color:var(--tt-success,#36715f)}
-.sa-error{color:var(--tt-danger,#af453b);font-size:13px;margin:8px 0 0}
+.sa-head p{margin:4px 0 0;font-size:13px;color:var(--tt-text-secondary);max-width:60ch}
+.sa-pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--tt-accent-light);color:var(--tt-accent-ink)}
+.sa-pill.ok{background:var(--tt-success-bg);color:var(--tt-success)}
+.sa-error{color:var(--tt-danger);font-size:13px;margin:8px 0 0}
 .sa-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:14px;margin-top:12px}
 @media (max-width:860px){.sa-body{grid-template-columns:1fr}}
 .sa-map{min-height:320px;border-radius:10px;overflow:hidden}
 .sa-segments{display:grid;gap:16px;min-width:0}
 .sa-seg-title{font-size:13px}
 .sa-areas{display:grid;gap:6px;margin-top:6px}
-.sa-area{display:grid;grid-template-columns:auto 26px minmax(0,1fr);gap:8px;align-items:start;border:1px solid var(--tt-border,#dfdfd8);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13px}
+.sa-area{display:grid;grid-template-columns:auto 26px minmax(0,1fr);gap:8px;align-items:start;border:1px solid var(--tt-border);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13px}
 .sa-area input{margin-top:5px}
-.sa-area.on{border-color:var(--tt-accent,#c79235);background:color-mix(in srgb,var(--tt-accent-light,#f5ead4) 55%,transparent)}
-.sa-rank{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tt-accent,#c79235);color:#fff;font-weight:800;font-size:12px}
+.sa-area.on{border-color:var(--tt-accent);background:color-mix(in srgb,var(--tt-accent-light) 55%,transparent)}
+.sa-rank{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tt-accent);color:#fff;font-weight:800;font-size:12px}
 .sa-area-text strong{display:block}
-.sa-area-text small{color:var(--tt-text-secondary,#5c677b)}
+.sa-area-text small{color:var(--tt-text-secondary)}
 .sa-search{margin-top:8px}
 .sa-hotels{margin-top:10px;display:grid;gap:8px}
-.sa-hotel-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--tt-text-secondary,#5c677b)}
-.sa-hotel{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;border-top:1px solid var(--tt-border-light,#e8e7e0);padding-top:8px;font-size:13px}
+.sa-hotel-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--tt-text-secondary)}
+.sa-hotel{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;align-items:center;border-top:1px solid var(--tt-border-light);padding-top:8px;font-size:13px}
 .sa-hotel strong{display:block}
-.sa-hotel small{color:var(--tt-text-secondary,#5c677b)}
-.sa-hotel a{color:var(--tt-primary,#16284b)}
+.sa-hotel small{color:var(--tt-text-secondary)}
+.sa-hotel a{color:var(--tt-ink)}
 .sa-price{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 @media (max-width:520px){.sa-hotel{grid-template-columns:1fr auto}.sa-hotel .tp-btn{grid-column:1/-1;justify-self:start}}
 .sa-md{font-size:13px;line-height:1.7;max-height:320px;overflow:auto}
-.sa-note{margin:0;font-size:11.5px;color:var(--tt-text-muted,#6c7482)}
+.sa-note{margin:0;font-size:11.5px;color:var(--tt-text-muted)}
 </style>

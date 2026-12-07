@@ -9,7 +9,7 @@ import {rankSemesterWishes} from '../../../server/shared/semesterPlaces'
 import { plannerChoiceGuide } from './plannerChoices'
 import { searchPeerRoutes } from '@/stories/service'
 import { parsePeerRouteArgs } from '../../../server/shared/routeStories'
-import { researchTrip,searchTravel,searchDayTours } from './travelSearch'
+import { researchTrip,searchTravel,searchDayTours,searchLocalSupplier } from './travelSearch'
 import { searchPlaceLibrary, searchDestinationGuides, toLibraryView, libraryCoverage } from './placeLibrary'
 import { useAuthStore } from '@/stores/auth'
 import { useGroupStore } from '@/stores/group'
@@ -89,6 +89,9 @@ export async function readAssistantTool(call: ToolCall, context: PageContext, si
   if(call.tool==='query_knowledge')return queryKnowledge(parseKnowledgeArgs(call.args),knowledgeLocale.value==='en-US'?'en':'zh')
   if(call.tool==='research_trip_plan')return researchTrip(parseTripResearchArgs(call.args),signal)
   if(call.tool==='search_day_tours')return searchDayTours(parseDayTourArgs(call.args),signal)
+  if (call.tool === 'search_dida' || call.tool === 'search_partner') {
+    return searchLocalSupplier(call.tool, call.args, signal)
+  }
   if (call.tool === 'search_travel_info') {
     return searchTravel({ query:String(call.args.query || ''), ...(typeof call.args.site === 'string' ? { site:call.args.site } : {}), ...(typeof call.args.freshness === 'string' ? { freshness:call.args.freshness } : {}) }, signal)
   }

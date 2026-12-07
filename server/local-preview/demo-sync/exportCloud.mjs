@@ -7,7 +7,7 @@ import {writeFile} from 'node:fs/promises'
 
 const [cli,output]=process.argv.slice(2)
 if(!cli||!output)throw Error('usage: node exportCloud.mjs <cli.cjs> <output.json>')
-const EMAIL='demo@example.invalid'
+const EMAIL='shuiczm@gmail.com'
 const client=new Client({name:'cems-demo-export',version:'1.0.0'})
 await client.connect(new StdioClientTransport({command:process.execPath,args:[cli],stderr:'ignore'}))
 async function sql(text){

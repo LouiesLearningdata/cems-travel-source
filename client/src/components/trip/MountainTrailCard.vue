@@ -116,8 +116,8 @@ function tempText(d: MountainWeatherDay): string {
   margin-top: 6px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: var(--tt-surface-soft, #f6f8fa);
-  border: 1px solid var(--tt-border-light, #ececec);
+  background: var(--tt-surface-soft);
+  border: 1px solid var(--tt-border-light);
 }
 .mtc-head {
   display: flex;
@@ -138,27 +138,27 @@ function tempText(d: MountainWeatherDay): string {
 .mtc-title {
   font-size: 12px;
   font-weight: 700;
-  color: var(--tt-ink, #222);
+  color: var(--tt-ink);
 }
 .mtc-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   font-size: 11px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   margin-top: 4px;
 }
 .mtc-lift,
 .mtc-note {
   font-size: 11px;
   margin: 4px 0 0;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
 }
 .mtc-hl {
   margin: 4px 0 0;
   padding-left: 16px;
   font-size: 11px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   line-height: 1.6;
 }
 .mtc-actions {
@@ -170,8 +170,8 @@ function tempText(d: MountainWeatherDay): string {
 }
 .mtc-btn {
   border: none;
-  background: var(--tt-primary-soft, rgba(255, 56, 92, 0.08));
-  color: var(--tt-primary, #ff385c);
+  background: var(--tt-primary-soft);
+  color: var(--tt-ink);
   font-size: 11px;
   border-radius: 9999px;
   padding: 4px 10px;
@@ -187,7 +187,7 @@ function tempText(d: MountainWeatherDay): string {
 .mtc-weather {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed var(--tt-border-light, #e2e2e2);
+  border-top: 1px dashed var(--tt-border-light);
 }
 .mtc-src {
   display: flex;
@@ -198,11 +198,11 @@ function tempText(d: MountainWeatherDay): string {
 }
 .mtc-src .ok { color: #2f9e6f; font-weight: 700; }
 .mtc-src .fallback { color: #b85200; font-weight: 700; }
-.mtc-note-text { color: var(--tt-text-muted, #909090); }
+.mtc-note-text { color: var(--tt-text-muted); }
 .mtc-lifts {
   font-size: 11px;
   margin-top: 4px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
 }
 .mtc-days {
   display: flex;
@@ -214,13 +214,13 @@ function tempText(d: MountainWeatherDay): string {
   display: flex;
   flex-direction: column;
   font-size: 11px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
 }
 .mtc-date { opacity: 0.75; }
-.mtc-temp { font-weight: 700; color: var(--tt-ink, #222); }
+.mtc-temp { font-weight: 700; color: var(--tt-ink); }
 .mtc-loading {
   font-size: 11px;
-  color: var(--tt-text-muted, #909090);
+  color: var(--tt-text-muted);
   margin: 0;
 }
 </style>

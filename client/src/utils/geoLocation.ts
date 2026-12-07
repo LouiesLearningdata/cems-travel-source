@@ -76,20 +76,6 @@ export function writeCache(fix: GeoFix): void {
   }
 }
 
-/** 读缓存（不触发任何定位请求），过期返回 null */
-export function getCachedFix(): GeoFix | null {
-  return readCache()
-}
-
-/** 清缓存（用户切换城市/想重新定位时用） */
-export function clearFixCache(): void {
-  try {
-    localStorage.removeItem(CACHE_KEY)
-  } catch {
-    /* 同上 */
-  }
-}
-
 function toError(err: GeolocationPositionError): GeoLocationError {
   switch (err.code) {
     case 1:

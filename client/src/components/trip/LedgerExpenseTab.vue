@@ -94,7 +94,7 @@ function expenseIcon(category: string): 'coffee' | 'train' | 'bag' | 'compass' |
 import { computed, reactive, ref, onMounted, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import type { TripExpense } from '@/stores/trip'
-import { EXPENSE_CATEGORIES, CURRENCY_OPTIONS } from '@/constants'
+import { EXPENSE_CATEGORIES, CURRENCY_OPTIONS, memberNickname } from '@/constants'
 
 const props = defineProps<{
   scope?: 'team' | 'mine'
@@ -128,9 +128,7 @@ const saving = ref(false)
 const selectedUids = computed(() => props.members.filter((m) => picked[m.uid]).map((m) => m.uid))
 const customSum = computed(() => selectedUids.value.reduce((n, u) => n + (Number(customShares[u]) || 0), 0))
 
-function nicknameOf(id: string) {
-  return props.members.find((m) => m.uid === id)?.nickname || '旅人'
-}
+const nicknameOf = (id: string) => memberNickname(props.members, id)
 function catIcon(key: string) {
   return EXPENSE_CATEGORIES.find((c) => c.key === key)?.label.split(' ')[0] || '📝'
 }
@@ -210,10 +208,10 @@ onMounted(load)
   gap: 14px;
 }
 .card {
-  border: 1px solid var(--tt-border-light, #f5f0ee);
-  border-radius: var(--tt-radius-lg, 16px);
+  border: 1px solid var(--tt-border-light);
+  border-radius: var(--tt-radius-lg);
   padding: 16px;
-  background: var(--tt-surface, #fff);
+  background: var(--tt-surface);
 }
 .card-title {
   margin: 0 0 12px;
@@ -256,17 +254,17 @@ onMounted(load)
 }
 .custom-sum {
   font-size: 12px;
-  color: var(--tt-success, #008a05);
+  color: var(--tt-success);
 }
 .custom-sum.bad {
-  color: var(--tt-danger, #c13515);
+  color: var(--tt-danger);
 }
 .muted {
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
 }
 .item {
   padding: 8px 0;
-  border-bottom: 1px solid var(--tt-border-light, #f5f0ee);
+  border-bottom: 1px solid var(--tt-border-light);
 }
 .item-main {
   display: flex;
@@ -280,13 +278,13 @@ onMounted(load)
 }
 .item-amount {
   font-weight: 700;
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
 }
 .item-sub {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
   margin-top: 2px;
 }
 .total {
@@ -302,12 +300,12 @@ onMounted(load)
   font-size: 13px;
 }
 .arrow {
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
 }
 .settle-amount {
   margin-left: auto;
   font-weight: 700;
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
 }
 @media (max-width: 768px) {
   .grid {

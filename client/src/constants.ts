@@ -1,10 +1,10 @@
+import { t } from './i18n/index'
+
 export const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
 /** 一天的分钟总数：00:00 = 0，24:00 = 1440。时段可选范围为 00:00 ~ 24:00，精确到分钟 */
 export const MINUTES_PER_DAY = 1440
 
-/** “全天”即 00:00–24:00 的完整区间 */
-export const FULL_DAY_RANGE = { start: 0, end: MINUTES_PER_DAY } as const
 export const FULL_DAY_LABEL = '全天'
 
 /** 一个时间区间（单位：分钟，0 = 00:00，1440 = 24:00） */
@@ -40,11 +40,11 @@ export function isFullDay(start: number, end: number): boolean {
 }
 
 /**
- * 区间文本：全天显示「全天」，否则 "09:15–13:40"。
+ * 区间文本：全天显示「全天」/ All day（随界面语言），否则 "09:15–13:40"。
  * 结束为 24:00 时也视为全天，避免出现「00:00–24:00」这种冗余写法。
  */
 export function formatRange(start: number, end: number): string {
-  if (isFullDay(start, end)) return FULL_DAY_LABEL
+  if (isFullDay(start, end)) return t(FULL_DAY_LABEL, 'All day')
   return `${minutesToHHMM(start)}–${minutesToHHMM(end)}`
 }
 
@@ -105,22 +105,6 @@ export function subtractRanges(base: TimeRange[], cuts: TimeRange[]): TimeRange[
 /** 一天中除去忙碌区间后的共同空闲时段 */
 export function freeRangesOfDay(busy: TimeRange[]): TimeRange[] {
   return subtractRanges([{ start: 0, end: MINUTES_PER_DAY }], busy)
-}
-
-/** 区间总时长（分钟），用于排序或展示 */
-export function rangeDuration(r: TimeRange): number {
-  return Math.max(0, r.end - r.start)
-}
-
-/**
- * 旧时段号（0 = 全天，1..12 = 08:00 起每小时一格）换算为分钟区间。
- * 仅用于兼容迁移前的历史数据，新数据一律直接存分钟区间。
- */
-export function rangeFromLegacySection(section: number): TimeRange {
-  if (!section || section <= 0) return { start: 0, end: MINUTES_PER_DAY }
-  const base = 8 * 60
-  const start = base + (section - 1) * 60
-  return { start: Math.max(0, start), end: Math.min(MINUTES_PER_DAY, start + 60) }
 }
 
 // ---- 月历工具 ----
@@ -227,6 +211,19 @@ export const BOOKING_TYPES: { key: string; label: string }[] = [
 /** 预订来源 */
 export const BOOKING_SOURCE = { manual: 'manual', ai: 'ai', ctrip: 'ctrip' } as const
 
+/** 预订类型图标（label 开头的 emoji） */
+export function bookingTypeIcon(key: string): string {
+  return BOOKING_TYPES.find((b) => b.key === key)?.label.split(' ')[0] || '📌'
+}
+/** 预订类型名称（随界面语言） */
+export function bookingTypeLabel(key: string): string {
+  return t(BOOKING_TYPES.find((b) => b.key === key)?.label || key)
+}
+/** 旅伴昵称；不在成员列表里时显示「旅人」（随界面语言） */
+export function memberNickname(members: { uid: string; nickname: string }[], uid: string): string {
+  return members.find((m) => m.uid === uid)?.nickname || t('旅人')
+}
+
 /**
  * 固定汇率（2026-09-14 人民币汇率中间价快照）。
  * 结算统一折算为 CNY 基准；长期固定，不随市场波动。
@@ -236,8 +233,6 @@ export const FIXED_RATES: Record<string, number> = {
   GBP: 9.121,
   CNY: 1.0,
 }
-
-export const BASE_CURRENCY = 'CNY'
 
 /** 记账/预订可选币种 */
 export const CURRENCY_OPTIONS = ['EUR', 'GBP', 'CNY', 'USD'] as const
@@ -250,3 +245,7 @@ export const BASE_MAP_KEY = 'tt:base-map'
 
 /** Google 底图 Map Tiles session 缓存（localStorage key） */
 export const GOOGLE_TILE_SESSION_KEY = 'tt:google-tile-session:en-US:v1'
+
+
+/** 浅色/深色外观偏好（localStorage key，值为 light | dark） */
+export const THEME_KEY = 'tt-theme'

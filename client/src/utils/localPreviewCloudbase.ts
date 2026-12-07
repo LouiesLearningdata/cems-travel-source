@@ -19,7 +19,7 @@ export const auth={
  async signInWithOAuth(){return{data:null,error:Error('请使用下方本地测试账号和密码')}},
  async verifyOAuth(){return{data:null,error:Error('本地预览使用测试密码登录')}},
  async signUp(){throw Error('本地预览已提供测试账号，无需注册')},
- async signInWithOtp(){throw Error('本地预览使用测试密码登录')},
+
  async resetPasswordForEmail(){throw Error('本地测试密码为 password')},
 }
 function chain(table:string,steps:Step[]=[]):object{return new Proxy({},{get(_target,key){if(key==='then')return(onSuccess:(value:unknown)=>unknown,onError:(error:unknown)=>unknown)=>request('/query',{table,steps}).catch(error=>({data:null,error})).then(onSuccess,onError);if(typeof key==='symbol')return undefined;return(...args:unknown[])=>chain(table,[...steps,{method:key,args}])}})}

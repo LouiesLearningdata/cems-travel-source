@@ -121,7 +121,7 @@ function cycle() {
 <style scoped>
 .drawer {
   background: var(--tt-surface);
-  border-top: 1px solid var(--tt-border, #ebe3e0);
+  border-top: 1px solid var(--tt-border);
   border-radius: 16px 16px 0 0;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
   display: flex;
@@ -184,7 +184,7 @@ function cycle() {
 }
 .chips button,
 .radii button {
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   border-radius: 999px;
   padding: 6px 12px;
@@ -199,7 +199,7 @@ function cycle() {
 }
 .chips button[aria-pressed='true'],
 .radii button[aria-pressed='true'] {
-  background: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary);
   border-color: transparent;
   color: var(--tt-on-primary);
 }
@@ -224,7 +224,7 @@ function cycle() {
   margin: 6px 0 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: var(--tt-surface-soft, #f7f5f3);
+  background: var(--tt-surface-soft);
   font-size: 12px;
   color: var(--tt-text-secondary);
 }

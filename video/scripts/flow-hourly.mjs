@@ -1,5 +1,5 @@
 // Save the swapped draft (as Zeming would after reviewing), then replay 10 Oct 12:30 on a phone and ask for weather.
-import { chromium } from 'playwright'
+import { chromium } from 'file:///Users/johnchen/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs'
 import { readFileSync } from 'node:fs'
 const links=JSON.parse(readFileSync('video/.demo-data/links.json','utf8'))
 const browser=await chromium.launch()

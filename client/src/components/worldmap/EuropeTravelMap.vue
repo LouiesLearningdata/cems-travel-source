@@ -62,7 +62,7 @@ function onShapeClick(name: string) {
 .map-pin{position:absolute;transform:translate(-50%,-50%);padding:12px;border:0;background:none;cursor:pointer;z-index:3;color:var(--tt-ink)}
 .pin-dot{display:block;width:10px;height:10px;border:2px solid var(--tt-surface);border-radius:50%;background:var(--tt-ink);box-shadow:0 0 0 1px var(--tt-ink)}
 .selected .pin-dot{background:var(--tt-accent);box-shadow:0 0 0 2px var(--tt-accent)}
-.pin-label{display:block;position:absolute;background:var(--tt-surface);border-radius:5px;padding:9px 12px;white-space:nowrap;font:700 12px var(--tt-font-sans);text-align:left;line-height:1.4;box-shadow:0 3px 8px rgb(22 40 75 / .06)}
+.pin-label{display:block;position:absolute;background:var(--tt-surface);border-radius:5px;padding:9px 12px;white-space:nowrap;font:700 12px var(--tt-font-sans);text-align:left;line-height:1.4;box-shadow:0 3px 8px rgb(28 14 8 / .06)}
 .pin-label small{display:block;margin-top:4px;color:var(--tt-text-secondary);font-size:9px;font-weight:400}
 .selected .pin-label{background:var(--tt-story);color:var(--tt-story-text)}.selected .pin-label small{color:#CFD9E7}
 .barcelona .pin-label{right:33px;top:21px}.swiss .pin-label{right:25px;bottom:30px}.vienna .pin-label{left:28px;bottom:21px}

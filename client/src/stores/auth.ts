@@ -14,7 +14,6 @@ function extractUid(session: any): string {
 
 const emailVerification = new EmailVerificationFlow({
   signUp: args => auth.signUp(args),
-  signInWithOtp: email => auth.signInWithOtp({ email, options: { shouldCreateUser: false } }),
   resetPasswordForEmail: email => auth.resetPasswordForEmail(email),
 })
 
@@ -165,22 +164,17 @@ export const useAuthStore = defineStore('auth', {
 
     // 注册请求携带密码；验证码回调完成邮箱验证与登录。
     async sendSignUpCode(email: string, nickname: string, password: string) {
-      await emailVerification.send(email, 'register', nickname, password)
+      await emailVerification.sendSignUp(email, nickname, password)
     },
 
     // 注册：验证邮箱验证码，完成注册（密码已在 sendSignUpCode 时传入）
     async confirmSignUp(token: string) {
-      const verified = await emailVerification.confirm(token, 'register')
+      const verified = await emailVerification.confirmSignUp(token)
       await this.finishEmailSession(verified.email)
       if (!this.nickname && verified.nickname) this.nickname = verified.nickname
       if (this.nickname) void this.syncProfile()
     },
 
-    async sendEmailLoginCode(email: string) { await emailVerification.send(email, 'login') },
-    async confirmEmailLogin(token: string) {
-      const verified = await emailVerification.confirm(token, 'login')
-      await this.finishEmailSession(verified.email)
-    },
     cancelEmailVerification() { emailVerification.cancel() },
     async finishEmailSession(email: string) {
       const { data, error } = await auth.getSession()

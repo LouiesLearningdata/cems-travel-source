@@ -1,58 +1,38 @@
-/* Hallmark · component: action button · genre: modern-minimal · theme: Furrow (by request) · states: 8 · contrast: checked light/dark · v2.0.0 */
+/* Shared button skin. Colours come from the SenseTrip tokens in src/styles/main.css (light and dark), so no dark block is needed here. */
 /* Critique: retain Dispatch layout and body face; use moulded keys and request-derived feedback. Copy: verbatim. No route, media control or menu changed. */
 :root {
-  --control-paper: var(--tt-surface, #FFFDF8);
-  --control-page: var(--tt-bg, #FAF8F1);
-  --control-ink: #20231E;
-  --control-text: var(--tt-ink, #16284B);
-  --control-muted: var(--tt-text-secondary, #5C677B);
-  --control-white: #FFFFFF;
-  --control-rule: #C9CCC5;
-  --control-secondary: #FFFFFF;
-  --control-secondary-hover: #F0EFE9;
-  --control-accent: oklch(70% .19 40);
-  --control-accent-hover: oklch(66% .19 40);
-  --control-accent-border: color-mix(in oklab, var(--control-accent) 78%, var(--control-ink));
-  --control-focus: #742A0E;
-  --control-lit: rgb(255 255 255 / .56);
-  --control-shade: rgb(32 35 30 / .17);
+  --control-paper: var(--tt-surface);
+  --control-page: var(--tt-bg);
+  --control-ink: var(--tt-on-primary);
+  --control-text: var(--tt-ink);
+  --control-muted: var(--tt-text-secondary);
+  --control-rule: var(--tt-border-strong);
+  --control-secondary: var(--tt-surface);
+  --control-secondary-hover: var(--tt-surface-hover);
+  --control-accent: var(--tt-primary);
+  --control-accent-hover: var(--tt-primary-hover);
+  --control-accent-border: var(--tt-primary);
+  --control-focus: var(--tt-primary);
+  --control-lit: transparent;
+  --control-shade: transparent;
   --control-clear: transparent;
-  --control-error: #A4382B;
-  --control-error-soft: #FFF2EC;
-  --control-success: #2A6647;
-  --control-success-soft: #EFF7F0;
-  --control-font: var(--tt-font-sans, ui-sans-serif, system-ui, sans-serif);
-  --control-radius: 6px;
+  --control-error: var(--tt-danger);
+  --control-error-soft: var(--tt-danger-bg);
+  --control-success: var(--tt-success);
+  --control-success-soft: var(--tt-success-bg);
+  --control-font: var(--tt-font-sans);
+  --control-radius: var(--tt-radius-full);
   --control-height: 48px;
-  --control-padding: 18px;
-  --control-gap: 9px;
-  --control-label-size: 13px;
+  --control-padding: 20px;
+  --control-gap: 8px;
+  --control-label-size: 15px;
   --control-micro: 120ms;
   --control-short: 220ms;
   --control-ease: cubic-bezier(.2,.7,.25,1);
-  --control-edge: inset 0 1px 0 var(--control-lit), inset 0 -2px 0 var(--control-shade);
-}
-:root[data-theme='dark'] {
-  --control-page: var(--tt-bg, #141F2D);
-  --control-paper: var(--tt-surface, #1B293B);
-  --control-text: var(--tt-ink, #E7EDF5);
-  --control-muted: var(--tt-text-secondary, #B2BED0);
-  --control-rule: #677689;
-  --control-secondary: #25364A;
-  --control-secondary-hover: #30445B;
-  --control-accent: oklch(70% .19 40);
-  --control-accent-hover: oklch(74% .17 40);
-  --control-accent-border: color-mix(in oklab, var(--control-accent) 78%, var(--control-ink));
-  --control-focus: #FFD2B2;
-  --control-lit: rgb(255 255 255 / .18);
-  --control-shade: rgb(0 0 0 / .35);
-  --control-error: #FFAB98;
-  --control-error-soft: #4B302F;
-  --control-success: #A5D8B7;
-  --control-success-soft: #203E35;
+  --control-edge: none;
 }
 html, body { overflow-x: clip; }
-html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)) {
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)) {
   box-sizing: border-box;
   display: var(--control-display, inline-flex);
   align-items: center;
@@ -84,22 +64,30 @@ html body :is(.action-button[data-variant='primary'], .new-trip, .companion-prim
   color: var(--control-ink);
   border-color: var(--control-accent-border);
 }
+/* Repeated class matches the weight of the shared :is() list above, so the ink variant wins by source order. */
+html body .action-button.action-button.action-button[data-variant='ink'] {
+  background: var(--tt-ink);
+  color: var(--tt-bg);
+  border-color: var(--tt-ink);
+  box-shadow: var(--tt-shadow-md);
+}
 html body :is(.action-button[data-variant='danger'], .travel-page .btn.danger, .el-button--danger:not(.is-text):not(.is-link):not(.is-circle)) {
   color: var(--control-error);
   border-color: var(--control-error);
   background: var(--control-error-soft);
 }
 @media (hover: hover) {
-  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:hover, .is-hover) { background: var(--control-secondary-hover); }
+  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:hover, .is-hover) { background: var(--control-secondary-hover); }
+  html body .action-button.action-button.action-button[data-variant='ink']:not(:disabled):not([aria-disabled='true']):is(:hover, .is-hover) { background: var(--tt-ink-soft); }
   html body :is(.action-button[data-variant='primary'], .new-trip, .companion-primary, .team-page .btn.primary, .travel-page .btn.primary, .travel-page .btn.gold, .btn-primary, .btn-save, .btn-publish, .tp-btn-primary, .editorial-button:not(.secondary), .test-login button, .el-button--primary:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:hover, .is-hover) { background: var(--control-accent-hover); }
 }
-html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:focus-visible, .is-focus) {
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:focus-visible, .is-focus) {
   outline: 2px solid var(--control-focus);
   outline-offset: 3px;
   box-shadow: var(--control-edge), 0 0 0 1px var(--control-ink);
 }
-html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:active, .is-active) { transform: translateY(1px); }
-html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:disabled, [aria-disabled='true']),
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):not(:disabled):not([aria-disabled='true']):is(:active, .is-active) { transform: translateY(1px); }
+html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:disabled, [aria-disabled='true']),
 html body fieldset:disabled .action-button { opacity: .55; cursor: not-allowed; transform: none; }
 html body .action-button[aria-busy='true'][data-state='loading']:disabled:not([aria-disabled='true']) { opacity: 1; cursor: progress; }
 html body .action-button.action-button[data-state='error']:not([aria-disabled='true']) { border-color: var(--control-error); box-shadow: var(--control-edge), inset 3px 0 0 var(--control-error); }
@@ -116,8 +104,8 @@ html body .action-button.action-button[data-state='success']:not([aria-disabled=
 .action-button__spinner { animation: control-turn 800ms linear infinite; }
 @keyframes control-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)) { transition: none; }
-  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .google-button, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:active, .is-active) { transform: none; }
+  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)) { transition: none; }
+  html body :is(.action-button, .new-trip, .companion-primary, .team-page .btn, .travel-page .btn, .editorial-button, .tp-btn, .btn-primary, .btn-save, .btn-publish, .btn-retry, .btn-code, .btn-google, .btn-guest, .btn-ghost, .test-login button, .el-button:not(.is-text):not(.is-link):not(.is-circle)):is(:active, .is-active) { transform: none; }
   .action-button__spinner { animation: none; }
 }
 

@@ -1,5 +1,5 @@
 // Phone view of today's itinerary at a replayed time; scrolls to a selector and screenshots.
-import { chromium } from 'playwright'
+import { chromium } from 'file:///Users/johnchen/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs'
 const [,,url,selector,out,w='390',h='844']=process.argv
 const browser=await chromium.launch()
 const page=await browser.newPage({viewport:{width:+w,height:+h},locale:'en-US',deviceScaleFactor:2})

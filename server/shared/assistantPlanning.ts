@@ -55,14 +55,14 @@ export function asksForTripSchedule(message: string): boolean {
 
 export function parsePlanningOptionsArgs(value: unknown) {
   const row=object(value)
-  if (Object.keys(row).some(key=>!['destination','customDestination','query'].includes(key)) ||
+  if (Object.keys(row).some(key=>!['destination','customDestination','query','locale'].includes(key)) ||
     row.query!==undefined&&(typeof row.query!=='string'||!row.query.trim()||row.query.length>100)) throw new Error('请填写有效的公开地点关键词')
   const planning=parsePlanningDraft({
     ...(row.destination!==undefined?{destination:row.destination}:{}),
     ...(row.customDestination!==undefined?{customDestination:row.customDestination}:{}),
   })
   if (planning.customDestination && planning.destination!=='custom') throw new Error('自选城市必须使用城市规划')
-  return {destination:planning.destination,customDestination:planning.customDestination,query:typeof row.query==='string'?row.query.trim():undefined}
+  return {destination:planning.destination,customDestination:planning.customDestination,query:typeof row.query==='string'?row.query.trim():undefined,locale:row.locale==='en-US'?'en-US':row.locale==='zh-CN'?'zh-CN':undefined}
 }
 export function parsePlanningIntent(value: unknown, scope: { tripId?: string; proposalId?: number }): PlanningIntent {
   const row = object(value);

@@ -49,14 +49,14 @@ const ios = /iPhone|iPad|iPod/i.test(agent), android = /Android/i.test(agent)
           <template v-for="(source, index) in item.app.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }}</a><span v-if="index < item.app.sources.length - 1"> · </span></template>
           · {{ t('核实于', 'checked') }} {{ item.app.verifiedAt }}
         </p>
-        <p class="ticket-app-muted">{{ t('注册由你本人在官方 App 完成，验证码和密码不经过 CEMS。', 'You sign up in the official app yourself — codes and passwords never pass through CEMS.') }}</p>
+        <p class="ticket-app-muted">{{ t('注册由你本人在官方 App 完成，验证码和密码不经过 SenseTrip。', 'You sign up in the official app yourself — codes and passwords never pass through SenseTrip.') }}</p>
       </div>
     </details>
   </section>
 </template>
 
 <style scoped>
-.ticket-apps{display:grid;gap:6px;padding:10px 13px;border-top:1px dashed #d9cbb1;color:#16284b;text-align:left}
+.ticket-apps{display:grid;gap:6px;padding:10px 13px;border-top:1px dashed var(--tt-border-strong);color:var(--tt-ink);text-align:left}
 .ticket-apps h4{margin:0 0 2px;font-size:.78rem;font-weight:700}
 .ticket-app{border:1px solid #e4d9c3;border-radius:9px;background:#fbf7ec}
 .ticket-app summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;padding:8px 10px;font-size:.76rem}

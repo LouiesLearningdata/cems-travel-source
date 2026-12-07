@@ -42,6 +42,12 @@ export function formatDate(value: string | Date | number, options: Intl.DateTime
   const date = value instanceof Date ? value : new Date(value)
   return Number.isNaN(date.getTime()) ? String(value) : new Intl.DateTimeFormat(locale.value, options).format(date)
 }
+/** 行程日期区间（YYYY-MM-DD 按当地日期解析）：英文 "Dec 5 – 7, 2026"，中文 "2026年12月5日至7日" */
+export function formatDateRange(start: string, end: string, options: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }): string {
+  const from = new Date(`${start}T00:00`), to = new Date(`${end || start}T00:00`)
+  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return [start, end].filter(Boolean).join(' – ')
+  return new Intl.DateTimeFormat(locale.value, options).formatRange(from, to)
+}
 export function formatNumber(value: number, options: Intl.NumberFormatOptions = {}): string {
   return new Intl.NumberFormat(locale.value, options).format(value)
 }

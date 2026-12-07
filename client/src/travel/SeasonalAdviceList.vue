@@ -28,7 +28,7 @@ const monthText = (months: number[]) => months.map(m => t(m + ' 月', new Intl.D
 </template>
 
 <style scoped>
-.seasonal{display:grid;gap:8px;margin:10px 0;color:#16284b;text-align:left}
+.seasonal{display:grid;gap:8px;margin:10px 0;color:var(--tt-ink);text-align:left}
 .seasonal h4{margin:0;font-size:.82rem}
 .seasonal-item{display:grid;gap:4px;padding:10px 12px;border-radius:10px;border:1px solid #e4d9c3;background:#fbf7ec;font-size:.76rem;line-height:1.45}
 .seasonal-item.avoid{border-color:#e9c3b0;background:#fbeee6}

@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { googleOAuthCallback, googleLoginError, readGoogleLogin, safeLoginRedirect } from '@/utils/googleOAuth'
-import {onboardingEnabled,loadOnboarding} from '@/onboarding/service'
+import {onboardingEnabled,localPreview,loadOnboarding} from '@/onboarding/service'
 import AuthView from '@/views/AuthView.vue'
 import HomeView from '@/views/HomeView.vue'
 import ScheduleView from '@/views/ScheduleView.vue'
@@ -17,7 +17,8 @@ const router = createRouter({
     { path: '/', redirect: '/welcome' },
     { path: '/welcome', component: () => import('@/views/LandingView.vue') },
     { path: '/auth', component: AuthView },
-    ...(onboardingEnabled?[{path:'/connect/authorize',component:()=>import('@/views/ConnectAuthorizeView.vue'),meta:{requiresAuth:true,onboardingFlow:true}},{path:'/onboarding',component:()=>import('@/views/OnboardingView.vue'),meta:{requiresAuth:true,onboardingFlow:true}},{path:'/onboarding/case',component:()=>import('@/views/OnboardingCaseView.vue'),meta:{requiresAuth:true,onboardingFlow:true}},{path:'/onboarding/guide',component:()=>import('@/views/GettingStartedGuideView.vue'),meta:{requiresAuth:true,onboardingFlow:true}}]:[]),
+    ...(localPreview?[{path:'/connect/authorize',component:()=>import('@/views/ConnectAuthorizeView.vue'),meta:{requiresAuth:true,onboardingFlow:true}}]:[]),
+    ...(onboardingEnabled?[{path:'/onboarding',component:()=>import('@/views/OnboardingView.vue'),meta:{requiresAuth:true,onboardingFlow:true}},{path:'/onboarding/case',component:()=>import('@/views/OnboardingCaseView.vue'),meta:{requiresAuth:true,onboardingFlow:true}},{path:'/onboarding/guide',component:()=>import('@/views/GettingStartedGuideView.vue'),meta:{requiresAuth:true,onboardingFlow:true}}]:[]),
     // ---- 游客可浏览：首页（无个人数据）、探索目的地、浏览器旅行草稿 ----
     { path: '/home', component: () => import('@/views/TravelHomeView.vue'), meta: { requiresAuth: true } },
     { path: '/semester', component: () => import('@/views/SemesterView.vue'), meta: { requiresAuth: true } },
@@ -38,7 +39,7 @@ const router = createRouter({
     { path: '/contributions', component: () => import('@/views/ContributionsView.vue'), meta: { requiresAuth: true } },
     { path: '/shares', component: () => import('@/views/RouteSharesView.vue'), meta: { requiresAuth: true } },
     { path: '/shares/:id', component: () => import('@/views/RouteSharesView.vue'), meta: { requiresAuth: true } },
-    // 旅行广场暂时下线；兼容旧链接，页面与数据暂不删除。
+    // 旅行广场已下线（页面已删除，数据库数据未动）；旧链接跳回首页。
     { path: '/plaza', redirect: '/home' },
     { path: '/world-map', component: () => import('@/views/WorldMapView.vue'), meta: { requiresAuth: true } },
     { path: '/destinations/:id', component: () => import('@/views/DestinationGuideView.vue'), meta: { requiresAuth: true } },
@@ -63,7 +64,7 @@ const router = createRouter({
       component: () => import('@/views/TripWorkbenchView.vue'),
       meta: { requiresAuth: true },
     },
-    // 旅行中模式：全屏地图 + 底部 sheet（SPEC-InTripMode.md D1）
+    // 旅行中模式：全屏地图 + 底部 sheet（docs/archive/SPEC-InTripMode.md D1）
     {
       path: '/trip/:proposalId/live',
       component: () => import('@/views/InTripView.vue'),
@@ -78,6 +79,8 @@ const router = createRouter({
 let oauthCompletion: Promise<{ path: string; query?: Record<string, string> }> | undefined
 let oauthHandled = false
 let verifiedAccountUid = ''
+// Accounts whose onboarding is finished or optional (created before the live launch); checked once per page load.
+const onboardingSettled=new Set<string>()
 router.beforeEach(async (to) => {
   const authStore = useAuthStore()
   if (googleOAuthCallback && !oauthHandled) {
@@ -113,7 +116,7 @@ router.beforeEach(async (to) => {
       return { path: '/auth', query: { redirect: to.fullPath, oauthError: error instanceof Error ? error.message : '暂未完成账号验证，请重试' } }
     }
   }
-  if(onboardingEnabled&&authStore.isAuthed&&to.meta.requiresAuth&&!to.meta.onboardingFlow&&!['/schedule','/profile'].includes(to.path)&&!sessionStorage.getItem('cems:onboarding-paused:'+authStore.uid)){try{const state=await loadOnboarding();if(!state.completedAt)return{path:'/onboarding'}}catch{return{path:'/onboarding'}}}
+  if(onboardingEnabled&&authStore.isAuthed&&to.meta.requiresAuth&&!to.meta.onboardingFlow&&!['/schedule','/profile'].includes(to.path)&&!sessionStorage.getItem('cems:onboarding-paused:'+authStore.uid)){if(!onboardingSettled.has(authStore.uid)){try{const state=await loadOnboarding();if(!state.completedAt&&state.required!==false)return{path:'/onboarding',query:to.path==='/travel/new'&&typeof to.query.welcome==='string'?{welcome:to.query.welcome}:undefined};onboardingSettled.add(authStore.uid)}catch{/* A failed check never locks anyone out of their trips. */}}}
   if (to.path === '/auth' && authStore.isAuthed && !to.query.oauthError) {
     return safeLoginRedirect(to.query.redirect)
   }

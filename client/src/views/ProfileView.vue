@@ -183,7 +183,7 @@ import type { SpeechSession } from '@/utils/voiceSession'
 import { checkSpeechConnection, type SpeechConnectionReport } from '@/utils/speechConnection'
 import { cancelActiveVoiceInput } from '@/composables/useVoiceInput'
 import { useScopedTask } from '@/team/useScopedTask'
-import { SOCIAL_PLATFORMS, platformMeta, readPlazaProfile, writePlazaProfile, type SocialLink } from '@/stores/plaza'
+import { SOCIAL_PLATFORMS, platformMeta, readSocialProfile, writeSocialProfile, type SocialLink } from '@/stores/socialProfile'
 import TravelIcon from '@/components/common/TravelIcon.vue'
 import PassWallet from '@/profile/PassWallet.vue'
 import ProfileExchange from '@/profile/ProfileExchange.vue'
@@ -217,7 +217,7 @@ function toggleSetting(panel: AccountPanel) {
 }
 
 async function loadAbout() {
-  await aboutTask.run(() => readPlazaProfile(authStore.uid), result => {
+  await aboutTask.run(() => readSocialProfile(authStore.uid), result => {
     bio.value = result.bio
     socialLinks.value = result.links
     aboutLoaded.value = true
@@ -231,7 +231,7 @@ async function saveAbout() {
     aboutTask.error.value = t('社交链接须以 https:// 或 http:// 开头。', 'Social links must begin with https:// or http://.')
     return
   }
-  await aboutTask.run(() => writePlazaProfile(bio.value, links), result => {
+  await aboutTask.run(() => writeSocialProfile(bio.value, links), result => {
     bio.value = result.bio
     socialLinks.value = result.links
     aboutTask.notice.value = t('简介与社交链接已保存。', 'Bio and social links saved.')

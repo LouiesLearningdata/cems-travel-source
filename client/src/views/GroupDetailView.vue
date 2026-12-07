@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import { t, locale, formatDate, registerMessages } from '@/i18n'
-function formatRange(start: number, end: number): string {
-  const value = originalFormatRange(start, end)
-  return value === '全天' ? t('全天', 'All day') : value
-}
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -14,7 +10,7 @@ import { canEditProposalInfo } from '@/travel/proposalInfo'
 import { useGroupStore, type ItineraryCategory, type TravelProposal } from '@/stores/group'
 import {
   WEEKDAYS,
-  formatRange as originalFormatRange,
+  formatRange,
   mergeRanges,
   freeRangesOfDay,
   getCalendarDays,
@@ -694,7 +690,7 @@ registerMessages({
     <div v-if="info?.invite_code" class="tt-card invite-card">
       <div class="invite-left">
         <h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">{{ t('邀请同伴', 'Invite companions') }}</h3>
-        <p style="margin: 0; color: var(--tt-muted); font-size: 13px"> {{ t('把 6 位邀请码发给同伴，在「加入群组」页输入即可加入本群', 'Share this six-character code for companions to enter on the Join Group page.') }} </p>
+        <p style="margin: 0; color: var(--tt-text-secondary); font-size: 13px"> {{ t('把 6 位邀请码发给同伴，在「加入群组」页输入即可加入本群', 'Share this six-character code for companions to enter on the Join Group page.') }} </p>
       </div>
       <div class="invite-right">
         <span class="invite-code">{{ info.invite_code }}</span>
@@ -708,7 +704,7 @@ registerMessages({
         <h3 style="margin: 0; font-size: 18px; font-weight: 700">{{ t('旅行提案', 'Travel proposals') }}</h3>
         <el-button type="primary" @click="openProposalDialog">{{ t('+ 发起旅行', '+ Propose a trip') }}</el-button>
       </div>
-      <p style="margin: 8px 0 0; color: var(--tt-muted); font-size: 13px"> {{ t('在大家共同空闲的时间一起去旅行，发起后等待同伴上线响应', 'Propose a trip during shared free time, then invite your companions to respond.') }} </p>
+      <p style="margin: 8px 0 0; color: var(--tt-text-secondary); font-size: 13px"> {{ t('在大家共同空闲的时间一起去旅行，发起后等待同伴上线响应', 'Propose a trip during shared free time, then invite your companions to respond.') }} </p>
 
       <el-empty
         v-if="!group.proposals.length"
@@ -747,7 +743,7 @@ registerMessages({
           </div>
           <div class="proposal-meta">
             <span>📅 {{ fmtDateShort(p.start_date) }} ~ {{ fmtDateShort(p.end_date) }}</span>
-            <span>{{ t('💰 预期 ¥', '💰 Estimate ¥') }}{{ fmtCost(p.estimated_cost) }} {{ t('/ 人', '/ person') }}</span>
+            <span v-if="Number(p.estimated_cost) > 0">{{ t('💰 预期 ¥', '💰 Estimate ¥') }}{{ fmtCost(p.estimated_cost) }} {{ t('/ 人', '/ person') }}</span>
           </div>
           <p v-if="p.note" class="proposal-note">{{ p.note }}</p>
           <div class="proposal-footer">
@@ -814,7 +810,13 @@ registerMessages({
       <div v-if="result || matching" style="margin-top: 16px">
         <!-- 图例 -->
         <div class="legend">
-          <span class="legend-dot legend-free"></span> {{ t('全天空闲（无人忙碌）', 'No commitments recorded all day') }} <span class="legend-dot legend-busy"></span> {{ t('有人忙碌（点击红色块查看是谁）', 'Someone is busy (select a red block for details)') }} <span class="legend-dot legend-slot-free"></span> {{ t('共同空闲（精确到分钟）', 'Shared free time (to the minute)') }} <span class="legend-dot legend-select"></span> {{ t('拖拽选择（发起旅行）', 'Drag to select dates for a proposal') }} <span class="legend-dot legend-trip"></span> {{ t('旅行提案（待定）', 'Pending travel proposal') }} <span class="legend-dot legend-trip-confirmed"></span> {{ t('已成团旅行', 'Confirmed group trip') }} </div>
+          <span><span class="legend-dot legend-free"></span> {{ t('全天空闲（无人忙碌）', 'Everyone free') }}</span>
+          <span><span class="legend-dot legend-busy"></span> {{ t('有人忙碌（点击红色块查看是谁）', 'Someone busy — tap to see who') }}</span>
+          <span class="legend-extra"><span class="legend-dot legend-slot-free"></span> {{ t('共同空闲（精确到分钟）', 'Shared free time') }}</span>
+          <span class="legend-extra"><span class="legend-dot legend-select"></span> {{ t('拖拽选择（发起旅行）', 'Drag to propose dates') }}</span>
+          <span><span class="legend-dot legend-trip"></span> {{ t('旅行提案（待定）', 'Proposed trip') }}</span>
+          <span><span class="legend-dot legend-trip-confirmed"></span> {{ t('已成团旅行', 'Confirmed trip') }}</span>
+        </div>
 
         <!-- 成员筛选：多选后仅统计所选成员的忙碌交集 -->
         <div v-if="group.members.length > 1" class="member-filter">
@@ -903,7 +905,7 @@ registerMessages({
             </div>
 
             <!-- 全天空闲：绿色底 + 绿色文字 -->
-            <div v-if="isAllFree(day)" class="day-all-free">{{ t('全天空闲', 'No commitments recorded') }}</div>
+            <div v-if="isAllFree(day)" class="day-all-free">{{ t('全天空闲', 'Free') }}</div>
 
             <!-- 有忙碌时段：红色块（点击查看谁忙）+ 绿色共同空闲块（精确到分钟） -->
             <div v-else class="day-activities">
@@ -965,7 +967,7 @@ registerMessages({
           <span v-if="u.tripName" class="busy-trip-tag">✈️ {{ u.tripName }}</span>
         </div>
       </div>
-      <div v-else style="color: var(--tt-muted); text-align: center; padding: 12px 0"> {{ t('暂无数据', 'No data') }} </div>
+      <div v-else style="color: var(--tt-text-secondary); text-align: center; padding: 12px 0"> {{ t('暂无数据', 'No data') }} </div>
       <template #footer>
         <el-button @click="popoverVisible = false">{{ t('关闭', 'Close') }}</el-button>
       </template>
@@ -1180,7 +1182,7 @@ registerMessages({
 }
 .sidebar-inner {
   background: var(--tt-surface);
-  border-radius: var(--tt-radius-lg, 20px);
+  border-radius: var(--tt-radius-lg);
   padding: 20px;
   box-shadow: var(--tt-shadow-card);
   border: 1px solid var(--tt-border-light);
@@ -1418,7 +1420,7 @@ registerMessages({
   font-size: 26px;
   font-weight: 800;
   letter-spacing: 0.22em;
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   font-family: 'SF Mono', Menlo, Consolas, monospace;
 }
 
@@ -1427,7 +1429,7 @@ registerMessages({
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: var(--tt-muted);
+  color: var(--tt-text-secondary);
   margin-bottom: 12px;
 }
 .legend-dot {
@@ -1575,11 +1577,11 @@ registerMessages({
 .group-calendar-card .day-all-free {
   font-size: 11px;
   font-weight: 600;
-  color: #188038;
+  color: var(--tt-success);
   text-align: left;
   margin-top: 4px;
   padding: 2px 6px;
-  background: #e6f4ea;
+  background: var(--tt-success-bg);
   border-radius: 4px;
   width: fit-content;
 }
@@ -1695,7 +1697,7 @@ registerMessages({
 .member-filter-hint {
   font-size: 12px;
   font-weight: 600;
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   white-space: nowrap;
 }
 
@@ -1709,7 +1711,7 @@ registerMessages({
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  border: 1px solid var(--tt-border, #ececec);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   font-size: 18px;
   cursor: pointer;
@@ -1718,7 +1720,7 @@ registerMessages({
 }
 .nav-btn:hover {
   border-color: var(--tt-primary);
-  color: var(--tt-primary);
+  color: var(--tt-ink);
 }
 .nav-label {
   font-size: 16px;
@@ -1730,14 +1732,14 @@ registerMessages({
   margin-left: auto;
   padding: 6px 14px;
   border-radius: 10px;
-  border: 1px solid var(--tt-border, #ececec);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   cursor: pointer;
   color: var(--tt-ink);
 }
 .today-btn:hover {
   border-color: var(--tt-primary);
-  color: var(--tt-primary);
+  color: var(--tt-ink);
 }
 
 .cal-grid {
@@ -1749,7 +1751,7 @@ registerMessages({
   text-align: center;
   font-size: 12px;
   font-weight: 600;
-  color: var(--tt-muted);
+  color: var(--tt-text-secondary);
   padding: 4px 0;
 }
 .cal-cell.day-cell {
@@ -1771,7 +1773,7 @@ registerMessages({
   opacity: 0.45;
 }
 .cal-cell.day-cell.today .day-num {
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   font-weight: 700;
 }
 
@@ -1885,7 +1887,7 @@ registerMessages({
   margin-top: 16px;
 }
 .proposal-card {
-  border: 1px solid var(--tt-border, #ebebeb);
+  border: 1px solid var(--tt-border);
   border-radius: var(--tt-radius-md);
   padding: 16px;
   background: var(--tt-surface);
@@ -1941,7 +1943,7 @@ registerMessages({
   font-size: 13px;
   color: var(--tt-text-secondary);
   line-height: 1.5;
-  background: var(--tt-surface-soft, #f7f7f7);
+  background: var(--tt-surface-soft);
   border-radius: 8px;
   padding: 8px 10px;
 }
@@ -2014,7 +2016,7 @@ registerMessages({
 }
 .date-separator {
   align-self: center;
-  color: var(--tt-muted);
+  color: var(--tt-text-secondary);
 }
 
 /* ---- 日历拖拽选择 ---- */
@@ -2133,7 +2135,7 @@ registerMessages({
 /* ---- 每日行程：弹窗模式 ---- */
 .itinerary-section {
   margin-top: 14px;
-  border-top: 1px dashed var(--tt-border, #ebebeb);
+  border-top: 1px dashed var(--tt-border);
   padding-top: 12px;
 }
 .iti-main {
@@ -2152,13 +2154,13 @@ registerMessages({
   margin: 0;
   font-size: 12.5px;
   line-height: 1.6;
-  color: var(--tt-text-secondary, #6a6a6a);
+  color: var(--tt-text-secondary);
 }
 .memory-preview {
   display: block;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--tt-border, #ebebeb);
+  border: 1px solid var(--tt-border);
   background: rgba(79, 124, 255, 0.03);
 }
 .memory-preview img {
@@ -2168,7 +2170,7 @@ registerMessages({
   object-fit: cover;
 }
 .iti-link-edit.is-danger {
-  color: var(--tt-danger, #e74c3c);
+  color: var(--tt-danger);
 }
 .iti-link-edit.is-danger:hover {
   background: rgba(231, 76, 60, 0.1);
@@ -2178,7 +2180,7 @@ registerMessages({
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid var(--tt-border, #ebebeb);
+  border: 1px solid var(--tt-border);
   border-radius: 10px;
   background: rgba(79, 124, 255, 0.03);
   font-size: 13px;
@@ -2200,7 +2202,7 @@ registerMessages({
 }
 .iti-link-empty {
   flex: 1;
-  color: var(--tt-text-secondary, #999);
+  color: var(--tt-text-secondary);
 }
 .iti-link-edit {
   flex-shrink: 0;
@@ -2269,7 +2271,7 @@ registerMessages({
   padding: 20px 24px 16px;
   background: var(--tt-primary-light);
   border-bottom: 1px solid #ffe0e8;
-  border-radius: var(--tt-radius-lg, 20px) var(--tt-radius-lg, 20px) 0 0;
+  border-radius: var(--tt-radius-lg) var(--tt-radius-lg) 0 0;
 }
 .day-dialog-dest {
   display: flex;
@@ -2335,7 +2337,7 @@ registerMessages({
 .day-trip-bar-dest {
   font-size: 15px;
   font-weight: 700;
-  color: var(--tt-ink, #222);
+  color: var(--tt-ink);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2351,7 +2353,7 @@ registerMessages({
 }
 .day-trip-bar-range {
   font-size: 12px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   margin-top: 2px;
 }
 .day-trip-bar-link {
@@ -2381,9 +2383,9 @@ registerMessages({
 }
 .day-trip-link-empty {
   font-size: 12px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   background: var(--tt-surface);
-  border: 1px dashed var(--tt-border, #ebebeb);
+  border: 1px dashed var(--tt-border);
   border-radius: 999px;
   padding: 5px 12px;
 }
@@ -2409,7 +2411,7 @@ registerMessages({
   gap: 8px;
   flex-wrap: wrap;
   padding-bottom: 14px;
-  border-bottom: 1px dashed var(--tt-border, #ebebeb);
+  border-bottom: 1px dashed var(--tt-border);
 }
 .day-overview-chip {
   display: flex;
@@ -2417,7 +2419,7 @@ registerMessages({
   gap: 6px;
   padding: 6px 12px;
   border-radius: 20px;
-  background: var(--tt-surface-soft, #f7f7f7);
+  background: var(--tt-surface-soft);
   font-size: 12px;
   font-weight: 600;
   color: var(--tt-ink-soft);
@@ -2483,7 +2485,7 @@ registerMessages({
   font-size: 11px;
   font-weight: 700;
   color: var(--tt-text-secondary);
-  background: var(--tt-surface-soft, #f7f7f7);
+  background: var(--tt-surface-soft);
   border-radius: 10px;
   padding: 1px 8px;
   min-width: 18px;
@@ -2499,11 +2501,11 @@ registerMessages({
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--tt-surface-soft, #f7f7f8);
+  background: var(--tt-surface-soft);
   border-radius: 8px;
   padding: 8px 10px 8px 12px;
   font-size: 13px;
-  color: var(--tt-ink-soft, #333);
+  color: var(--tt-ink-soft);
   transition: background 0.15s;
 }
 .day-item:hover {
@@ -2683,6 +2685,9 @@ registerMessages({
     flex-wrap: wrap;
     gap: 6px 10px;
     font-size: 11px;
+  }
+  .legend-extra {
+    display: none;
   }
 
   /* 月历导航 */

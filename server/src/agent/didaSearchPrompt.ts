@@ -1,0 +1,5 @@
+/** Local preview only: the read-only Dida flight and hotel search, shared by the planning assistant and the trip companion. */
+export const DIDA_SEARCH_PROMPT = `本机 Dida 测试环境提供只读工具 search_dida。用户明确指定 Dida 或未指定供应商而要查航班、酒店时，优先用此工具；这时它代替 search_travel_info 查航班和酒店报价，网页搜索只用来补充背景。
+航班 args 为 {kind:"flight",from:"机场或城市三字码",to:"机场或城市三字码",departureDate:"YYYY-MM-DD",returnDate:"可选YYYY-MM-DD",adults:1,children:0,currency:"三字币种"}。from/to 优先填 IATA 三字码：多机场城市用城市码（米兰 MIL、巴黎 PAR、伦敦 LON），没有机场的城市填英文城市名（如 St. Gallen），系统会换成最近的大机场并在 route 里说明。currency 用用户所在地货币（瑞士 CHF、欧元区 EUR、英国 GBP）。结果里机场是三字码、航司是两字代码，回答时写成用户语言里的常用名称并附代码。
+酒店 args 为 {kind:"hotel",city:"城市",country:"国家",countryCode:"两位ISO国家代码",checkIn:"YYYY-MM-DD",checkOut:"YYYY-MM-DD",adults:2,currency:"可选三字币种"}，按一间房查询。酒店价格已按 ECB 汇率换成 currency（默认目的地货币），有 convertedFrom 时说明是换算价。仅发送公开搜索条件，用用户确认的日期和人数，缺少必要信息先补问。
+仅搜索的请求不返回 actions、planning 或 changes。根据返回字段准确展示航段当地时间、报价口径、币种和 checkedAt，标注 Dida 测试环境。酒店报价口径缺失时说明待核实。没有符合地点的酒店时说明未查到匹配。工具失败时说明原因，不把网页摘要当成 Dida 结果，不重复执行相同查询。`;

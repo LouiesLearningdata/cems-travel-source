@@ -406,7 +406,3 @@ export function rangeFromTimeRange(
   return { start: s, end: Math.min(MINUTES_PER_DAY, e) }
 }
 
-/** 供类型引用：日期字符串转 Date（导出给调用方推算星期） */
-export function icsDateToDate(ymd: string): Date | null {
-  return fromYMD(ymd)
-}

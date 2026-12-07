@@ -32,7 +32,8 @@ import { onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { mapPlaceLabel } from '@/utils/mapPlaces'
-import { getTileProvider, resolveTileConfig, type TileConfig } from '@/utils/mapTile'
+import { getTileProvider, resolveTileConfig } from '@/utils/mapTile'
+import { tileLayerOptions, drawMyLocation } from '@/utils/leafletMap'
 import type { LatLon } from '@/utils/geoLocation'
 import type { ScoredPoi } from '@/utils/rankPoi'
 
@@ -114,13 +115,6 @@ function tooltipText(label: string) {
  * 导致 subdomains.length 抛错、zoomOffset 变 NaN（瓦片 URL 里的 {z} 变 "NaN" 全 404）。
  * 与 TripMapView 的处理保持一致。
  */
-function tileLayerOptions(cfg: TileConfig): L.TileLayerOptions {
-  const options: L.TileLayerOptions = { attribution: cfg.attribution, maxZoom: cfg.maxZoom }
-  if (cfg.subdomains !== undefined) options.subdomains = cfg.subdomains
-  if (cfg.tileSize !== undefined) options.tileSize = cfg.tileSize
-  if (cfg.zoomOffset !== undefined) options.zoomOffset = cfg.zoomOffset
-  return options
-}
 
 async function mountBaseMap() {
   if (!map) return
@@ -149,30 +143,7 @@ function drawMe() {
   if (meLayer) map.removeLayer(meLayer)
   meLayer = L.layerGroup().addTo(map)
   if (!props.me) return
-  const { lat, lon } = props.me
-  L.circle([lat, lon], {
-    radius: Math.max(props.accuracy, 60),
-    color: '#1d7afc',
-    weight: 1,
-    fillColor: '#1d7afc',
-    fillOpacity: 0.12,
-  }).addTo(meLayer)
-  L.marker([lat, lon], {
-    icon: L.divIcon({
-      className: 'it-me-wrap',
-      html: '<div class="it-me-dot"></div>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9],
-    }),
-    zIndexOffset: 1000,
-    interactive: false,
-    keyboard: false,
-  })
-    .bindTooltip(props.accuracy ? `${tr('我的位置', 'My location')} (±${Math.round(props.accuracy)} m)` : tr('我的位置', 'My location'), {
-      direction: 'top',
-      offset: [0, -12],
-    })
-    .addTo(meLayer)
+  drawMyLocation(meLayer, { ...props.me, accuracy: props.accuracy }, 'it', false)
 }
 
 function drawPlan() {
@@ -339,7 +310,7 @@ watch(
   inset: 0;
 }
 .map-service-state { position: absolute; top: 86px; left: 12px; z-index: 450; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--tt-border); border-radius: 8px; background: var(--tt-surface); color: var(--tt-text-secondary); font-size: 12px; }
-.map-service-state button { padding: 0 5px; min-height: 44px; border: 0; background: transparent; color: var(--tt-primary); font: inherit; text-decoration: underline; cursor: pointer; }
+.map-service-state button { padding: 0 5px; min-height: 44px; border: 0; background: transparent; color: var(--tt-ink); font: inherit; text-decoration: underline; cursor: pointer; }
 .map-tools {
   position: absolute;
   right: 12px;
@@ -350,11 +321,11 @@ watch(
   z-index: 500;
 }
 .map-tools button {
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   border-radius: 10px;
   min-height: 44px;
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   padding: 8px 12px;
   font-size: 13px;
   font-weight: 600;
@@ -362,7 +333,7 @@ watch(
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 .map-tools button.is-primary {
-  background: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary);
   color: var(--tt-on-primary);
   border-color: transparent;
 }
@@ -379,7 +350,7 @@ watch(
 .pick-crosshair {
   width: 26px;
   height: 26px;
-  border: 2px solid var(--tt-primary, var(--tt-primary));
+  border: 2px solid var(--tt-primary);
   border-radius: 50%;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
 }
@@ -394,7 +365,7 @@ watch(
 </style>
 
 <style>
-.it-me-dot { width: 18px; height: 18px; border: 3px solid #fff; border-radius: 50%; background: #1d7afc; box-shadow: 0 2px 7px #16284b55; }
+.it-me-dot { width: 18px; height: 18px; border: 3px solid #fff; border-radius: 50%; background: #1d7afc; box-shadow: 0 2px 7px color-mix(in srgb, var(--tt-ink) 33%, transparent); }
 .it-plan-point { display: grid; place-items: center; background: transparent; border: 0; }
 .it-plan-point span { display: grid; place-items: center; width: 27px; height: 27px; border: 2px solid var(--tt-surface); border-radius: 50%; background: var(--tt-primary); color: var(--tt-on-primary); box-shadow: 0 2px 6px #0005; font-size: 12px; font-weight: 750; }
 .it-plan-point.is-next span { width: 33px; height: 33px; background: var(--tt-accent-light); color: var(--tt-accent-ink); }
@@ -407,8 +378,8 @@ watch(
   height: 18px;
   border-radius: 50%;
   background: var(--tt-surface);
-  border: 3px solid var(--tt-primary, var(--tt-primary));
-  color: var(--tt-primary);
+  border: 3px solid var(--tt-primary);
+  color: var(--tt-ink);
   font-size: 10px;
   line-height: 12px;
   text-align: center;

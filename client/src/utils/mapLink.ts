@@ -25,14 +25,6 @@ export function getMapProvider(): MapProvider {
   return 'google'
 }
 
-export function setMapProvider(provider: MapProvider): void {
-  try {
-    localStorage.setItem(MAP_PROVIDER_KEY, provider)
-  } catch {
-    /* ignore */
-  }
-}
-
 function hasCoord(p: PlacePoint): boolean {
   return typeof p.lat === 'number' && Number.isFinite(p.lat) && typeof p.lon === 'number' && Number.isFinite(p.lon)
 }
@@ -58,15 +50,3 @@ export function mapMarkerUrl(place: PlacePoint, provider: MapProvider = getMapPr
   return `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
 }
 
-/** 导航（目的地）链接 */
-export function mapDirUrl(place: PlacePoint, provider: MapProvider = getMapProvider()): string {
-  const name = (place.name || '').trim()
-  if (!hasCoord(place)) return mapMarkerUrl(place, provider)
-  const lat = place.lat as number
-  const lon = place.lon as number
-  if (provider === 'amap') return `https://uri.amap.com/navigation?to=${lon},${lat},${encodeURIComponent(name)}`
-  if (provider === 'baidu') {
-    return `https://api.map.baidu.com/direction?destination=${lat},${lon}&mode=driving&output=html`
-  }
-  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`
-}

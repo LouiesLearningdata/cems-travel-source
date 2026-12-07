@@ -110,14 +110,14 @@ const precipitation = computed(() => {
 .weather-location, .weather-main p, .weather-reading span, .weather-rain { color: var(--tt-text-secondary); font-size: 12px; }
 .weather-location { overflow-wrap: anywhere; }
 .weather-reading { margin-top: 4px; }
-.weather-reading strong { color: var(--tt-primary); font-size: 21px; line-height: 1.13; font-variant-numeric: tabular-nums; }
+.weather-reading strong { color: var(--tt-ink); font-size: 21px; line-height: 1.13; font-variant-numeric: tabular-nums; }
 .weather-reading .weather-disclaimer { color: var(--tt-accent-ink); }
 .weather-main p { margin: 4px 0 0; }
 .weather-rain { display: grid; text-align: right; border-inline-start: 1px solid var(--tt-border); padding-inline-start: 8px; }
-.weather-rain strong { color: var(--tt-primary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.weather-rain strong { color: var(--tt-ink); font-size: 14px; font-variant-numeric: tabular-nums; }
 .intrip-weather button {
-  min-height: 44px; border: 0; background: none; color: var(--tt-primary);
+  min-height: 44px; border: 0; background: none; color: var(--tt-ink);
   font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer;
 }
-.intrip-weather button:focus-visible { outline: 2px solid var(--tt-accent); outline-offset: 2px; }
+.intrip-weather button:focus-visible { outline: 2px solid var(--tt-primary); outline-offset: 2px; }
 </style>

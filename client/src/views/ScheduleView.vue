@@ -1,9 +1,5 @@
 <script setup lang="ts">
 import { t, locale, formatDate, registerMessages } from '@/i18n'
-function formatRange(start: number, end: number): string {
-  const value = originalFormatRange(start, end)
-  return value === '全天' ? t('全天', 'All day') : value
-}
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -21,7 +17,7 @@ import {
   WEEKDAYS,
   MINUTES_PER_DAY,
   FULL_DAY_LABEL,
-  formatRange as originalFormatRange,
+  formatRange,
   hhmmToMinutes,
   minutesToHHMM,
   normalizeRange,
@@ -386,6 +382,14 @@ function openCalendarDate(value:unknown){
   selectDate(day)
 }
 
+const PHONE_QUERY = '(max-width: 760px)'
+/** Header ••• menu (R4): the import, export and trip actions that used to be four buttons. */
+function onHeadCommand(command: string) {
+  if (command === 'import') triggerUpload()
+  else if (command === 'link') openLinkImport()
+  else if (command === 'export') openExport()
+  else if (command === 'trips') openTripDialog()
+}
 function goToday() {
   const t = new Date()
   viewYear.value = t.getFullYear()
@@ -872,6 +876,8 @@ function confirmExport() {
 watch(()=>route.query.date,openCalendarDate)
 onMounted(async () => {
   openCalendarDate(route.query.date)
+  // Phones (R4): the agenda sits under the month, so open on today when no date was asked for.
+  if (!panelOpen.value && window.matchMedia(PHONE_QUERY).matches) goToday()
   void store.load()
   // 加载我参与的旅行提案（我发起的 + 我已接受的），用于日历覆盖层
   try {
@@ -904,25 +910,19 @@ registerMessages({
   <div class="calendar-page">
     <!-- 头部：标题 + 年月导航 -->
     <div class="page-head">
-      <div>
-        <h2>{{ t('我的排期', 'My schedule') }}</h2>
-        <p>{{ t('标记每天的忙碌时段（活动名称仅自己可见）· 拖动可选择日期区间', 'Mark your commitments (activity names stay private). Drag to select several dates.') }}</p>
-      </div>
-      <div class="head-actions">
-        <el-button @click="openTripDialog">{{ t('我的旅行', 'My trips') }}</el-button>
-        <input
-          ref="uploadRef"
-          type="file"
-          accept=".ics,.ical"
-          style="display: none"
-          @change="onFileChange"
-        />
-        <el-button @click="openExport">{{ t('导出日历', 'Export calendar') }}</el-button>
-        <el-button :loading="linkImporting" @click="openLinkImport">{{ t('链接导入', 'Import from link') }}</el-button>
-        <el-button type="primary" :loading="importing" @click="triggerUpload">
-          {{ importing ? t('解析中…', 'Reading…') : t('导入日历', 'Import calendar') }}
-        </el-button>
-      </div>
+      <h2>{{ t('日历', 'Calendar') }}</h2>
+      <input ref="uploadRef" type="file" accept=".ics,.ical" style="display: none" @change="onFileChange" />
+      <el-dropdown trigger="click" placement="bottom-end" @command="onHeadCommand">
+        <button type="button" class="more-btn" :aria-label="t('更多操作', 'More actions')" :disabled="importing || linkImporting"><span aria-hidden="true">•••</span></button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="import">{{ importing ? t('解析中…', 'Reading…') : t('导入日历', 'Import calendar') }}</el-dropdown-item>
+            <el-dropdown-item command="link">{{ t('链接导入', 'Import from link') }}</el-dropdown-item>
+            <el-dropdown-item command="export">{{ t('导出日历', 'Export calendar') }}</el-dropdown-item>
+            <el-dropdown-item command="trips" divided>{{ t('新建旅行或加入旅行', 'New or join a trip') }}</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
     </div>
 
     <!-- 我的旅行：创建个人提案（一人也能成团）或凭邀请码加入他人旅行 -->
@@ -1167,17 +1167,19 @@ registerMessages({
     <div class="tt-card calendar-container">
       <!-- 导航栏 -->
       <div class="cal-nav">
-        <button class="nav-btn" @click="prevMonth">&lsaquo;</button>
         <span class="nav-label">{{ yearMonthLabel }}</span>
-        <button class="nav-btn" @click="nextMonth">&rsaquo;</button>
-        <button class="today-btn" @click="goToday">{{ t('今天', 'Today') }}</button>
+        <div class="nav-group">
+          <button class="nav-btn" :aria-label="t('上个月', 'Previous month')" @click="prevMonth">&lsaquo;</button>
+          <button class="today-btn" @click="goToday">{{ t('今天', 'Today') }}</button>
+          <button class="nav-btn" :aria-label="t('下个月', 'Next month')" @click="nextMonth">&rsaquo;</button>
+        </div>
       </div>
 
       <!-- 图例 -->
       <div class="cal-legend">
-        <span class="legend-item"><span class="legend-dot dot-busy"></span>{{ t('忙碌时段', 'Busy periods') }}</span>
-        <span class="legend-item"><span class="legend-dot dot-trip-pending"></span>{{ t('旅行提案（待定）', 'Pending travel proposal') }}</span>
-        <span class="legend-item"><span class="legend-dot dot-trip-confirmed"></span>{{ t('已成团旅行', 'Confirmed group trip') }}</span>
+        <span class="legend-item"><span class="legend-dot dot-trip-confirmed"></span>{{ t('旅行', 'Trips') }}</span>
+        <span class="legend-item"><span class="legend-dot dot-trip-pending"></span>{{ t('待定旅行', 'Proposed trips') }}</span>
+        <span class="legend-item"><span class="legend-dot dot-busy"></span>{{ t('忙碌时段', 'Commitments') }}</span>
       </div>
 
       <!-- 星期头 -->
@@ -1206,6 +1208,11 @@ registerMessages({
         >
           <span class="day-num" :class="{ 'today-num': day.isToday }">
             {{ day.dayNum }}
+          </span>
+          <span class="day-dots" aria-hidden="true">
+            <i v-if="tripForDay(day)?.status === 'confirmed'" class="dot-trip-confirmed"></i>
+            <i v-if="tripForDay(day)?.status === 'pending'" class="dot-trip-pending"></i>
+            <i v-if="store.datesWithSchedules.has(day.dateString)" class="dot-busy"></i>
           </span>
           <div v-if="tripForDay(day)" class="day-trip-badge" :class="tripForDay(day)?.status">
             <span class="trip-badge-text">🧳 {{ tripForDay(day)?.proposal.destination }}</span>
@@ -1250,8 +1257,8 @@ registerMessages({
       >
         <div class="panel-header">
           <div>
-            <strong>{{ selectedDay.dateString }}</strong>
-            <span class="panel-weekday">（{{ t(WEEKDAYS[selectedDay.date.getDay()]) }}）</span>
+            <strong>{{ formatDate(selectedDay.date, { weekday: 'short', day: 'numeric', month: 'short' }) }}</strong>
+            <span class="panel-weekday"> · {{ t(`${daySchedules.length} 项`, `${daySchedules.length} ${daySchedules.length === 1 ? 'item' : 'items'}`) }}</span>
           </div>
           <button class="close-btn" @click="closePanel">&times;</button>
         </div>
@@ -1417,7 +1424,7 @@ registerMessages({
 
 .page-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
@@ -1446,8 +1453,6 @@ registerMessages({
 }
 
 .today-btn {
-  order: -1;
-  margin-right: 8px;
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--tt-border);
@@ -1591,7 +1596,7 @@ registerMessages({
 }
 .sched-trip-tip {
   font-size: 11px;
-  color: var(--tt-text-secondary, #999);
+  color: var(--tt-text-secondary);
   white-space: nowrap;
 }
 .cal-cell.day-cell:hover {
@@ -1713,13 +1718,13 @@ registerMessages({
   border: none;
 }
 .legend-dot.dot-busy {
-  background: #ea4335;
+  background: var(--tt-success);
 }
 .legend-dot.dot-trip-pending {
-  background: #fbbc04;
+  background: var(--tt-accent);
 }
 .legend-dot.dot-trip-confirmed {
-  background: #9c27b0;
+  background: var(--tt-primary);
 }
 
 /* ---- 批量表单 ---- */
@@ -1739,7 +1744,7 @@ registerMessages({
 }
 .batch-range {
   font-weight: 700;
-  color: var(--tt-primary);
+  color: var(--tt-ink);
 }
 
 /* ---- 导出表单 ---- */
@@ -1762,7 +1767,7 @@ registerMessages({
   color: var(--tt-text-secondary);
 }
 .export-count strong {
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   font-size: 15px;
 }
 .export-tip {
@@ -1832,7 +1837,7 @@ registerMessages({
 .subs-url {
   margin-top: 2px;
   font-size: 12px;
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   word-break: break-all;
 }
 .subs-meta {
@@ -1903,7 +1908,7 @@ registerMessages({
 }
 .close-btn:hover {
   background: var(--tt-primary-light);
-  color: var(--tt-primary);
+  color: var(--tt-ink);
 }
 
 .schedule-list {
@@ -1928,7 +1933,7 @@ registerMessages({
   background: var(--tt-primary-light);
 }
 .sched-trip-link .sched-trip-tip {
-  color: var(--tt-primary);
+  color: var(--tt-ink);
   font-weight: 600;
 }
 .sched-info {
@@ -2025,7 +2030,6 @@ registerMessages({
 
   /* 页面头部 */
   .page-head {
-    flex-direction: column;
     gap: 12px;
   }
   .page-head p {
@@ -2187,4 +2191,32 @@ registerMessages({
 
 .calendar-container{max-width:none;background:var(--tt-surface);border:1px solid var(--tt-border);border-radius:10px;box-shadow:none;padding:22px 24px}.page-head{padding:5px 0 8px;margin-bottom:26px}.page-head h2{font-size:31px;font-weight:750;letter-spacing:-.03em}.page-head p{font-size:12px;line-height:1.9;margin-top:10px}.head-actions{gap:8px;flex-wrap:wrap;justify-content:flex-end}.head-actions .el-button{font-size:11px}.nav-label{font-family:'DM Sans',var(--tt-font-sans);font-size:24px;font-weight:600;color:var(--tt-ink)}.today-btn{border-radius:6px;background:var(--tt-surface);font-size:11px}.cal-nav{margin-bottom:24px}.nav-btn{color:var(--tt-text-secondary)}.calendar-page :deep(.el-tabs__item){font-size:12px}
 @media(max-width:760px){.calendar-container{padding:15px 9px;border-radius:8px}.page-head h2{font-size:27px}.page-head p{font-size:11px}.head-actions{justify-content:flex-start}.head-actions .el-button+.el-button{margin-left:0}.nav-label{font-size:21px}.cal-nav{padding:0 4px;gap:5px;flex-wrap:wrap}.today-btn{padding:8px 10px}}
+
+/* R4 (Figma 147:1387): one header row, one nav row, dots on phones */
+.more-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--tt-border);border-radius:var(--tt-radius-full);background:var(--tt-surface);color:var(--tt-ink);font-size:14px;letter-spacing:.08em;cursor:pointer}
+.more-btn:disabled{opacity:.5;cursor:default}
+.cal-nav{justify-content:space-between}
+.nav-group{display:flex;align-items:center;gap:var(--tt-space-sm)}
+.nav-group .nav-btn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--tt-border);border-radius:var(--tt-radius-full);background:var(--tt-surface);font-size:20px;line-height:1}
+.legend-dot{border-radius:var(--tt-radius-full)}
+.day-dots{display:none}
+@media(max-width:760px){
+  .calendar-container .cal-nav{flex-wrap:nowrap;padding:0 4px}
+  .calendar-container .nav-label{font-size:19px;white-space:nowrap}
+  .calendar-container .cal-cell,.calendar-container .cal-grid{border:0;box-shadow:none}
+  .calendar-container .cal-cell.head{background:transparent;font-size:11px;color:var(--tt-text-muted)}
+  .calendar-container .cal-cell.day-cell{min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border-color:transparent}
+  .calendar-container .cal-cell.day-cell .day-trip-badge,.calendar-container .cal-cell.day-cell .day-activities{display:none}
+  .calendar-container .cal-cell.day-cell .day-num{display:grid;place-items:center;width:32px;height:32px;margin:0;border-radius:var(--tt-radius-full);font-size:15px;font-weight:500;color:var(--tt-ink);background:transparent}
+  .calendar-container .cal-cell.day-cell.other-month .day-num{color:var(--tt-text-muted)}
+  .calendar-container .cal-cell.day-cell.today .day-num{box-shadow:inset 0 0 0 2px var(--tt-primary);color:var(--tt-ink)}
+  .calendar-container .cal-cell.day-cell.selected .day-num{background:var(--tt-ink);color:var(--tt-bg);box-shadow:none}
+  .calendar-container .cal-cell.day-cell[class],.calendar-container .cal-cell.day-cell[class]:hover{background:transparent;box-shadow:none}
+  .day-dots{display:flex;gap:3px;height:5px}
+  .day-dots i{width:5px;height:5px;border-radius:var(--tt-radius-full)}
+  .day-dots .dot-trip-confirmed{background:var(--tt-primary)}
+  .day-dots .dot-trip-pending{background:var(--tt-accent)}
+  .day-dots .dot-busy{background:var(--tt-success)}
+  .detail-panel{position:static;width:auto;max-height:none;margin-top:var(--tt-space-lg);padding:var(--tt-space-base);box-shadow:none;border:1px solid var(--tt-border)}
+}
 </style>

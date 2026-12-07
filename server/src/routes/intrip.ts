@@ -73,7 +73,7 @@ intripRouter.post('/chat', async (req, res) => {
       res.status(400).json({ error: { code: 'bad_request', message: '请求体格式错误' } });
       return;
     }
-    // 显式失败：不走兜底文案，前端会提示用户重试（见 SPEC-InTripMode.md §12）
+    // 显式失败：不走兜底文案，前端会提示用户重试（见 docs/archive/SPEC-InTripMode.md §12）
     sendError(res, error);
   }
 });

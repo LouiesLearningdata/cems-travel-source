@@ -113,16 +113,16 @@ function openMap() {
   display: flex;
   gap: 10px;
   padding: 8px;
-  border: 1px solid var(--tt-border-light, #f5f0ee);
-  border-radius: var(--tt-radius-md, 12px);
-  background: var(--tt-surface, #fff);
+  border: 1px solid var(--tt-border-light);
+  border-radius: var(--tt-radius-md);
+  background: var(--tt-surface);
 }
 .place-card.dragging {
-  box-shadow: var(--tt-shadow-lg, 0 12px 32px rgba(0, 0, 0, 0.08));
+  box-shadow: var(--tt-shadow-lg);
 }
 .pc-handle {
   cursor: grab;
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
   font-size: 16px;
   align-self: center;
 }
@@ -133,7 +133,7 @@ function openMap() {
   overflow: hidden;
   flex-shrink: 0;
   position: relative;
-  background: var(--tt-surface-hover, #f2f0ee);
+  background: var(--tt-surface-hover);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,16 +174,16 @@ function openMap() {
 .pc-name {
   font-weight: 700;
   font-size: 13px;
-  color: var(--tt-ink, #222);
+  color: var(--tt-ink);
 }
 .pc-dur {
   font-size: 11px;
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
   flex-shrink: 0;
 }
 .pc-desc {
   font-size: 12px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   line-height: 1.5;
   margin: 3px 0 4px;
   display: -webkit-box;
@@ -207,8 +207,8 @@ function openMap() {
 }
 .pc-map {
   border: none;
-  background: var(--tt-primary-soft, rgba(255, 56, 92, 0.08));
-  color: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary-soft);
+  color: var(--tt-ink);
   font-size: 11px;
   border-radius: 9999px;
   padding: 3px 10px;
@@ -216,7 +216,7 @@ function openMap() {
 }
 .pc-tips {
   font-size: 11px;
-  color: var(--tt-warning, #b85200);
+  color: var(--tt-warning);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -224,12 +224,12 @@ function openMap() {
 .pc-name{border:0;background:none;text-align:left;padding:0;cursor:pointer;font-family:inherit;overflow-wrap:anywhere;color:var(--tt-text)}
 .place-card{border:0;padding:12px}.pc-actions{flex-wrap:wrap}.pc-map{min-height:32px;font-size:12px}.pc-tips{white-space:normal;font-size:12px}.pc-dur{font-size:12px;color:var(--tt-text-secondary)}.pc-name-row{flex-wrap:wrap}.pc-transport{font-size:12px;color:var(--tt-text-secondary);background:var(--tt-surface-soft)}
 @media(max-width:420px){.pc-img-wrap{width:52px;height:52px}.pc-name{font-size:14px}}
-.pc-intro{margin:4px 0 0;font-size:13px;line-height:1.75;color:var(--tt-ink-soft,#364662);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc-intro{margin:4px 0 0;font-size:13px;line-height:1.75;color:var(--tt-ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pc-intro.open{display:block}
-.pc-intro.loading{color:var(--tt-text-muted,#6c7482);background:linear-gradient(90deg,var(--tt-surface-soft,#f2f1ea),var(--tt-surface-hover,#ededE6),var(--tt-surface-soft,#f2f1ea));background-size:200% 100%;animation:pc-shine 1.6s linear infinite;border-radius:6px;padding:4px 8px}
+.pc-intro.loading{color:var(--tt-text-muted);background:linear-gradient(90deg,var(--tt-surface-soft),var(--tt-surface-hover),var(--tt-surface-soft));background-size:200% 100%;animation:pc-shine 1.6s linear infinite;border-radius:6px;padding:4px 8px}
 @keyframes pc-shine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.pc-intro.loading{animation:none}}
-.pc-intro-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:2px;font-size:11px;color:var(--tt-text-muted,#6c7482)}
-.pc-more{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--tt-primary,#16284b);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.pc-intro-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:2px;font-size:11px;color:var(--tt-text-muted)}
+.pc-more{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--tt-ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .pc-sources a{color:inherit}
 </style>

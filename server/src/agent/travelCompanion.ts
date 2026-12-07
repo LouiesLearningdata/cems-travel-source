@@ -6,12 +6,16 @@ import type { Context } from '@earendil-works/pi-ai';
 import { LlmError } from '../llm.js';
 import { runMainAgent } from './mainAgent.js';
 import { retainBookingSources } from './bookingSources.js';
+import { config } from '../config.js';
+import { supplierSearchPrompt } from './supplierSearchPrompt.js';
+import { TRAVELLER_CONTEXT_PROMPT } from '../../shared/travellerContext.js';
 import { combineSignals } from '../utils/abort.js';
 import { extractJson } from '../utils/http.js';
 import { destinationInfo, localDate, type TripRecord, type WeatherReview } from '../../shared/travel.js';
 import { EMERGENCY_PROMPT, detectEmergencies, emergencyBriefs } from '../../shared/emergencyPlaybooks.js';
 import { KNOWLEDGE_TOOL_PROMPT } from '../../shared/knowledgeQuery.js';
 import { buildCompanionAdjustment, parseCompanionResult, parseCompanionToolCall, type CompanionPayload, type CompanionResult } from '../../shared/travelCompanion.js';
+import { hideInternalIds } from './replyCleanup.js';
 
 const SYSTEM_PROMPT = `
 ${PEER_ROUTE_PROMPT}
@@ -62,10 +66,13 @@ export async function chatTravelCompanion(
       saved_trip:{ id:trip.id, version:trip.version, destination:destinationInfo[trip.data.destination].name, title:trip.data.title, startDate:trip.data.startDate, endDate:trip.data.endDate, timeZone:trip.data.timeZone, needs:trip.data.needs, pace:trip.data.pace, budget:trip.data.budget, currency:trip.data.currency, travelerCount:trip.data.travelerCount, departure:trip.data.departure, customDestination:trip.data.customDestination, itinerary:trip.data.itinerary, stays:trip.data.stays },
       latest_saved_weather:latestWeather,
       supplied_location:payload.location ?? null,
+      ...(payload.traveller ? { traveller:payload.traveller } : {}),
       conversation_history:payload.history,
       browser_observations:payload.observations,
     }) }],
   };
+  if (payload.traveller) context.systemPrompt += TRAVELLER_CONTEXT_PROMPT;
+  context.systemPrompt += supplierSearchPrompt();
   const budget = combineSignals(AbortSignal.timeout(90000), signal);
   const delegationBudget = { remaining: 3 };
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -76,7 +83,7 @@ export async function chatTravelCompanion(
       if (!Array.isArray(parsed.tool_calls) || parsed.tool_calls.length > 2) throw new Error('Invalid tool calls');
       const calls = parsed.tool_calls.map(parseCompanionToolCall);
       if (calls.length && parsed.changes != null) throw new Error('Read before proposing changes');
-      const answer = parseCompanionResult({ reply:parsed.reply, tool_calls:calls, adjustment:buildCompanionAdjustment(parsed.changes, trip, payload.observations) }, trip);
+      const answer = parseCompanionResult({ reply:typeof parsed.reply==="string"?hideInternalIds(parsed.reply):parsed.reply, tool_calls:calls, adjustment:buildCompanionAdjustment(parsed.changes, trip, payload.observations) }, trip);
       if (!answer.tool_calls.length && !answer.adjustment) answer.reply = retainBookingSources(answer.reply, payload.observations, payload.locale, 8000);
       if(!answer.tool_calls.length)answer.reply=retainDayTourSources(answer.reply,payload.observations,payload.locale,8000);
       if (!calls.length) {

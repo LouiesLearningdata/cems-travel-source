@@ -31,7 +31,7 @@ const tr = (text: Bilingual) => t(text.zh, text.en)
 </template>
 
 <style scoped>
-.emergency{display:grid;gap:7px;margin-top:8px;padding:10px 12px;border:1px solid #e9c3b0;border-radius:11px;background:#fff8f3;color:#16284b;font-size:.76rem;line-height:1.45;text-align:left}
+.emergency{display:grid;gap:7px;margin-top:8px;padding:10px 12px;border:1px solid #e9c3b0;border-radius:11px;background:#fff8f3;color:var(--tt-ink);font-size:.76rem;line-height:1.45;text-align:left}
 .emergency header{display:flex;gap:6px;align-items:center;font-size:.8rem}
 .emergency ol,.emergency ul{margin:2px 0 0;padding-left:1.2em}
 .emergency p{margin:0}

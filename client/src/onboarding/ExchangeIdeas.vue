@@ -15,9 +15,13 @@ const props = defineProps<{
   revision: number
   semesterId?: string
   editTimetable?: boolean
+  /** Onboarding: the timetable is added after the first trip, so do not send the user there now. */
+  timetableLater?: boolean
   profileLayout?: boolean
   selectedNames?: string[]
   selectionDisabled?: boolean
+  /** Onboarding phone layout: segmented ranges, swipeable cards with a heart, and one ticket for the chosen city. */
+  compact?: boolean
 }>()
 const emit = defineEmits<{
   toggle: [place: OnboardingRecommendation]
@@ -50,11 +54,15 @@ const longLimit = flightMinutesByTier.long_flight[1] / 60
 const featuredCountries = ['GB','IS']
 const countries = computed(() => exchangeCountryOptions(locale.value, destinationCountry.value)
   .filter(option => !featuredCountries.includes(option.code)))
-const tiers = computed(() => ({
+const tiers = computed(() => props.compact ? {
+  rail: { label: t('火车当日往返', 'Same-day train'), detail: '' },
+  short_flight: { label: t(`直飞 ≤${shortLimit} 小时`, `Nonstop ≤${shortLimit} h`), detail: '' },
+  long_flight: { label: t(`${shortLimit}–${longLimit} 小时航班`, `${shortLimit}–${longLimit} h flight`), detail: '' },
+} : {
   rail: { label: t('火车当日往返', 'Same-day train'), detail: t('单程 ≤ 4 小时，往返 ≤ 8 小时', 'Up to 4 hr each way, 8 hr return') },
   short_flight: { label: t(`直飞 ${shortLimit} 小时以内`, `Nonstop · up to ${shortLimit} hr`), detail: t('适合几天的短假', 'For a short break') },
   long_flight: { label: t(`直飞 ${shortLimit}–${longLimit} 小时`, `Nonstop · ${shortLimit}–${longLimit} hr`), detail: t(`超过 ${shortLimit} 小时，适合长假`, `Over ${shortLimit} hr, for a longer break`) },
-}))
+})
 const cities = computed(() => result.value?.ideas || [])
 const routePreviews = computed(() => result.value?.routePreviews || [])
 const resultCount = computed(() => cities.value.length + routePreviews.value.length)
@@ -73,6 +81,7 @@ const hasPublishedRail = computed(() => currentRoute.value?.mode === 'rail' && !
 const calendarMessage = computed(() => {
   const availability = result.value?.availability
   if (!availability) return ''
+  if (props.timetableLater && (availability.status === 'review_needed' || availability.status === 'dates_needed')) return t('先按示例日期查看路线；保存第一份行程后，可以再加课表来筛选日期。', 'Routes use an example date. After your first trip is saved, you can add your timetable to find dates that fit.')
   if (availability.status === 'review_needed') return t('确认课表后，这里会显示可考虑的日期。', 'Review your timetable to see dates you could consider.')
   if (availability.status === 'dates_needed') return t('填写交换起止时间后，即可筛选日期。', 'Add your exchange dates to find possible travel windows.')
   if (availability.status === 'outside_coverage') return t('当前课表没有覆盖接下来的日期。', 'Your reviewed timetable does not cover any upcoming dates.')
@@ -110,6 +119,12 @@ function routeLabel(route: IdeaRoute) {
   return route.mode === 'rail'
     ? t('往返 ' + duration(route.outbound.minutes + route.inbound.minutes), duration(route.outbound.minutes + route.inbound.minutes) + ' return')
     : route.origin.code + ' → ' + route.destination.code + ' · ' + t('约 ', 'Approx. ') + duration(route.minutes)
+}
+/** One-way time for a card, e.g. "1 hr 53 min by train". */
+function cardLabel(route: IdeaRoute) {
+  return route.mode === 'rail'
+    ? t('火车 ' + duration(route.outbound.minutes), duration(route.outbound.minutes) + ' by train')
+    : t('直飞 ' + duration(route.minutes), duration(route.minutes) + ' nonstop')
 }
 function chooseCity(id: string) {
   cityId.value = id
@@ -258,8 +273,8 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
 </script>
 
 <template>
-  <section class="exchange-ideas" :class="{ 'exchange-profile': profileLayout }" aria-labelledby="exchange-ideas-title" :aria-busy="busy">
-    <header class="exchange-ideas-header">
+  <section class="exchange-ideas" :class="{ 'exchange-profile': profileLayout, compact }" aria-labelledby="exchange-ideas-title" :aria-busy="busy">
+    <header v-if="!compact" class="exchange-ideas-header">
       <div class="exchange-ideas-title">
         <h2 id="exchange-ideas-title">{{ t('从交换地出发', 'Ideas from your exchange base') }}</h2>
         <span v-if="baseName"><TravelIcon name="pin" :size="16" />{{ result?.base?.name || baseName }}</span>
@@ -268,8 +283,8 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
 
     <div class="exchange-tiers" :aria-label="t('出行方式', 'Travel range')" role="group">
       <button v-for="id in ideaTiers" :key="id" :aria-pressed="tier === id" type="button" @click="changeTier(id)">
-        <TravelIcon :name="id === 'rail' ? 'train' : id === 'short_flight' ? 'plane' : 'globe'" :size="19" />
-        <span><strong>{{ tiers[id].label }}</strong><small>{{ tiers[id].detail }}</small></span>
+        <TravelIcon v-if="!compact" :name="id === 'rail' ? 'train' : id === 'short_flight' ? 'plane' : 'globe'" :size="19" />
+        <span><strong>{{ tiers[id].label }}</strong><small v-if="tiers[id].detail">{{ tiers[id].detail }}</small></span>
       </button>
     </div>
 
@@ -281,10 +296,13 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
           <option v-for="item in countries" :key="item.code" :value="item.code">{{ item.name }}</option>
         </select>
       </label>
-      <span>{{ t('按单程飞行时间分档，机场接驳另计。', 'Ranges use one-way flight time. Airport transfers are separate.') }}</span>
+      <span v-if="!compact">{{ t('按单程飞行时间分档，机场接驳另计。', 'Ranges use one-way flight time. Airport transfers are separate.') }}</span>
     </div>
 
-    <div v-if="busy" class="exchange-status" role="status">
+    <div v-if="busy && compact && !refreshing" class="exchange-skeletons" role="status">
+      <span class="exchange-sr">{{ t('正在核对路线…', 'Checking routes…') }}</span><i /><i /><i />
+    </div>
+    <div v-else-if="busy" class="exchange-status" role="status">
       <span class="exchange-spinner" />{{ refreshing ? t('正在查找更多路线…', 'Finding more routes…') : tier === 'rail'
         ? t('正在核对火车去程、回程和景点…', 'Checking trains in both directions and finding sights…')
         : t('正在查机场接驳、直飞航线和景点…', 'Checking airport transfers, nonstop routes and sights…') }}
@@ -313,7 +331,7 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
         @click="changeTier(tier === 'short_flight' ? 'long_flight' : 'short_flight')">{{ t('查看另一档直飞', 'Check the other flight range') }}</button>
     </div>
 
-    <section v-if="result?.base" class="exchange-dates" :aria-label="t('课表空档', 'Timetable windows')">
+    <section v-if="result?.base && !compact" class="exchange-dates" :aria-label="t('课表空档', 'Timetable windows')">
       <TravelIcon name="calendar" :size="22" />
       <div class="exchange-dates-copy">
         <strong>{{ t('课表空档', 'Timetable windows') }}</strong>
@@ -328,7 +346,7 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
             @click="showMoreDates = !showMoreDates">{{ showMoreDates ? t('收起日期', 'Show fewer dates') : t('更多日期', 'More dates') }}</button>
           <p v-if="railWindowsUnavailable">{{ t('这些日期还太远，先参考下面的近期班次。', 'These dates are beyond the train search window. The routes below use a nearer example date.') }}</p>
         </template>
-        <button v-if="result.availability.status !== 'reviewed' && (!semesterId || editTimetable)" type="button" class="exchange-link" @click="emit('edit', 1)">{{ t('查看我的课表', 'Review my timetable') }}</button>
+        <button v-if="!timetableLater && result.availability.status !== 'reviewed' && (!semesterId || editTimetable)" type="button" class="exchange-link" @click="emit('edit', 1)">{{ t('查看我的课表', 'Review my timetable') }}</button>
       </div>
       <label v-if="tier !== 'rail'" class="exchange-duration">{{ t('连休天数', 'Days off') }}
         <select :value="durationDays" @change="changeDays">
@@ -366,16 +384,42 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
           <div class="exchange-city-image">
             <ExchangeIdeaPhoto v-if="idea.photo" :photo="idea.photo" :width="480" eager />
             <div v-else class="exchange-photo-fallback"><TravelIcon name="map" :size="23" /></div>
+            <button v-if="compact" type="button" class="exchange-heart" :aria-pressed="selectedIds.includes(idea.wish.id)"
+              :aria-label="(selectedIds.includes(idea.wish.id) ? t('从心愿清单移除', 'Remove from wishlist') : t('加入心愿清单', 'Save to wishlist')) + ' · ' + idea.wish.name"
+              @click="emit('toggle', idea.wish)"><TravelIcon name="heart" :size="18" /></button>
           </div>
           <button type="button" :aria-pressed="idea.wish.id === active.wish.id" @click="chooseCity(idea.wish.id)">
-            <span>{{ country(idea.wish.country) }}<TravelIcon v-if="selectedIds.includes(idea.wish.id)" name="heart" :size="15" /></span>
+            <span>{{ country(idea.wish.country) }}<TravelIcon v-if="!compact && selectedIds.includes(idea.wish.id)" name="heart" :size="15" /></span>
             <strong>{{ idea.wish.name }}</strong>
-            <small>{{ routeLabel(idea.route) }}</small>
+            <small>{{ compact ? cardLabel(idea.route) : routeLabel(idea.route) }}</small>
           </button>
         </article>
       </div>
 
-      <div v-if="!profileLayout || profileDetails" :id="profileLayout ? 'exchange-profile-route-details' : undefined">
+      <Transition name="exchange-swap" mode="out-in">
+      <article v-if="compact" :key="active.wish.id" class="exchange-ticket" :aria-label="active.wish.name">
+        <header>
+          <h3>{{ active.wish.name }}</h3>
+          <button type="button" class="exchange-wish" :aria-pressed="selectedIds.includes(active.wish.id)" @click="emit('toggle', active.wish)">
+            <TravelIcon :name="selectedIds.includes(active.wish.id) ? 'check' : 'heart'" :size="15" />
+            {{ selectedIds.includes(active.wish.id) ? t('已在心愿清单', 'On your wishlist') : t('加入心愿清单', 'Save to wishlist') }}
+          </button>
+        </header>
+        <dl v-if="active.route.mode === 'rail'">
+          <div><dt>{{ t('去程', 'Out') }}</dt><dd><strong>{{ active.route.date ? clock(active.route.outbound.departure) + ' → ' + clock(active.route.outbound.arrival) : duration(active.route.outbound.minutes) }}</strong><small>{{ active.route.outbound.from }} → {{ active.route.outbound.to }}<template v-if="active.route.outbound.lines.length"> · {{ active.route.outbound.lines.join(' / ') }}</template></small></dd></div>
+          <div><dt>{{ t('回程', 'Back') }}</dt><dd><strong>{{ active.route.date ? clock(active.route.inbound.departure) + ' → ' + clock(active.route.inbound.arrival) : duration(active.route.inbound.minutes) }}</strong><small>{{ active.route.inbound.from }} → {{ active.route.inbound.to }}<template v-if="active.route.inbound.lines.length"> · {{ active.route.inbound.lines.join(' / ') }}</template></small></dd></div>
+        </dl>
+        <dl v-else>
+          <div><dt>{{ t('航班', 'Flight') }}</dt><dd><strong>{{ active.route.origin.code }} → {{ active.route.destination.code }} · {{ duration(active.route.minutes) }}</strong><small>{{ t('到机场', 'To airport') }} {{ duration(active.route.access.minutes) }} · {{ active.route.access.lines.join(' / ') }}</small></dd></div>
+        </dl>
+        <p><template v-if="active.route.mode === 'rail' && active.route.visitMinutes !== null">{{ t('当地停留 ' + duration(active.route.visitMinutes), duration(active.route.visitMinutes) + ' in town') }} · </template>{{ active.wish.description }}</p>
+        <footer>
+          <span v-if="active.route.mode === 'rail' && active.route.date">{{ result.sampleInCalendar ? t('来自课表空档', 'From your timetable') : t('示例日期 ' + dateLabel(active.route.date), 'Sample date ' + dateLabel(active.route.date)) }}</span>
+          <a :href="active.route.source.url" target="_blank" rel="noopener noreferrer">{{ active.route.mode === 'rail' && active.route.date ? t('查交通', 'View transit') : active.route.source.label }} ↗</a>
+        </footer>
+      </article>
+      </Transition>
+      <div v-if="!compact && (!profileLayout || profileDetails)" :id="profileLayout ? 'exchange-profile-route-details' : undefined">
       <div class="exchange-explore">
         <article class="exchange-city-detail" :aria-label="active.wish.name">
           <header>
@@ -570,7 +614,7 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
   .exchange-profile .exchange-tiers button { min-height: 78px; }
   .exchange-profile-cities { grid-template-columns: minmax(0, 1fr); }
 }
-.exchange-ideas{--ideas-line:#d7ded6;--ideas-green:#285e55;--ideas-surface:var(--tt-surface,#fffdf8);min-width:0;margin:26px 0 24px;color:var(--tt-primary)}
+.exchange-ideas{--ideas-line:#d7ded6;--ideas-green:#285e55;--ideas-surface:var(--tt-surface);min-width:0;margin:26px 0 24px;color:var(--tt-ink)}
 .exchange-ideas-header,.exchange-ideas-title{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
 .exchange-ideas-title h2{font-size:clamp(21px,2.6vw,30px);line-height:1.3;margin:0}
 .exchange-ideas-title span{display:inline-flex;align-items:center;gap:4px;color:var(--ideas-green);font-size:14px;font-weight:650}
@@ -634,14 +678,14 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
 .exchange-sights h3{margin:0;font-size:20px}
 .exchange-sight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:12px}
 .exchange-sight-image{height:clamp(112px,15vw,166px);position:relative}
-.exchange-sight-image>button{position:absolute;right:8px;top:8px;border:0;border-radius:7px;color:var(--tt-primary);background:var(--ideas-surface);display:grid;place-items:center;min-height:36px;min-width:36px;cursor:pointer}
+.exchange-sight-image>button{position:absolute;right:8px;top:8px;border:0;border-radius:7px;color:var(--tt-ink);background:var(--ideas-surface);display:grid;place-items:center;min-height:36px;min-width:36px;cursor:pointer}
 .exchange-sight-title{display:flex;align-items:center;gap:8px;padding-bottom:4px}
 .exchange-sight-title strong{font-size:14px;flex:1;overflow-wrap:anywhere}
 .exchange-sight-title>span{display:grid;place-items:center;border-radius:50%;height:22px;min-width:22px;background:#eaf0e9;color:var(--ideas-green);font-size:12px;font-weight:700}
 .exchange-sight-title svg{color:var(--ideas-green);flex:none}
 .exchange-sight-grid p{font-size:12px;line-height:1.6;padding:0 13px;margin:4px 0 7px}
 .exchange-sight-grid article>a{display:inline-block;margin:0 13px 12px}
-.exchange-photo-dialog{width:min(840px,calc(100vw - 28px));max-height:88dvh;border:0;border-radius:12px;padding:0;background:var(--ideas-surface);color:var(--tt-primary);overflow:auto}
+.exchange-photo-dialog{width:min(840px,calc(100vw - 28px));max-height:88dvh;border:0;border-radius:12px;padding:0;background:var(--ideas-surface);color:var(--tt-ink);overflow:auto}
 .exchange-photo-dialog::backdrop{background:#102033ce}
 .exchange-photo-dialog form{position:absolute;z-index:1;right:8px;top:8px}
 .exchange-photo-dialog .idea-photo{height:min(72vh,620px)}
@@ -649,4 +693,53 @@ onBeforeUnmount(() => { clearTimeout(pending); controller?.abort() })
 .exchange-photo-dialog p{margin:0;padding:10px 14px;font-size:14px}
 @media(max-width:820px){.exchange-explore{grid-template-columns:1fr}.exchange-city-detail{order:1}.exchange-explore>:deep(.exchange-map){border-bottom:1px solid var(--ideas-line)}}
 @media(max-width:580px){.exchange-tiers button{flex-direction:column;align-items:flex-start;padding:9px 8px;gap:6px;min-height:86px}.exchange-tiers strong{font-size:12px}.exchange-tiers small{font-size:10px}.exchange-cities{grid-auto-columns: minmax(145px,62%);gap:8px}.exchange-cities:has(.exchange-city-card:only-child){grid-auto-columns:1fr}.exchange-sight-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.exchange-sight-title{padding-left:7px;padding-right:7px;gap:4px}.exchange-sight-title strong{font-size:12px}.exchange-sight-title svg{width:12px}.exchange-sight-grid p{padding:0 8px}.exchange-sight-grid article>a{margin-left:8px}.exchange-dates{padding:11px}.exchange-dates-copy{min-width:min(205px,70%)}}
+/* Compact onboarding layout (OnboardingView step 2) */
+.exchange-ideas.compact{margin:4px 0 16px;color:var(--tt-ink)}
+.compact .exchange-tiers{gap:4px;padding:4px;margin:8px 0 14px;border-radius:var(--tt-radius-lg);background:var(--tt-surface-soft)}
+.compact .exchange-tiers button{min-height:44px;padding:0 6px;justify-content:center;text-align:center;border:0;border-radius:var(--tt-radius-sm);background:none;color:var(--tt-text-secondary);transition:background-color var(--tt-transition-fast),color var(--tt-transition-fast)}
+.compact .exchange-tiers button[aria-pressed=true]{background:var(--tt-surface);color:var(--tt-ink);box-shadow:var(--tt-shadow-sm)}
+.compact .exchange-tiers strong{font-size:13px;line-height:1.25;white-space:nowrap}
+.compact .exchange-status{border-color:var(--tt-border);background:var(--tt-surface);border-radius:var(--tt-radius-lg);font-size:14px}
+.compact .exchange-link{color:var(--tt-primary-active)}
+.compact .exchange-destination-filter{margin-bottom:12px;font-size:14px}
+.compact .exchange-destination-filter label{color:var(--tt-text-secondary)}
+.compact .exchange-destination-filter select{min-height:40px;border-color:var(--tt-border);background:var(--tt-surface);color:var(--tt-ink)}
+.exchange-skeletons{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:12px;overflow:hidden;margin-bottom:12px}
+.exchange-skeletons i{height:178px;border-radius:var(--tt-radius-xl);background:linear-gradient(90deg,var(--tt-surface-soft) 0%,var(--tt-surface) 50%,var(--tt-surface-soft) 100%);background-size:200% 100%;animation:exchange-shimmer 1.2s linear infinite}
+.exchange-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes exchange-shimmer{to{background-position:-200% 0}}
+.compact .exchange-cities{grid-auto-columns:150px;gap:12px;margin:0 -20px 14px;padding:3px 20px 6px;scroll-padding-inline:20px;scrollbar-width:none}
+.compact .exchange-city-card{border-color:var(--tt-border);border-radius:var(--tt-radius-xl);background:var(--tt-surface);transition:border-color var(--tt-transition-fast),box-shadow var(--tt-transition-fast),transform var(--tt-press-out)}
+.compact .exchange-city-card.current{border-color:var(--tt-primary);box-shadow:0 0 0 1px var(--tt-primary)}
+.compact .exchange-city-card:active{transform:scale(var(--tt-press-scale));transition:transform var(--tt-press-in)}
+.compact .exchange-city-image{position:relative;height:96px}
+.compact .exchange-city-card>button{padding:8px 12px 12px}
+.compact .exchange-city-card>button span{color:var(--tt-text-muted);font-size:12px}
+.compact .exchange-city-card>button strong{font-size:17px;margin:2px 0 0;color:var(--tt-ink)}
+.compact .exchange-city-card>button small{font-size:13px;color:var(--tt-info);margin-top:2px;font-variant-numeric:tabular-nums}
+.compact .exchange-city-card .exchange-heart{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--tt-surface);color:var(--tt-ink);box-shadow:var(--tt-shadow-sm);cursor:pointer}
+.exchange-heart::before{content:'';position:absolute;inset:-4px}
+.compact .exchange-city-card .exchange-heart[aria-pressed=true]{color:var(--tt-primary-active)}
+.exchange-heart[aria-pressed=true] :deep(svg){fill:currentColor;animation:exchange-pop .3s var(--tt-press-out) 1}
+@keyframes exchange-pop{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+.exchange-ticket{padding:16px 18px;border:1px solid var(--tt-border);border-radius:var(--tt-radius-xl);background:var(--tt-surface);box-shadow:var(--tt-shadow-lg)}
+.exchange-ticket header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:2px dashed var(--tt-border)}
+.exchange-ticket h3{margin:0;color:inherit;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.exchange-wish{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--tt-border);border-radius:var(--tt-radius-full);background:var(--tt-surface);color:var(--tt-ink);font:600 13px var(--tt-font-sans);cursor:pointer}
+.exchange-wish[aria-pressed=true]{border-color:transparent;background:var(--tt-success-bg);color:var(--tt-success)}
+.exchange-ticket dl{margin:10px 0 6px}
+.exchange-ticket dl>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0}
+.exchange-ticket dt{font-size:13px;color:var(--tt-text-muted)}
+.exchange-ticket dd{margin:0}
+.exchange-ticket dd strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.exchange-ticket dd small{display:block;font-size:13px;color:var(--tt-text-secondary);overflow-wrap:anywhere}
+.exchange-ticket>p{margin:4px 0 8px;font-size:14px;line-height:1.5;color:var(--tt-text-secondary)}
+.exchange-ticket footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;color:var(--tt-text-muted)}
+.exchange-ticket footer a{color:var(--tt-info);text-underline-offset:3px}
+.exchange-swap-enter-active,.exchange-swap-leave-active{transition:opacity var(--tt-transition)}
+.exchange-swap-enter-from,.exchange-swap-leave-to{opacity:0}
+.compact .exchange-more{border-top-color:var(--tt-border);color:var(--tt-text-secondary);font-size:13px}
+.compact .exchange-more-button{background:var(--tt-surface);border-color:var(--tt-border);color:var(--tt-ink)}
+.compact .exchange-route-references li{border-top-color:var(--tt-border)}
+@media(prefers-reduced-motion:reduce){.exchange-skeletons i,.exchange-heart :deep(svg){animation:none!important}.compact .exchange-city-card{transition:none;transform:none!important}.exchange-swap-enter-active,.exchange-swap-leave-active{transition:none}}
 </style>

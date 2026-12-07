@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {publicCity} from './onboardingAgent.js'
+import {publicCity} from '../src/onboarding/agent.js'
 test('city recommendations reject a point of interest and keep the Google city identity',async()=>{
  const previous=globalThis.fetch
  try{globalThis.fetch=async(input)=>{const url=new URL(String(input));assert.equal(url.hostname,'maps.googleapis.com');assert.equal(url.searchParams.get('address'),'Zürich, Switzerland');return new Response(JSON.stringify({status:'OK',results:[{place_id:'tourist-point',types:['tourist_attraction'],formatted_address:'Lindenhof',geometry:{location:{lat:47.37,lng:8.54}},address_components:[]},{place_id:'city-zurich',types:['locality','political'],formatted_address:'Zürich, Switzerland',geometry:{location:{lat:47.37,lng:8.54}},address_components:[{long_name:'Zürich',types:['locality','political']}]}]}))};const city=await publicCity('Zürich, Switzerland',undefined,'local-test-key');assert.equal(city?.name,'Zürich');assert.equal(city?.placeId,'city-zurich');globalThis.fetch=async()=>new Response(JSON.stringify({status:'OK',results:[{place_id:'museum',types:['museum']}]}));assert.equal(await publicCity('Zürich, Switzerland',undefined,'local-test-key'),null)}finally{globalThis.fetch=previous}

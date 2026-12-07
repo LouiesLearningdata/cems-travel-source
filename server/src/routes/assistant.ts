@@ -1,3 +1,4 @@
+import { parseTravellerContext } from '../../shared/travellerContext.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { chatWithAssistant } from '../agent/assistantAgent.js';
@@ -35,6 +36,7 @@ const BodySchema = z.object({
     if (result.args === undefined) return true;
     try { validateTool({ tool:result.tool, args:result.args }); return true; } catch { return false; }
   })).max(24).default([]),
+  traveller: z.unknown().optional().transform(parseTravellerContext),
 }).refine(body => JSON.stringify(body).length <= 100000, '请求过大');
 
 // Authenticate before paying for an LLM request. Never use the worker/admin key for assistant data.

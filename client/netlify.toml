@@ -13,12 +13,6 @@
   to = "/.netlify/functions/geo"
   status = 200
 
-# 行政区边界（地区板块）：geoBoundaries 也在境外，同样由 Netlify Function 代理
-[[redirects]]
-  from = "/api/geo/boundary"
-  to = "/.netlify/functions/boundary"
-  status = 200
-
 # 周边 POI 搜索 / POI 详情 / POI 照片：同城代理 Google Places（同上，容器访问不到 Google）
 # 注意：action 放在 query 里，避免不同 Netlify 版本的 query 合并行为差异
 [[redirects]]

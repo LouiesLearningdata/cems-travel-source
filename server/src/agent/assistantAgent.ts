@@ -1,3 +1,4 @@
+import { config } from '../config.js';
 import { appendPeerBasis, formatPeerRouteBasis, checkPeerLink, PEER_ROUTE_PROMPT } from './peerRouteAdvice.js';
 import {retainDayTourSources} from './dayTourSources.js';
 import {CAMPUS_KNOWLEDGE,CAMPUS_PROMPT,campusBriefs} from '../../shared/campusKnowledge.js'
@@ -9,6 +10,8 @@ import { extractJson } from '../utils/http.js';
 import { combineSignals } from '../utils/abort.js';
 import { complete } from '../llm.js';
 import { retainBookingSources } from './bookingSources.js';
+import { supplierSearchPrompt } from './supplierSearchPrompt.js';
+import { TRAVELLER_CONTEXT_PROMPT } from '../../shared/travellerContext.js';
 import { parseAssistantResult, type AssistantPayload, type AssistantResult } from '../../shared/assistant.js';
 import { asksForTripSchedule, missingPlanningFields, parsePlanningDraft, wantsOnlyRecommendations } from '../../shared/assistantPlanning.js';
 
@@ -54,7 +57,7 @@ ${PEER_ROUTE_PROMPT}
 不要把用户赶到表单，不要说“先新建/打开旅行，我才能帮忙”。没有旅行时，你负责在对话里收集条件并创建。页面的 destinationId 是用户正在浏览的目的地，不需要重复问去哪儿；planningDraft 是已经收集的条件，不能遗忘；currentDate 是用户当地今天，用于理解相对日期。
 
 一、没有 tripId 时：
-1. 用户要求规划、设计、安排或创建旅行，就进入对话规划。生成日程草案需 destination（swiss/barcelona/vienna/custom）、startDate、endDate（YYYY-MM-DD）。不要编造日期。用户明确人数才填写 travelerCount（1–100）。若只给天数，追问出发日期；未说年份时根据 currentDate 理解并在回复里写明完整日期，确实有歧义则问。
+1. 用户要求规划、设计、安排或创建旅行，就进入对话规划。生成日程草案需 destination（swiss/barcelona/vienna/custom）、startDate、endDate（YYYY-MM-DD）。不要编造日期。用户给了月日但没说年份时，不要追问年份：取结束日不早于今天的最近一年。用户明确人数才填写 travelerCount（1–100）。若只给天数，追问出发日期；未说年份时根据 currentDate 理解并在回复里写明完整日期，确实有歧义则问。
 2. 用 planning:{kind:"collect",patch:{已明确的条件}} 保留本轮条件，reply 追问缺项。可选条件有 title、pace（relaxed/balanced/active）、interests、needs、departure、regions、budget、currency；不要求用户填完全部才能开始。用户说日期还没定时保留条件并讨论路线，暂不创建有日期的旅行。
 3. 目的地和日期齐备后，先调用 get_planning_options 取得真实地点和可用 ID。结合用户指定地区、兴趣、季节、节奏与天数选择若干合理地点，别把整个国家全塞进同一天。必须使用工具提供的 ID，不能虚构。已有成功结果不重复读。
 4. 随后返回 planning:{kind:"create",patch:{完整条件,placeIds:[真实地点ID],mustPlaceIds:[用户明确必去的ID]}}。浏览器会实际创建旅行，打开工作区并生成候选每日安排，对话保持连续。不需要让用户再填表或再去点“新建”。只想了解目的地、没有规划意愿时不要创建。
@@ -112,12 +115,16 @@ export async function chatWithAssistant(payload: AssistantPayload, signal?: Abor
       content: JSON.stringify({
         current_user_request: payload.message,
         current_page: payload.pageContext,
+        ...(payload.traveller ? { traveller: payload.traveller } : {}),
         conversation_history: payload.history.slice(-8),
         observed_tool_results: payload.tool_results ?? [],
       }),
     }],
   };
   if(!introductory&&!schedule)context.systemPrompt+=DAY_TOUR_PROMPT;
+  if(payload.traveller)context.systemPrompt+=TRAVELLER_CONTEXT_PROMPT;
+  if (!introductory && !schedule) context.systemPrompt += supplierSearchPrompt();
+
   if(readOnly)context.systemPrompt+='\n本轮只提供推荐。不得输出actions或planning，不能创建或保存旅行。可读必要资料并返回有来源的建议。'
   if(payload.pageContext.semesterId&&!schedule) context.systemPrompt+='\n当前为学期规划入口。先调用get_current_trip读取已填的学校所在城市、学期起止、预算、心愿顺序和用户选中的wishId。心愿中的skip不推荐，must优先并尊重排行。不要把学期当作一趟连续旅行，不要要求重新填写已知条件。学校不用校区信息，也不代表个人课表。只询问会改变推荐的必要缺项，一次最多一项。先做推荐时只返回reply和只读工具，不使用planning:create/design，不自动保存旅行。用户明确要求建立单次旅行后，使用具体起止日和目的地；人数可以待定。适合月份必须与实际日期天气区分：远期用有来源的季节/开放资料，不能编造天气；预算不足就缩小范围或减少天数。引用同学路线应附月份、作者评价（如有）与链接。重点景点、接驳和住宿区域；餐饮仅区域和特色提示。'
   if(payload.pageContext.semesterId&&!schedule) context.systemPrompt+=CAMPUS_PROMPT+'\ncampus_knowledge='+JSON.stringify(campusBriefs(CAMPUS_KNOWLEDGE,payload.locale==='en-US'?'en':'zh'))

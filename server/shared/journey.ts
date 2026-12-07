@@ -3,7 +3,6 @@ import type { TransportTicket } from './transportTickets.js';
 
 export const journeyStages = ['basics','preferences','places','transport','review'] as const;
 export type JourneyStage = typeof journeyStages[number];
-export const journeyDirections = ['nature','mixed','culture'] as const;
 export const journeyMobility = ['public','car','flexible'] as const;
 export const journeyBudgetStyles = ['economy','balanced','flexible'] as const;
 

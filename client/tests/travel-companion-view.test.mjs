@@ -11,6 +11,8 @@ import { newTrip } from '../../server/shared/travel.ts'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const folder = await mkdtemp(join(tmpdir(), 'cems-companion-view-')), output = join(folder, 'companion.mjs')
 const mocks = {
+  '@/onboarding/service': 'export const onboardingEnabled=true;export const localPreview=true;export const travellerContext=async()=>undefined',
+  './sessionHeaders': "export async function sessionHeaders(){return {Authorization:'Bearer test-web-session'}}",
   '@/stories/service':`export async function searchPeerRoutes(){throw new Error('Unexpected peer-route request in this isolated view scenario')}`, 
   'test:state': `import {reactive} from 'vue';export const state={auth:reactive({uid:'me'}),calls:[],voices:[],locationCalls:0,request:null,locate:null};`,
   '@/stores/auth': `import {state} from 'test:state';export const useAuthStore=()=>state.auth;`,
@@ -20,7 +22,7 @@ const mocks = {
 }
 await build({
   entryPoints: [join(root, 'src/travel/TravelCompanion.vue')], bundle: true, platform: 'node', format: 'esm', outfile: output,
-  define: { 'import.meta.env.BASE_URL': '"/"' },
+  define: { 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.VITE_LOCAL_PREVIEW_DATA_URL': '"http://127.0.0.1:8788"' },
   plugins: [{ name: 'companion-view-test', setup(builder) {
     builder.onResolve({ filter: /.*/ }, args => {
       if (Object.hasOwn(mocks, args.path)) return { path: args.path, namespace: 'mock' }
@@ -35,11 +37,11 @@ await build({
     builder.onLoad({ filter: /TravelCompanion\.vue$/ }, async args => {
       const { descriptor } = parse(await readFile(args.path, 'utf8'))
       const script = compileScript(descriptor, { id: 'companion-view-test', inlineTemplate: true })
-      return { contents: script.content + '\nexport {state} from "test:state";export {createRenderer,h,reactive,nextTick} from "vue";', loader: 'ts', resolveDir: dirname(args.path) }
+      return { contents: script.content + '\nexport {state} from "test:state";export {createRenderer,h,reactive,nextTick} from "vue";export {askSense} from "@/composables/askSense";', loader: 'ts', resolveDir: dirname(args.path) }
     })
   } }],
 })
-const { default: Companion, state, createRenderer, h, reactive, nextTick } = await import(pathToFileURL(output).href)
+const { default: Companion, state, createRenderer, h, reactive, nextTick, askSense } = await import(pathToFileURL(output).href)
 globalThis.Document = class Document {}
 globalThis.ShadowRoot = class ShadowRoot {}
 globalThis.document = { activeElement: null }
@@ -91,7 +93,7 @@ function start() {
   const find = (predicate, surface = body) => all(surface, predicate)
   const button = value => find(item => item.type === 'button' && text(item) === value)[0]
   const input = () => find(item => item.type === 'textarea')[0]
-  const open = async () => { await all(host, item => item.type === 'button')[0].props.onClick(); await flush() }
+  const open = async () => { askSense(); await flush() }
   const send = async value => { input().props['onUpdate:modelValue'](value); const form = find(item => item.type === 'form')[0]; form.props.onSubmit({ preventDefault() {} }); await flush() }
   const dialogs = () => find(item => item.props.role === 'dialog')
   return { app, host, body, model, applied, find, button, input, open, send, dialogs }
@@ -109,6 +111,47 @@ test('a new version of the same trip preserves the actual open conversation and 
     assert.deepEqual(state.calls[1].body.history, [{ role: 'user', content: '今天想轻松一点' }, { role: 'assistant', content: '可以留出更多休息时间。' }])
   } finally { r.app.unmount() }
 })
+
+test('Booking.com lodging searches use the read-only supplier route from the trip conversation', async t => {
+  const r = start();
+  const args = { kind:'booking', destination:'Zurich, Switzerland', checkIn:'2027-03-15', checkOut:'2027-03-16',
+    adults:2, rooms:1, bookerCountry:'CH', locale:'zh-CN', currency:'CHF' };
+  const cases = [
+    { status:200, data:{provider:'Booking.com',resultCount:1,offers:[{name:'Test stay',displayPriceForStay:{book:123,currency:'CHF'}}]}, reply:'Test stay · 123 CHF' },
+    { status:200, data:{provider:'Booking.com',resultCount:0,offers:[]}, reply:'Booking.com 未找到匹配住宿。' },
+    { status:503, data:{message:'Booking.com 网站合作凭据尚未配置完整。'}, reply:'Booking.com 网站合作凭据尚未配置完整。' },
+  ];
+  let current;
+  const fetchMock=t.mock.method(globalThis,'fetch',async (url,options) => {
+    assert.equal(url,'http://127.0.0.1:8788/partners/search');
+    assert.equal(options.headers.Authorization,'Bearer test-web-session');
+    assert.deepEqual(JSON.parse(options.body),args);
+    return Response.json(current.data,{status:current.status});
+  });
+  r.model.view='stays';
+  let planned=0;
+  r.model.planTurn=async()=>{planned++;return {text:'Unexpected planning turn'}};
+  state.request=async (path,body)=>{
+    assert.ok(path.endsWith('/companion'));
+    if(!body.observations.length)return {reply:'',tool_calls:[{id:'stays',tool:'search_partner',args}],adjustment:null};
+    const result=body.observations[0];
+    assert.equal(result.ok,current.status===200);
+    if(result.ok)assert.deepEqual(result.data,current.data);
+    else assert.equal(result.error,current.data.message);
+    return {reply:current.reply,tool_calls:[],adjustment:null};
+  };
+  try {
+    await r.open();
+    assert.ok(r.button('查 Booking.com 住宿'));
+    for(current of cases) {
+      await r.send('用 Booking.com 查苏黎世住宿，2 人 1 间'); await flush();
+      assert.ok(text(r.body).includes(current.reply));
+    }
+    assert.equal(fetchMock.mock.callCount(),3);
+    assert.equal(planned,0);
+    assert.deepEqual(r.applied,[]);
+  } finally { r.app.unmount() }
+});
 
 test('actual companion research calls the authenticated search adapter with public fields, returns evidence to the model and leaves the trip unchanged', async () => {
   const r = start(), before = JSON.stringify(r.model.trip)

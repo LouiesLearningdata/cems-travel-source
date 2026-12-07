@@ -37,15 +37,15 @@ const topic = (value: CampusEntry['topic']) => ({
 
 <style scoped>
 .campus-kb{margin:22px 0 4px;padding:16px 18px;border:1px solid var(--tt-border);border-radius:10px;background:var(--tt-surface);text-align:left}
-.campus-kb h3{margin:6px 0 4px;font-size:16px;color:var(--tt-primary)}
-.semester-kicker{font-size:10px;letter-spacing:2px;color:var(--tt-accent-ink,#96743e)}
+.campus-kb h3{margin:6px 0 4px;font-size:16px;color:var(--tt-ink)}
+.semester-kicker{font-size:10px;letter-spacing:2px;color:var(--tt-accent-ink)}
 .campus-kb article{padding:12px 0;border-top:1px solid var(--tt-border);font-size:13px;line-height:1.6}
 .campus-kb article p{margin:4px 0 0}
 .campus-kb-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;color:var(--tt-text-secondary)}
-.campus-kb-topic{font-weight:700;color:var(--tt-primary)}
+.campus-kb-topic{font-weight:700;color:var(--tt-ink)}
 .campus-kb-source{padding:0 7px;border-radius:999px;background:#f6ead2;color:#7a5414}
 .campus-kb-source.official{background:#e2efe9;color:#2b5e4d}
-.campus-kb-impact{color:var(--tt-primary)}
-.campus-kb a{font-size:12px;color:var(--tt-accent-ink,#96743e)}
+.campus-kb-impact{color:var(--tt-ink)}
+.campus-kb a{font-size:12px;color:var(--tt-accent-ink)}
 .campus-kb small{font-size:11px;color:var(--tt-text-secondary)}
 </style>

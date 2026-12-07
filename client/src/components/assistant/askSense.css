@@ -1,0 +1,27 @@
+/* Ask Sense sheet, shared by the global assistant (Figma 10 · A1–A4) and the trip assistant (A5). */
+.sense-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;touch-action:none}
+.sense-grabber{position:absolute;left:50%;top:-14px;width:40px;height:4px;margin-left:-20px;border-radius:var(--tt-radius-full);background:var(--tt-border-strong)}
+.sense-title{display:flex;align-items:center;gap:var(--tt-space-md);color:var(--tt-ink)}
+.sense-title strong{font-size:18px;font-weight:700}
+.sense-orb{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--tt-radius-full);background:var(--tt-agent-gradient);color:var(--tt-on-primary)}
+.sense-actions{display:flex;gap:var(--tt-space-sm)}
+.sense-round{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:var(--tt-radius-full);background:var(--tt-surface-soft);color:var(--tt-ink);cursor:pointer}
+.sense-round:disabled{opacity:.4;cursor:default}
+.sense-looking{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin:0;padding:6px 12px;border:1px solid var(--tt-border);border-radius:var(--tt-radius-full);background:var(--tt-surface);font-size:13px;color:var(--tt-text-secondary)}
+.sense-looking strong{color:var(--tt-ink);font-weight:700}
+.sense-heading{margin:var(--tt-space-sm) 0 var(--tt-space-lg);font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.02em;color:var(--tt-ink)}
+.sense-suggestion{display:flex;align-items:center;gap:var(--tt-space-md);width:100%;min-height:60px;margin-bottom:var(--tt-space-md);padding:var(--tt-space-md) var(--tt-space-base);border:1px solid var(--tt-border);border-radius:var(--tt-radius-lg);background:var(--tt-surface);color:var(--tt-ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.sense-suggestion>span:nth-child(2){flex:1}
+.sense-suggestion:hover{border-color:var(--tt-primary-border)}
+.sense-suggestion:disabled{opacity:.5;cursor:default}
+.sense-suggestion-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--tt-radius-md);background:var(--tt-primary-soft);color:var(--tt-primary)}
+.sense-composer{position:relative;flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tt-space-sm);margin-top:var(--tt-space-sm);padding:6px 6px 6px var(--tt-space-base);border:1px solid var(--tt-border);border-radius:var(--tt-radius-full);background:var(--tt-surface)}
+.sense-composer:focus-within{border-color:var(--tt-primary-border)}
+.sense-composer textarea{flex:1;min-width:0;max-height:120px;resize:none;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;line-height:22px;padding:9px 0;outline:none;field-sizing:content}
+.sense-composer button{flex:none}
+.sense-composer .voice-control .vb{width:44px;height:44px;border-radius:var(--tt-radius-full);border:0;background:var(--tt-surface-soft)}
+.sense-composer .sense-send{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--tt-radius-full);background:var(--tt-primary);color:var(--tt-on-primary);cursor:pointer}
+.sense-composer .sense-send svg{transform:rotate(-90deg)}
+.sense-composer .sense-send:disabled{background:var(--tt-primary-soft);color:var(--tt-primary-border);cursor:default}
+.sense-privacy{display:flex;align-items:flex-start;gap:var(--tt-space-sm);margin:var(--tt-space-xs) 0 0;padding:var(--tt-space-md);border-radius:var(--tt-radius-md);background:var(--tt-primary-soft);color:var(--tt-text-secondary);font-size:13px;line-height:1.45}
+.sense-privacy svg{flex:none;margin-top:1px;color:var(--tt-primary)}

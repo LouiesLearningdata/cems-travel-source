@@ -6,7 +6,7 @@ const ENV_ID =
   process.env.TCB_ENV_ID ||
   process.env.CLOUDBASE_ENV_ID ||
   process.env.SCF_ENV_ID ||
-  'your-cloudbase-env-id'
+  'testing-traveling-d0d6rjcec95778'
 
 const DAY_MINUTES = 1440
 

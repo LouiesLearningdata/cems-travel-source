@@ -24,7 +24,7 @@ export const config = {
     expiresAt: optional('LOCAL_TEST_EXPIRES_AT', ''),
   },
   travel: {
-    envId: optional('CLOUDBASE_ENV_ID', 'your-cloudbase-env-id'),
+    envId: optional('CLOUDBASE_ENV_ID', 'testing-traveling-d0d6rjcec95778'),
     serviceKey: optional('CEMS_SERVICE_KEY', ''),
     asrAppId: optional('TENCENT_ASR_APP_ID', ''),
     asrSecretId: optional('TENCENT_ASR_SECRET_ID', ''),
@@ -83,21 +83,6 @@ export const config = {
     apiKey: optional('YUANBAO_SEARCH_API_KEY', ''),
   },
   /**
-   * ADP 智能体「旅游大师」（腾讯云智能体开发平台）。
-   * 调用协议对齐官方开源项目 ADP-Chat-Client 的 SSE 端点：
-   *   POST https://wss.lke.cloud.tencent.com/adp/v2/chat
-   *   { ConversationId, AppKey, Contents, Incremental, EnableMultiIntent, VisitorId, Stream }
-   * 该端点仅凭 AppKey 鉴权，无需腾讯云 SecretId/SecretKey 签名。
-   */
-  adp: {
-    appKey: optional('ADP_APP_KEY', ''),
-    chatUrl: optional('ADP_CHAT_URL', 'https://wss.lke.cloud.tencent.com/adp/v2/chat'),
-    /** 整轮对话最长等待（毫秒） */
-    timeoutMs: 120_000,
-    /** 上游 SSE 空闲超时（毫秒）：超过该时间无任何数据则认为异常，避免请求挂死 */
-    idleTimeoutMs: 45_000,
-  },
-  /**
    * 固定汇率（2026-09-14 人民币汇率中间价快照）。
    * 记账/预订结算统一折算为 CNY 基准；长期固定，不随市场波动。
    */
@@ -138,7 +123,6 @@ export const config = {
    * 未配置 key 时对外返回 `source='none'`，由前端显式提示，不做静默降级。
    */
   places: {
-    proxyOrigin: optional('CEMS_MAP_PROXY_ORIGIN', 'http://127.0.0.1:8888'),
     googleKey: optional('GOOGLE_MAPS_KEY', ''),
     timeoutMs: 10_000,
   },
@@ -174,6 +158,22 @@ export const config = {
    * 默认指向前端静态数据目录；缺失时降级为纯 LLM 推荐。
    */
   travelKbDir: optional('TRAVEL_KB_DIR', '../client/public/data/travel'),
+  /**
+   * Dida flight and hotel search (search only, no booking). `file` keeps the OAuth session in
+   * server/data/dida-oauth for local development; `database` keeps the site-wide session sealed in
+   * cems_dida_session (live site). DIDA_TOKEN_SECRET seals it and unlocks the database functions.
+   */
+  dida: {
+    store: optional('DIDA_STORE', 'file') === 'database' ? 'database' as const : 'file' as const,
+    secret: optional('DIDA_TOKEN_SECRET', ''),
+    /** The OAuth client Dida registered for us (confidential: the secret never leaves the backend). */
+    clientId: optional('DIDA_CLIENT_ID', ''),
+    clientSecret: optional('DIDA_CLIENT_SECRET', ''),
+    /** Must match a redirect URI Dida registered: the backend's /api/dida/oauth/callback live, a loopback URL locally. */
+    redirectUri: optional('DIDA_REDIRECT_URI', ''),
+    /** CloudBase publishable key: lets the OAuth callback (which carries no user login) save the sealed session. */
+    publicKey: optional('CLOUDBASE_PUBLISHABLE_KEY', ''),
+  },
 } as const;
 
 /** 业务含义常量（与技术方案对齐） */

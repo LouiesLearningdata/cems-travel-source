@@ -34,7 +34,6 @@ let observer: ResizeObserver | undefined
 let labels: { tooltip: L.Tooltip; pin: ExchangePin; selected: boolean }[] = []
 let declutterFrame = 0
 const europe = L.latLngBounds([36, -25], [71.5, 28])
-const colors = { short_flight: '#377884', long_flight: '#7856a5', route: '#1b6966', rail: '#9272aa', access: '#193c50' }
 const latLng = (point: IdeaPoint): L.LatLngTuple => [point.latitude, point.longitude]
 
 function fit() {
@@ -58,7 +57,7 @@ const overlaps = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.righ
 function declutter() {
   const frame = host.value?.getBoundingClientRect()
   if (!map || !frame) return
-  const controls = host.value!.parentElement?.querySelectorAll('.exchange-zoom, .exchange-circles, .exchange-flight-key, .exchange-legend') || []
+  const controls = host.value!.parentElement?.querySelectorAll('.exchange-zoom, .exchange-layers') || []
   const taken = [...controls].map(element => element.getBoundingClientRect())
   for (const { tooltip, pin, selected } of [...labels].sort((a, b) => rank(a.pin, a.selected) - rank(b.pin, b.selected))) {
     const element = tooltip.getElement()
@@ -92,14 +91,14 @@ function draw() {
   labels = []
   if (props.base) for (const radius of props.rings) {
     L.circle(latLng(props.base), {
-      radius, color: '#775b9e', weight: 1.5, opacity: .52,
-      fillColor: '#8d6eb3', fillOpacity: .018, dashArray: '6 6', interactive: false,
+      radius, className: 'exchange-ring', weight: 1.5, opacity: .5,
+      fillOpacity: .02, dashArray: '6 6', interactive: false,
     }).addTo(overlay)
   }
   for (const line of props.lines) {
     if (line.points.length < 2) continue
     const path = L.polyline(line.points.map(latLng), {
-      color: colors[line.kind], weight: line.kind === 'route' ? 3.5 : 2.2,
+      className: 'exchange-line ' + line.kind, weight: line.kind === 'route' ? 3.5 : 2.2,
       dashArray: line.kind === 'access' ? undefined : '6 5', interactive: Boolean(line.id), opacity: .85,
     }).addTo(overlay)
     if (line.id) path.on('click', () => emit('select', line.id!))
@@ -144,7 +143,7 @@ onMounted(async () => {
   const world = await loadWorldGeo()
   if (!map) return
   if (world) L.geoJSON(world, { interactive: false, style: {
-    color: '#bdccc1', weight: 1, fillColor: '#f2f0e5', fillOpacity: 1,
+    className: 'exchange-land', weight: 1, fillOpacity: 1,
   }}).addTo(map).bringToBack()
   else fault.value = true
 })
@@ -159,24 +158,32 @@ defineExpose({ fit, focus, zoomBy })
 </template>
 
 <style scoped>
-.exchange-canvas{position:absolute;inset:0;background:#dce9e9;isolation:isolate}
+.exchange-canvas{position:absolute;inset:0;background:var(--tt-map-ground);isolation:isolate}
 .map-fault{position:absolute;z-index:510;bottom:52px;left:12px;background:var(--tt-surface);padding:8px 10px;border-radius:8px;font-size:12px}
 </style>
 <style>
+/* Map colours come from the palette (Figma 11 · R5): SVG paths take their stroke and fill from CSS. */
+.exchange-land{stroke:var(--tt-map-border);fill:var(--tt-map-land)}
+.exchange-ring{stroke:var(--tt-primary);fill:var(--tt-primary)}
+.exchange-line.route{stroke:var(--tt-primary)}
+.exchange-line.long_flight{stroke:var(--tt-info)}
+.exchange-line.short_flight{stroke:var(--tt-accent-ink)}
+.exchange-line.rail{stroke:var(--tt-ink-soft)}
+.exchange-line.access{stroke:var(--tt-ink)}
 .exchange-map-icon{display:grid;place-items:center;background:none;border:0}
-.exchange-map-marker{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#193c50;border:2px solid currentColor;font:700 12px var(--tt-font-sans);box-shadow:0 1px 3px #21364930}
-.exchange-map-marker.base{width:16px;height:16px;background:#18374c;color:white;box-shadow:0 0 0 3px #1e3f5140}
-.exchange-map-marker.airport{color:#27636e;font-size:14px;width:23px;height:23px}
-.exchange-map-marker.wish{background:#73599a;color:#fff;font-size:12px}
-.exchange-map-marker.rail{color:#9272aa;width:14px;height:14px}
-.exchange-map-marker.route{color:#176d69;width:15px;height:15px}
-.exchange-map-marker.short_flight{color:#377884;width:16px;height:16px}
-.exchange-map-marker.long_flight{color:#7856a5;width:17px;height:17px}
-.exchange-map-marker.best,.exchange-map-marker.caution,.exchange-map-marker.unknown{width:8px;height:8px;border:1px solid white;box-shadow:none;background:#3a8061}
-.exchange-map-marker.caution{background:#d7a344}.exchange-map-marker.unknown{background:#9ba6aa}
-.exchange-map-marker.selected{width:24px;height:24px;box-shadow:0 0 0 5px #8167af38}
-.exchange-label.leaflet-tooltip{padding:3px 7px;border-radius:6px;border:1px solid #dbe4df;color:#213e4c;background:#ffffffeF;font:650 11px/1.4 var(--tt-font-sans);box-shadow:0 2px 7px #27445415}
+.exchange-map-marker{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--tt-surface);color:var(--tt-ink);border:2px solid currentColor;font:700 12px var(--tt-font-sans);box-shadow:var(--tt-shadow-sm)}
+.exchange-map-marker.base{width:16px;height:16px;background:var(--tt-ink);color:var(--tt-bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--tt-ink) 25%,transparent)}
+.exchange-map-marker.airport{color:var(--tt-ink);font-size:14px;width:23px;height:23px}
+.exchange-map-marker.wish{background:var(--tt-accent-ink);border-color:var(--tt-accent-ink);color:var(--tt-surface);font-size:12px}
+.exchange-map-marker.rail{color:var(--tt-ink-soft);width:14px;height:14px}
+.exchange-map-marker.route{color:var(--tt-primary);width:15px;height:15px}
+.exchange-map-marker.short_flight{color:var(--tt-accent-ink);width:16px;height:16px}
+.exchange-map-marker.long_flight{color:var(--tt-info);width:17px;height:17px}
+.exchange-map-marker.best,.exchange-map-marker.caution,.exchange-map-marker.unknown{width:8px;height:8px;border:1px solid var(--tt-surface);box-shadow:none;background:var(--tt-success)}
+.exchange-map-marker.caution{background:var(--tt-accent)}.exchange-map-marker.unknown{background:var(--tt-text-muted)}
+.exchange-map-marker.selected{width:24px;height:24px;box-shadow:0 0 0 5px color-mix(in srgb,var(--tt-primary) 25%,transparent)}
+.exchange-label.leaflet-tooltip{padding:3px 7px;border-radius:6px;border:1px solid var(--tt-border);color:var(--tt-ink);background:var(--tt-surface);font:650 11px/1.4 var(--tt-font-sans);box-shadow:var(--tt-shadow-sm)}
 .exchange-label.leaflet-tooltip::before{display:none}
-.exchange-label.long_flight{background:#f3edf9;color:#694d90}.exchange-label.short_flight{background:#edf6f6;color:#275d65}.exchange-label.selected{background:#1c354a;color:#fff}
+.exchange-label.long_flight{background:var(--tt-info-bg);color:var(--tt-info)}.exchange-label.short_flight{background:var(--tt-warning-bg);color:var(--tt-accent-ink)}.exchange-label.selected{background:var(--tt-ink);color:var(--tt-bg)}
 @media(max-width:700px){.exchange-label.short_flight:not(.selected){display:none}}
 </style>

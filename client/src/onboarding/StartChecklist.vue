@@ -4,7 +4,7 @@ import { t } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 import TravelIcon from '@/components/common/TravelIcon.vue'
 import { getSemester, listSemesters } from '@/semester/service'
-import { onboardingEnabled } from './service'
+import { localPreview } from './service'
 import { connectedApps } from './connection'
 import { skillRepoUrl, skillZipUrl, useStartGuide } from './startGuide'
 
@@ -26,7 +26,7 @@ watch(() => auth.uid, async uid => {
       if (record.data.wishes.some(wish => wish.priority !== 'skip')) { if (auth.uid === uid) hasWish.value = true; break }
     }
   } catch { /* Leave the step open; the user can still follow it. */ }
-  if (onboardingEnabled) {
+  if (localPreview) {
     try { if (auth.uid === uid) agentLinked.value = (await connectedApps()).items.length > 0 } catch { /* Manual confirmation remains. */ }
   }
 }, { immediate: true })
@@ -50,7 +50,8 @@ const steps = computed(() => [
 ])
 const doneCount = computed(() => steps.value.filter(step => step.done).length)
 const allDone = computed(() => doneCount.value === steps.value.length)
-const current = computed(() => steps.value.find(step => !step.done)?.id || '')
+const nextStep = computed(() => steps.value.find(step => !step.done))
+const current = computed(() => nextStep.value?.id || '')
 const expanded = (id: string) => open.value ? open.value === id : current.value === id
 function toggle(id: string) { open.value = expanded(id) ? '-' : id }
 </script>
@@ -58,21 +59,17 @@ function toggle(id: string) { open.value = expanded(id) ? '-' : id }
 <template>
   <section v-if="!guide.state.value.dismissed" class="start-guide" :aria-label="t('开始使用', 'Get started')">
     <header class="start-head">
-      <div>
-        <span class="eyebrow">GET STARTED</span>
-        <h2>{{ allDone ? t('都准备好了，出发吧。', 'You’re all set. Time to go.') : t('五步用好 CEMS Travel', 'Five steps to get the most out of CEMS Travel') }}</h2>
-        <p>{{ t('每一步都是真实操作，完成后会自动打勾。', 'Each step is a real action and checks itself off when done.') }}</p>
-      </div>
-      <div class="start-progress" :aria-label="t('完成进度', 'Progress')">
-        <strong>{{ doneCount }}/{{ steps.length }}</strong>
-        <span class="start-bar"><i :style="{ width: doneCount / steps.length * 100 + '%' }"></i></span>
-      </div>
-      <div class="start-head-actions">
-        <button type="button" class="btn small quiet" :aria-expanded="!guide.state.value.collapsed" @click="guide.setCollapsed(!guide.state.value.collapsed)">{{ guide.state.value.collapsed ? t('展开', 'Expand') : t('收起', 'Collapse') }}</button>
-        <button type="button" class="btn small quiet" @click="guide.setDismissed(true)">{{ allDone ? t('完成', 'Done') : t('不再显示', 'Hide') }}</button>
-      </div>
+      <h2>{{ allDone ? t('都准备好了', 'You’re all set') : t('开始使用', 'Get started') }}</h2>
+      <strong class="start-count">{{ doneCount }}/{{ steps.length }}</strong>
+      <button type="button" class="start-close" :aria-label="t('隐藏开始使用清单', 'Hide the get-started list')" :title="t('可在头像菜单里重新打开', 'Reopen it from your avatar menu')" @click="guide.setDismissed(true)"><TravelIcon name="close" :size="16" /></button>
     </header>
-
+    <span class="start-bar" role="progressbar" :aria-valuenow="doneCount" aria-valuemin="0" :aria-valuemax="steps.length" :aria-label="t('完成进度', 'Progress')"><i :style="{ width: doneCount / steps.length * 100 + '%' }"></i></span>
+    <button v-if="guide.state.value.collapsed" type="button" class="start-next" :aria-expanded="false" @click="guide.setCollapsed(false)">
+      <TravelIcon :name="nextStep?.icon || 'check'" :size="18" />
+      <span>{{ nextStep ? t('下一步：', 'Next: ') + nextStep.title : t('查看全部步骤', 'See all steps') }}</span>
+      <TravelIcon name="down" :size="16" />
+    </button>
+    <button v-else type="button" class="start-next" :aria-expanded="true" @click="guide.setCollapsed(true)"><span>{{ t('收起步骤', 'Hide steps') }}</span><TravelIcon name="down" :size="16" class="flip" /></button>
     <ol v-if="!guide.state.value.collapsed" class="start-steps">
       <li v-for="(step, index) in steps" :key="step.id" :class="{ done: step.done, featured: step.featured, open: expanded(step.id) }">
         <button type="button" class="start-row" :aria-expanded="expanded(step.id)" @click="toggle(step.id)">
@@ -105,7 +102,7 @@ function toggle(id: string) { open.value = expanded(id) ? '-' : id }
               <li><b>Claude Desktop</b>：{{ t('按 GitHub 说明把 cems-travel 加入 MCP 配置，重启后即可在对话中使用。', 'Add cems-travel to the MCP config as the GitHub guide shows, then restart.') }}</li>
               <li>{{ t('第一次使用时 AI 会打开网页授权页，登录后自己勾选允许的权限。', 'On first use your AI opens a sign-in page where you choose what it may access.') }}</li>
             </ol>
-            <p v-if="!onboardingEnabled" class="start-note">{{ t('正式网站的 MCP 服务即将开放，现在可以先下载并安装 Skill。', 'The MCP service for the live site is coming soon. You can install the skill now.') }}</p>
+            <p v-if="!localPreview" class="start-note">{{ t('正式网站的 MCP 服务即将开放，现在可以先下载并安装 Skill。', 'The MCP service for the live site is coming soon. You can install the skill now.') }}</p>
             <label v-if="!agentLinked" class="start-confirm"><input type="checkbox" :checked="guide.state.value.agent" @change="guide.setAgent(($event.target as HTMLInputElement).checked)" />{{ t('我已经接好了', 'I’ve connected it') }}</label>
           </template>
         </div>
@@ -116,35 +113,37 @@ function toggle(id: string) { open.value = expanded(id) ? '-' : id }
 </template>
 
 <style scoped>
-.start-guide{margin:28px 0;padding:22px 24px;border:1px solid var(--tt-border);border-radius:var(--tt-radius-xl);background:var(--tt-surface);box-shadow:var(--tt-shadow-card);color:var(--tt-text)}
-.start-head{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center}
-.start-head h2{font-size:21px;margin:4px 0 4px;color:var(--tt-primary)}
-.start-head p{margin:0;font-size:13px;color:var(--tt-text-secondary)}
-.start-progress{display:grid;gap:6px;justify-items:end;min-width:120px}
-.start-progress strong{font-size:18px;color:var(--tt-primary)}
-.start-bar{display:block;width:120px;height:6px;border-radius:99px;background:var(--tt-bg-secondary);overflow:hidden}
-.start-bar i{display:block;height:100%;background:var(--tt-accent);transition:width var(--tt-transition)}
-.start-head-actions{display:flex;gap:6px}
-.start-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.start-guide{margin:0 0 var(--tt-space-base);padding:var(--tt-space-base);border:1px solid var(--tt-border);border-radius:var(--tt-radius-xl);background:var(--tt-surface);color:var(--tt-text)}
+.start-head{display:flex;align-items:center;gap:var(--tt-space-sm)}
+.start-head h2{flex:1;margin:0;font-size:15px;line-height:1.3;color:var(--tt-ink)}
+.start-count{font-size:13px;color:var(--tt-text-muted)}
+.start-close{display:grid;place-items:center;width:32px;height:32px;margin:-6px -6px -6px 0;border:0;border-radius:var(--tt-radius-full);background:none;color:var(--tt-ink);cursor:pointer}
+.start-close:hover{background:var(--tt-surface-soft)}
+.start-bar{display:block;height:6px;margin:var(--tt-space-sm) 0 var(--tt-space-xs);border-radius:var(--tt-radius-full);background:var(--tt-surface-soft);overflow:hidden}
+.start-bar i{display:block;height:100%;border-radius:inherit;background:var(--tt-primary);transition:width var(--tt-transition)}
+.start-next{display:flex;align-items:center;gap:var(--tt-space-sm);width:100%;min-height:40px;padding:0;border:0;background:none;color:var(--tt-ink);font:600 14px var(--tt-font-sans);text-align:left;cursor:pointer}
+.start-next span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flip{transform:rotate(180deg)}
+.start-steps{list-style:none;margin:var(--tt-space-sm) 0 0;padding:0;display:grid;gap:8px}
 .start-steps>li{border:1px solid var(--tt-border-light);border-radius:var(--tt-radius-lg);background:var(--tt-surface)}
-.start-steps>li.featured:not(.done){border-color:var(--tt-accent);background:var(--tt-accent-light)}
+.start-steps>li.featured:not(.done){border-color:var(--tt-primary-border);background:var(--tt-primary-soft)}
 .start-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:13px 16px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .start-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--tt-border-strong);font-size:12px;font-weight:700;color:var(--tt-text-secondary)}
-.done .start-mark{background:var(--tt-success);border-color:var(--tt-success);color:#fff}
-.start-title{font-size:15px;font-weight:650;color:var(--tt-primary)}
+.done .start-mark{background:var(--tt-success);border-color:var(--tt-success);color:var(--tt-on-primary)}
+.start-title{font-size:15px;font-weight:650;color:var(--tt-ink)}
 .done .start-title{color:var(--tt-text-muted);text-decoration:line-through;text-decoration-thickness:1px}
-.start-title em{margin-inline-start:8px;padding:2px 8px;border-radius:99px;background:var(--tt-accent);color:var(--tt-on-primary);font-size:11px;font-style:normal;vertical-align:2px}
+.start-title em{margin-inline-start:8px;padding:2px 8px;border-radius:99px;background:var(--tt-primary);color:var(--tt-on-primary);font-size:11px;font-style:normal;vertical-align:2px}
 .start-icon{color:var(--tt-text-muted)}
 .start-detail{padding:0 16px 16px 54px;font-size:13px;line-height:1.8;color:var(--tt-text-secondary)}
 .start-detail p{margin:0 0 10px}
 .start-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .start-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.start-option{display:grid;gap:3px;padding:13px 15px;border:1px solid var(--tt-primary-border);border-radius:var(--tt-radius-md);background:var(--tt-surface);color:var(--tt-primary);text-decoration:none}
+.start-option{display:grid;gap:3px;padding:13px 15px;border:1px solid var(--tt-primary-border);border-radius:var(--tt-radius-md);background:var(--tt-surface);color:var(--tt-ink);text-decoration:none}
 .start-option:hover{border-color:var(--tt-primary);box-shadow:var(--tt-shadow-sm)}
 .start-option small{color:var(--tt-text-secondary);font-size:12px}
 .start-note{margin:10px 0 0;font-size:12px;color:var(--tt-text-muted)}
 .start-agent{margin:0;padding-left:18px;display:grid;gap:8px}
 .start-agent code{padding:1px 5px;border-radius:5px;background:var(--tt-bg-secondary);font-family:var(--tt-font-mono);font-size:12px}
 .start-confirm{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--tt-text)}
-@media(max-width:700px){.start-guide{padding:18px 16px}.start-head{grid-template-columns:1fr auto}.start-head-actions{grid-column:1/-1}.start-progress{min-width:0}.start-bar{width:80px}.start-detail{padding:0 14px 14px}.start-choice{grid-template-columns:1fr}}
+@media(max-width:700px){.start-detail{padding:0 14px 14px}.start-choice{grid-template-columns:1fr}}
 </style>

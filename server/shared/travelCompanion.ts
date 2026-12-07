@@ -3,9 +3,14 @@ import { clone, datesBetween, validateItinerary, type PlanItem, type Source, typ
 import { parseTravelSearchArgs, type TravelSearchArgs } from './travelSearch.js';
 import { parsePeerRouteArgs } from './routeStories.js';
 import { parseKnowledgeArgs, type KnowledgeArgs } from './knowledgeQuery.js';
+import { parsePartnerSearch, type PartnerSearch } from './partnerSearch.js';
+import { parseDidaSearch, type DidaSearch } from './didaSearch.js';
+import { parseTravellerContext, type TravellerContext } from './travellerContext.js';
 
 export interface CompanionLocation { latitude: number; longitude: number }
 export type CompanionToolCall =
+  | { id: string; tool: 'search_partner'; args: PartnerSearch }
+  | { id: string; tool: 'search_dida'; args: DidaSearch }
   | { id:string;tool:'search_day_tours';args:DayTourArgs }
   | { id: string; tool: 'resolve_destination'; args: { query: string } }
   | { id: string; tool: 'get_weather'; args: { date?: string } }
@@ -19,6 +24,7 @@ export interface CompanionPayload {
   history: { role: 'user' | 'assistant'; content: string }[];
   location?: CompanionLocation | null;
   observations: CompanionObservation[];
+  traveller?: TravellerContext;
 }
 export interface CompanionDestination extends CompanionLocation { id: string; name: string; address?: string; sourceUrl?: string }
 export interface CompanionAdjustment { items: PlanItem[]; reason: string; baseVersion: number; warnings: string[] }
@@ -57,13 +63,17 @@ export function parseCompanionToolCall(value: unknown): CompanionToolCall {
   if (data.tool === 'resolve_destination') { fields(args, ['query']); return { id, tool:data.tool, args:{ query:text(args.query, 200) } }; }
   if (data.tool === 'get_weather') { fields(args, ['date']); return { id, tool:data.tool, args:args.date === undefined ? {} : { date:date(args.date) } }; }
   if (data.tool === 'search_travel_info') return { id, tool:data.tool, args:parseTravelSearchArgs(args) };
+  if (data.tool === 'search_partner') {
+    return { id, tool:data.tool, args:parsePartnerSearch(args) };
+  }
+  if (data.tool === 'search_dida') return { id, tool:data.tool, args:parseDidaSearch(args) };
   if (data.tool === 'search_day_tours') return {id,tool:data.tool,args:parseDayTourArgs(args)};
   if (data.tool === 'search_peer_routes') return { id, tool:data.tool, args:parsePeerRouteArgs(args) };
   if (data.tool === 'query_knowledge') return { id, tool:data.tool, args:parseKnowledgeArgs(args) };
   return fail('助手请求了不支持的工具');
 }
 export function parseCompanionPayload(value: unknown): CompanionPayload {
-  const data = row(value); fields(data, ['message', 'history', 'location', 'observations', 'locale']);
+  const data = row(value); fields(data, ['message', 'history', 'location', 'observations', 'locale', 'traveller']);
   if (data.locale !== undefined && data.locale !== 'zh-CN' && data.locale !== 'en-US') fail('Unsupported response language');
   if (JSON.stringify(data).length > 80000) fail('请求内容过长');
   const history = list(data.history ?? [], 8).map((value): CompanionPayload['history'][number] => {
@@ -78,7 +88,8 @@ export function parseCompanionPayload(value: unknown): CompanionPayload {
     return { ...call, ok:item.ok, ...(item.data !== undefined ? { data:item.data } : {}), ...(item.error !== undefined ? { error:text(item.error, 500, true) } : {}) };
   });
   if (new Set(observations.map(item => item.id)).size !== observations.length) fail('工具结果编号重复');
-  return { message:text(data.message, 4000), history, observations, ...(data.locale === undefined ? {} : { locale:data.locale as 'zh-CN' | 'en-US' }), ...(data.location === null ? { location:null } : data.location === undefined ? {} : { location:parseCompanionLocation(data.location) }) };
+  const traveller = parseTravellerContext(data.traveller);
+  return { message:text(data.message, 4000), history, observations, ...(traveller ? { traveller } : {}), ...(data.locale === undefined ? {} : { locale:data.locale as 'zh-CN' | 'en-US' }), ...(data.location === null ? { location:null } : data.location === undefined ? {} : { location:parseCompanionLocation(data.location) }) };
 }
 export function parseCompanionDestination(value: unknown): CompanionDestination {
   const data = row(value); fields(data, ['id', 'name', 'latitude', 'longitude', 'address', 'sourceUrl']);

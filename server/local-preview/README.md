@@ -20,3 +20,9 @@
 旧测试数据按需归档到 `.build/local-preview/archives/`，避免覆盖。教学案例不混入个人旅行。可在“使用指南与 AI 工具”下载已发布的连接器和 Skill、查看本地 MCP 地址、管理已授权工具。首次连接需要在网站登录并授权，重启后重新授权。正式 MCP 端点尚未部署。
 
 详细接入与验证记录见 `specs/local-onboarding/connection.md` 和 `validation.md`。
+
+## 在后端回看行程助手
+
+使用 `npm run dev:local` 启动本机预览。在行程助手发出一次需要查询的问题后，另开终端进入 `server`，运行 `npm run trace:local` 查看最近更新的一轮。用 `npm run trace:local -- --list` 列出运行时间与 ID，或用 `npm run trace:local -- <ID>` 查看指定运行。使用命名预览时，在查看终端设置与启动时相同的 `LOCAL_PREVIEW_PROFILE`。
+
+记录按轮写入预览资料目录的 `companion-traces/<ID>.jsonl`，覆盖问题、实际执行的工具及参数、返回内容或错误，以及工具循环的最终答复。单条详情超过 32000 字符会标明截断；直接导航、规划快捷操作和模型服务内部调用不在此记录内。查看命令只读本机文件。生产构建使用原始工具循环。

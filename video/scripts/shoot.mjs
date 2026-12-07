@@ -1,5 +1,5 @@
 // Usage: node video/scripts/shoot.mjs <url> <out.png> [width] [height] [clickText]
-import { chromium } from 'playwright'
+import { chromium } from 'file:///Users/johnchen/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs'
 const [,,url,out,w='1440',h='1000',click]=process.argv
 const browser=await chromium.launch()
 const page=await browser.newPage({viewport:{width:+w,height:+h},locale:'en-US'})

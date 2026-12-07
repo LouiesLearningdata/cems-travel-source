@@ -70,7 +70,7 @@ function emoji(category: ItineraryCategory): string {
 <style scoped>
 .today-strip {
   padding: 12px 14px;
-  border-bottom: 1px solid var(--tt-border, #ebe3e0);
+  border-bottom: 1px solid var(--tt-border);
   background: var(--tt-surface);
 }
 .today-head {
@@ -98,7 +98,7 @@ function emoji(category: ItineraryCategory): string {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   border-radius: 999px;
   white-space: nowrap;
   font-size: 12px;
@@ -110,14 +110,14 @@ function emoji(category: ItineraryCategory): string {
 }
 .today-idx {
   font-weight: 800;
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
 }
 .today-done {
   color: #2d7a41;
   font-weight: 800;
 }
 .day-step {
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   color: var(--tt-ink);
   width: 44px;
@@ -146,7 +146,7 @@ function emoji(category: ItineraryCategory): string {
   gap: 2px;
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   border-radius: 10px;
   background: var(--tt-surface);
   color: var(--tt-text-secondary);

@@ -4,7 +4,7 @@ import { t } from '../i18n'
  * 周边 POI 搜索客户端。
  *
  * 请求走同源 `/api/places`（线上由 Netlify Function 代理、本地由 vite proxy 转发到本地后端），
- * 因此**不含任何 Google key**——这个约束来自 SPEC-InTripMode.md D2，不要改回前端直连。
+ * 因此**不含任何 Google key**——这个约束来自 docs/archive/SPEC-InTripMode.md D2，不要改回前端直连。
  *
  * 失败语义：服务端无论成功失败都返回 200 + `{ items, source, reason? }`，
  * 所以网络异常之外的场景都能拿到明确的 reason，前端据此给不同的提示文案。

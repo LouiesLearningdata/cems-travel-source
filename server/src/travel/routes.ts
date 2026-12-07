@@ -52,9 +52,11 @@ function limit(uid: string) {
   current.count++; if (current.count > 20) throw new TravelError(429, '请求较频繁，请稍后再试');
   if (counts.size > 2000) for (const [key, v] of counts) if (Date.now() - v.start > 60000) counts.delete(key);
 }
-async function placePool(trip:TripRecord,token:string) {
+/** The UI language the browser sent, so Google place names match it. */
+const uiLocale=(req:Request)=>req.headers['accept-language']?.startsWith('en')?'en-US':'zh-CN'
+async function placePool(trip:TripRecord,token:string,locale='zh-CN') {
   const released=await pg<{id:string;data:ContributionData;published_at:string}[]>('/cems_place_release?active=is.true&select=id,data,published_at',token);
-  const dynamic=trip.data.destination==='custom'||[...Object.keys(trip.data.selected),...plannedPlaceIds(trip.data)].some(id=>id.startsWith('google:'))?await discoverTripPlaces(trip.data):[]
+  const dynamic=trip.data.destination==='custom'||[...Object.keys(trip.data.selected),...plannedPlaceIds(trip.data)].some(id=>id.startsWith('google:'))?await discoverTripPlaces(trip.data,'',undefined,undefined,true,locale):[]
   return [...catalogFor(trip.data.destination),...released.filter(r=>r.data.destination===trip.data.destination).map(releasedPlace),...dynamic];
 }
 async function tripFor(req: Request, edit = false) {
@@ -105,11 +107,11 @@ travelRouter.post('/trips/:id/receipt', run(async (req, res) => {
   const body = z.object({ imageBase64: z.string().max(7_000_000).regex(/^[A-Za-z0-9+/=\s]+$/), mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']), today: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).parse(req.body);
   res.json(await receiptDraft(body.imageBase64, body.mimeType, body.today));
 }));
-travelRouter.get('/trips/:id/areas', run(async (req, res) => { const { trip,token } = await tripFor(req); res.json(lodgingAreas(trip.data, await placePool(trip,token))); }));
+travelRouter.get('/trips/:id/areas', run(async (req, res) => { const { trip,token } = await tripFor(req); res.json(lodgingAreas(trip.data, await placePool(trip,token,uiLocale(req)))); }));
 travelRouter.post('/trips/:id/hotels', run(async (req, res) => {
   const { trip,token } = await tripFor(req);
   const { base } = z.object({ base:z.string().min(1).max(120) }).parse(req.body);
-  const [places, team] = await Promise.all([placePool(trip,token),pg<{uid:string}[]>(`/cems_trip_member?trip_id=eq.${trip.id}&select=uid`,token)]);
+  const [places, team] = await Promise.all([placePool(trip,token,uiLocale(req)),pg<{uid:string}[]>(`/cems_trip_member?trip_id=eq.${trip.id}&select=uid`,token)]);
   const area=lodgingAreas(trip.data,places).find(area=>area.name===base);
   if (!area) throw new TravelError(400,'请先查看保存后的推荐住区');
   const registered = new Set([trip.owner_id,...team.map(member=>member.uid)]).size;
@@ -117,7 +119,7 @@ travelRouter.post('/trips/:id/hotels', run(async (req, res) => {
   const known=trip.data.memberCountConfirmed || (registered===count && !(trip.data.assistantCreationId && count===1));
   res.json(await hotelResearch(trip.data,area,known?count:null,Boolean(req.headers['accept-language']?.startsWith('en'))));
 }));
-travelRouter.post('/trips/:id/discover',run(async(req,res)=>{const {trip,user}=await tripFor(req);limit(user.uid);const {query}=z.object({query:z.string().max(100).default('')}).strict().parse(req.body||{});res.json({places:await discoverTripPlaces(trip.data,query,undefined,undefined,false)})}));
+travelRouter.post('/trips/:id/discover',run(async(req,res)=>{const {trip,user}=await tripFor(req);limit(user.uid);const {query,locale}=z.object({query:z.string().max(100).default(''),locale:z.enum(['zh-CN','en-US']).optional()}).strict().parse(req.body||{});res.json({places:await discoverTripPlaces(trip.data,query,undefined,undefined,false,locale??(req.headers['accept-language']?.startsWith('en')?'en-US':'zh-CN'))})}));
 function journeySignal(res:Response, timeout:number) {
   const controller=new AbortController();
   const close=()=>controller.abort();
@@ -166,7 +168,7 @@ async function journeyEvidence(req:Request,res:Response,generate:boolean){
     const today=localDate(new Date(),trip.data.timeZone);
     const history=pg<{data:TripRecord['data']}[]>(`/cems_trip?owner_id=eq.${encodeURIComponent(user.uid)}&data->>endDate=lt.${today}&select=data&order=updated_at.desc&limit=12`,token)
       .then(rows=>rows.map(row=>row.data)).catch(()=>[]);
-    const evidence=await researchJourney(trip,user.uid,placePool(trip,token).catch(()=>catalogFor(trip.data.destination)),history,scope.signal,
+    const evidence=await researchJourney(trip,user.uid,placePool(trip,token,uiLocale(req)).catch(()=>catalogFor(trip.data.destination)),history,scope.signal,
       {refresh,passes:await myPasses(token,user.uid),analyse:!generate&&analyse,english:req.headers['accept-language']?.startsWith('en')});
     if(!generate){res.json(evidence);return;}
     const draft=await designJourney(trip.data,evidence,trip.version,coordinationRoute,scope.signal,new Date(),{keepExisting,selectedOnly,day,placeIds});
@@ -341,7 +343,7 @@ travelRouter.post('/planning/options', run(async (req, res) => {
   if (!args.destination || args.destination==='custom'&&!args.customDestination) throw new TravelError(400,'请先确定目的地');
   const draft=newTrip(args.destination);
   draft.customDestination=args.customDestination;
-  res.json({places:await discoverTripPlaces(draft,args.query,AbortSignal.timeout(12000),undefined,false)});
+  res.json({places:await discoverTripPlaces(draft,args.query,AbortSignal.timeout(12000),undefined,false,args.locale??uiLocale(req))});
 }));
 travelRouter.post('/trips/:id/plan', run(async (req, res) => {
   const { trip,token,user } = await tripFor(req, true);
@@ -356,7 +358,7 @@ travelRouter.post('/trips/:id/plan', run(async (req, res) => {
       if (req.aborted || res.destroyed) return;
       const now = new Date(), today = localDate(now,trip.data.timeZone);
       const [pool, history, previousWeather] = await Promise.all([
-        placePool(trip,token),
+        placePool(trip,token,uiLocale(req)),
         pg<{ data:TripRecord['data'] }[]>(`/cems_trip?owner_id=eq.${encodeURIComponent(user.uid)}&data->>endDate=lt.${today}&select=data&order=updated_at.desc&limit=12`,token).catch(()=>[]),
         latestTripWeather(trip,token).catch(()=>null),
       ]);
@@ -371,7 +373,7 @@ travelRouter.post('/trips/:id/plan', run(async (req, res) => {
     } finally { res.off('close',close); }
     return;
   }
-  const pool=await placePool(trip,token),now=new Date().toISOString();
+  const pool=await placePool(trip,token,uiLocale(req)),now=new Date().toISOString();
   let result;
   try { result = body.schedule===undefined ? proposePlan(trip.data.destination==='custom'&&!Object.values(trip.data.selected).some(v=>v==='want'||v==='must')?{...trip.data,selected:Object.fromEntries(pool.slice(0,Math.max(3,Math.min(12,Math.round((Date.parse(trip.data.endDate)-Date.parse(trip.data.startDate))/86400000)+1)*3)).map(p=>[p.id,'want' as const]))}:trip.data,pool,now) : proposeConversationPlan(trip.data,pool,body.schedule,now); }
   catch (error) { throw new TravelError(400,error instanceof Error ? error.message : '每日安排不符合当前旅行条件'); }

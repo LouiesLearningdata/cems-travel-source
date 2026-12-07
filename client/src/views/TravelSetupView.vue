@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { takeWelcomeRequest } from "@/utils/welcomeRequest"
+import { travellerContext } from '@/onboarding/service'
 import { t, locale } from '@/i18n'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -7,11 +9,14 @@ import { newTrip, destinationInfo, datesBetween, localDate, type DestinationId }
 import { EUROPE_COUNTRY_CODES } from '../../../server/shared/coordination'
 import { api, saveTrip } from '@/travel/service'
 import TravelIcon from '@/components/common/TravelIcon.vue'
-import GuideTip from '@/onboarding/GuideTip.vue'
+import PageGuide from '@/onboarding/PageGuide.vue'
+import { useStartGuide } from '@/onboarding/startGuide'
 import { resolveTripCover } from '@/utils/tripCover'
+import { catalogFor } from '../../../server/shared/catalog'
+import type { Place as TripPlace } from '../../../server/shared/travel'
 import '@/travel/travel.css'
 
-type Step = 'destination'|'dates'|'travelers'|'extras'
+type Step = 'destination'|'sights'|'dates'|'travelers'|'extras'
 type Pace = 'relaxed'|'balanced'|'active'
 type Currency = 'CHF'|'EUR'|'CNY'|'GBP'|'USD'
 interface Place { id: DestinationId; city: string; country: string; timeZone: string; latitude: number|null; longitude: number|null }
@@ -25,6 +30,39 @@ const customCity = ref(''), customCountry = ref('IT'), timeZoneMissing = ref(fal
 const chatLog = ref<HTMLElement|null>(null), composer = ref<HTMLTextAreaElement|null>(null)
 let controller: AbortController|null = null
 const composing = ref(false)
+/** The chat is the main way in; the full form stays one click away. */
+const manual = ref(false)
+const startGuide = useStartGuide()
+/** What onboarding already told us, so the chat neither asks for it nor offers it as a quick reply. */
+const known = reactive({ pace: false, interests: false, budget: false })
+const summaryRows = computed(() => {
+  const paceLabel = { relaxed: t('轻松', 'Relaxed'), balanced: t('均衡', 'Balanced'), active: t('充实', 'Full') }[draft.pace]
+  const rows = [
+    { key: 'place', label: t('目的地', 'Destination'), value: placeName(draft.place) },
+    { key: 'dates', label: t('日期', 'Dates'), value: tripDays.value ? `${draft.startDate} → ${draft.endDate} · ${locale.value === 'zh-CN' ? tripDays.value + ' 天' : tripDays.value + (tripDays.value === 1 ? ' day' : ' days')}` : '' },
+    { key: 'travelers', label: t('人数', 'Travellers'), value: draft.travelerCount ? String(draft.travelerCount) : '' },
+  ]
+  const extra = [
+    { key: 'departure', label: t('出发地', 'Leaving from'), value: draft.departure },
+    { key: 'pace', label: t('节奏', 'Pace'), value: paceLabel },
+    { key: 'budget', label: t('预算', 'Budget'), value: draft.budget ? draft.budget + ' ' + (draft.currency || (draft.place ? destinationInfo[draft.place.id].currency : 'EUR')) : '' },
+    { key: 'needs', label: t('兴趣与需要', 'Interests and needs'), value: draft.needs },
+  ].filter(row => row.value)
+  return [...rows, ...extra]
+})
+// Sights first: the user can pick sights before dates; the days are then suggested from the picks.
+const order = ref<'dates'|'sights'>('dates'), sightsDone = ref(false), sightsLoading = ref(false), sightsError = ref('')
+const sightOptions = ref<TripPlace[]>([]), picked = ref<string[]>([])
+const MAX_SIGHTS = 12
+const sightName = (place: TripPlace) => locale.value === 'zh-CN' ? place.name : (place.localName || place.name)
+const pickedPlaces = computed(() => picked.value.map(id => sightOptions.value.find(p => p.id === id)).filter((p): p is TripPlace => !!p))
+/** Days the picked sights need at the chosen pace (sightseeing minutes per day). */
+const suggestedDays = computed(() => {
+  if (!pickedPlaces.value.length) return null
+  const perDay = { relaxed: 300, balanced: 420, active: 540 }[draft.pace]
+  const minutes = pickedPlaces.value.reduce((sum, p) => sum + (p.durationMinutes || 120) + 45, 0)
+  return Math.min(14, Math.max(1, Math.ceil(minutes / perDay)))
+})
 
 const presets: DestinationId[] = ['swiss', 'barcelona', 'vienna']
 const placeName = (place: Place|null) => !place ? '' : place.id === 'custom' ? place.city : t(destinationInfo[place.id].name)
@@ -32,7 +70,7 @@ const countries = computed(() => { const names = new Intl.DisplayNames([locale.v
 const tripDays = computed(() => { try { return draft.startDate && draft.endDate ? datesBetween(draft.startDate, draft.endDate).length : null } catch { return null } })
 const autoTitle = computed(() => draft.place ? placeName(draft.place) + (locale.value === 'zh-CN' ? '之旅' : ' trip') : t('我的新旅行', 'My new trip'))
 const missing = computed(() => [!draft.place && t('目的地', 'destination'), !tripDays.value && t('日期', 'dates'), !draft.travelerCount && t('人数', 'travellers')].filter(Boolean) as string[])
-const step = computed<Step>(() => !draft.place ? 'destination' : !tripDays.value ? 'dates' : !draft.travelerCount ? 'travelers' : 'extras')
+const step = computed<Step>(() => !draft.place ? 'destination' : order.value === 'sights' && !sightsDone.value ? 'sights' : !tripDays.value ? 'dates' : !draft.travelerCount ? 'travelers' : 'extras')
 const ready = computed(() => !missing.value.length && !timeZoneMissing.value)
 const cityPhoto = ref<{ city: string; url: string }|null>(null)
 const photo = computed(() => !draft.place ? '/brand/swiss.jpg' : draft.place.id !== 'custom' ? '/brand/' + draft.place.id + '.jpg' : cityPhoto.value?.city === draft.place.city ? cityPhoto.value.url : '')
@@ -46,25 +84,91 @@ const today = computed(() => localDate(new Date(), draft.place?.timeZone || 'Eur
 function question(next: Step): string {
   return {
     destination: t('这次想去哪里？可以是瑞士，也可以是欧洲任意一个城市。', 'Where would you like to go? Switzerland, or any city in Europe.'),
-    dates: t('打算哪天出发、玩几天？比如「12 月 20 号走，玩 5 天」。', 'When do you leave and for how many days? For example, “leave 20 December for 5 days”.'),
+    sights: t('在右边的卡片里点选想去的景点，或者直接告诉我名字。选好了点「选好了」，我会按景点算出需要几天。', 'Tap the sights you want on the card, or tell me their names. When you are done, tap “Done picking” and I will work out how many days you need.'),
+    dates: suggestedDays.value
+      ? (locale.value === 'zh-CN' ? `你选的 ${picked.value.length} 个景点大约需要 ${suggestedDays.value} 天。打算哪天出发？` : `Your ${picked.value.length} sights need about ${suggestedDays.value} ${suggestedDays.value === 1 ? 'day' : 'days'}. When do you leave?`)
+      : t('打算哪天出发、玩几天？比如「12 月 20 号走，玩 5 天」。', 'When do you leave and for how many days? For example, “leave 20 December for 5 days”.'),
     travelers: t('一共几个人去？', 'How many people are travelling?'),
-    extras: t('基本信息齐了。还想补充出发城市、节奏、预算或兴趣吗？也可以直接创建。', 'The basics are in. Add a departure city, pace, budget or interests — or create the trip now.'),
+    extras: extrasQuestion(),
   }[next]
 }
 const chips = computed<{ label: string; run: () => void }[]>(() => {
   if (step.value === 'destination') return [...presets.map(id => ({ label: t(destinationInfo[id].name), run: () => pickPreset(id, true) })), { label: t('其他欧洲城市…', 'Another European city…'), run: () => { input.value = t('我想去 ', 'I want to go to '); void nextTick(() => composer.value?.focus()) } }]
-  if (step.value === 'dates') return [t('这个周末，玩 2 天', 'This weekend, 2 days'), t('下个月中旬，玩一周', 'Mid next month, one week')].map(label => ({ label, run: () => void send(label) }))
+  if (step.value === 'sights') return [
+    ...sightOptions.value.filter(p => !picked.value.includes(p.id)).slice(0, 3).map(p => ({ label: '+ ' + sightName(p), run: () => toggleSight(p.id, true) })),
+    ...(picked.value.length ? [{ label: t('选好了', 'Done picking'), run: () => finishSights(true) }] : []),
+    { label: t('还是先定日期', 'Choose dates first instead'), run: () => setOrder('dates', true) },
+  ]
+  if (step.value === 'dates') {
+    const days = suggestedDays.value
+    const chips = days
+      ? [locale.value === 'zh-CN' ? `这个周六出发，玩 ${days} 天` : `Leave this Saturday for ${days} ${days === 1 ? 'day' : 'days'}`, locale.value === 'zh-CN' ? `下个月中旬，玩 ${days} 天` : `Mid next month, ${days} ${days === 1 ? 'day' : 'days'}`].map(label => ({ label, run: () => void send(label) }))
+      : [t('这个周末，玩 2 天', 'This weekend, 2 days'), t('下个月中旬，玩一周', 'Mid next month, one week')].map(label => ({ label, run: () => void send(label) }))
+    return order.value === 'dates' && !picked.value.length ? [...chips, { label: t('先选景点', 'Pick sights first'), run: () => setOrder('sights', true) }] : chips
+  }
   if (step.value === 'travelers') return [1, 2, 3, 4].map(count => ({ label: count === 1 ? t('就我一个', 'Just me') : (locale.value === 'zh-CN' ? count + ' 人' : count + ' people'), run: () => setTravelers(count, true) }))
   return [
-    { label: t('节奏轻松一点', 'Keep it relaxed'), run: () => void send(t('节奏轻松一点', 'Keep it relaxed')) },
-    { label: t('喜欢自然风光', 'We love nature'), run: () => void send(t('我们喜欢自然风光', 'We love nature')) },
-    { label: t('预算有限', 'On a budget'), run: () => void send(t('预算有限，尽量省钱', 'We are on a budget')) },
+    { label: t('直接创建', 'Create the trip'), run: () => void create() },
+    ...(!known.pace ? [{ label: t('节奏轻松一点', 'Keep it relaxed'), run: () => void send(t('节奏轻松一点', 'Keep it relaxed')) }] : []),
+    ...(!known.interests ? [{ label: t('喜欢自然风光', 'We love nature'), run: () => void send(t('我们喜欢自然风光', 'We love nature')) }] : []),
+    ...(!known.budget ? [{ label: t('预算有限', 'On a budget'), run: () => void send(t('预算有限，尽量省钱', 'We are on a budget')) }] : []),
   ]
 })
+/** The last question only offers what is still open; what onboarding filled in is shown on the card instead. */
+function extrasQuestion(): string {
+  const open = [!draft.departure && t('出发城市', 'a departure city'), !known.pace && t('节奏', 'pace'), !known.budget && t('预算', 'budget'), !known.interests && t('兴趣', 'interests')].filter(Boolean) as string[]
+  if (!open.length) return t('基本信息齐了，你在引导里填的偏好也已带上。可以直接创建，或告诉我要改什么。', 'The basics are in, along with the preferences from your setup. Create the trip now, or tell me what to change.')
+  return locale.value === 'zh-CN' ? `基本信息齐了。还想补充${open.join('、')}吗？也可以直接创建。` : `The basics are in. Add ${open.join(', ')} — or create the trip now.`
+}
 
 function say(content: string) { messages.value.push({ role: 'assistant', content }); void scrollChat() }
 async function scrollChat() { await nextTick(); chatLog.value?.scrollTo({ top: chatLog.value.scrollHeight, behavior: 'smooth' }) }
 function flash(keys: string[]) { flashed.value = keys; window.setTimeout(() => { if (flashed.value === keys) flashed.value = [] }, 1800) }
+
+function setOrder(next: 'dates'|'sights', fromChat = false) {
+  order.value = next
+  if (next === 'sights') sightsDone.value = false
+  if (fromChat) { messages.value.push({ role: 'user', content: next === 'sights' ? t('先选景点', 'Pick sights first') : t('先定日期', 'Choose dates first') }); say(question(step.value)) }
+  if (next === 'sights') void loadSights()
+}
+function toggleSight(id: string, fromChat = false) {
+  const on = picked.value.includes(id)
+  if (!on && picked.value.length >= MAX_SIGHTS) { error.value = t('一次最多选 ' + MAX_SIGHTS + ' 个景点。', 'Pick up to ' + MAX_SIGHTS + ' sights for now.'); return }
+  picked.value = on ? picked.value.filter(x => x !== id) : [...picked.value, id]
+  flash(['sights'])
+  const place = sightOptions.value.find(p => p.id === id)
+  if (fromChat && place) { messages.value.push({ role: 'user', content: '+ ' + sightName(place) }); say((locale.value === 'zh-CN' ? `已加入${sightName(place)}，共 ${picked.value.length} 个，约 ${suggestedDays.value} 天。` : `Added ${sightName(place)}. ${picked.value.length} picked, about ${suggestedDays.value} ${suggestedDays.value === 1 ? 'day' : 'days'}.`) + ' ' + t('还要加吗？选好了就说「选好了」。', 'Anything else? Say “done” when you are ready.')) }
+}
+function finishSights(fromChat = false) {
+  if (!picked.value.length) { say(t('还没有选景点。点卡片上的景点，或者直接说名字。', 'No sights picked yet. Tap them on the card or tell me their names.')); return }
+  sightsDone.value = true
+  if (fromChat) messages.value.push({ role: 'user', content: t('选好了', 'Done picking') })
+  say(question(step.value))
+}
+let sightsFor = ''
+async function loadSights() {
+  const place = draft.place
+  if (!place || (place.id === 'custom' && !place.timeZone)) return
+  const key = place.id + ':' + place.city + ':' + locale.value
+  if (sightsFor === key && sightOptions.value.length) return
+  sightsFor = key; sightsError.value = ''
+  if (place.id !== 'custom') { sightOptions.value = catalogFor(place.id); return }
+  sightsLoading.value = true
+  try {
+    const found = await api<{ places: TripPlace[] }>('/planning/options', { destination: 'custom', customDestination: { city: place.city, country: place.country, timeZone: place.timeZone, latitude: place.latitude, longitude: place.longitude }, locale: locale.value }, { timeoutMs: 30000 })
+    if (sightsFor === key) sightOptions.value = found.places.slice(0, 20)
+  } catch (cause) { if (sightsFor === key) { sightsFor = ''; sightsError.value = cause instanceof Error ? cause.message : t('景点暂未加载', 'Sights could not be loaded') } }
+  finally { if (sightsFor === key || !sightsFor) sightsLoading.value = false }
+}
+watch(() => [draft.place?.id, draft.place?.city, draft.place?.timeZone, locale.value], () => {
+  if (draft.place?.city + '' !== sightsFor.split(':')[1]) { picked.value = []; sightsDone.value = false }
+  if (order.value === 'sights') void loadSights()
+})
+/** Picks sights the user names in chat during the sights step. */
+function sightsFromText(message: string): string[] {
+  const text = message.toLowerCase()
+  return sightOptions.value.filter(p => [p.name, p.localName].some(name => name && name.length > 2 && text.includes(name.toLowerCase()))).map(p => p.id)
+}
 
 function pickPreset(id: DestinationId, fromChat = false) {
   draft.place = { id, city: destinationInfo[id].local, country: id === 'swiss' ? 'CH' : id === 'barcelona' ? 'ES' : 'AT', timeZone: destinationInfo[id].timeZone, latitude: null, longitude: null }
@@ -131,16 +235,34 @@ async function send(text = input.value) {
   const message = text.trim()
   if (!message || thinking.value) return
   input.value = ''; error.value = ''
-  if (ready.value && /^(?:(?:好的?|可以|行|没有了?|没了)[，,。！!\s]*)?(?:就这样|直接)?(?:创建|建吧|开始吧|create(?: it| the trip)?|go ahead)[吧。！!.]*$/i.test(message)) {
+  if (ready.value && /^(?:(?:好的?|可以|行|没有了?|没了)[，,。！!\s]*)?(?:就这样|直接)?(?:创建|建吧|开始吧|create(?: it| the trip)?(?: now)?|go ahead(?: and create it)?|that'?s all)[吧。！!.]*$/i.test(message)) {
     messages.value.push({ role: 'user', content: message }); say(t('好的，正在创建旅行…', 'Creating your trip…')); void create(); return
+  }
+  if (draft.place && /(?:先|想先)(?:选|挑|看)景点|sights? first|pick (?:the )?sights|choose (?:the )?sights/i.test(message) && step.value !== 'sights') {
+    messages.value.push({ role: 'user', content: message }); order.value = 'sights'; sightsDone.value = false; void loadSights(); say(question(step.value)); return
+  }
+  if (step.value === 'sights') {
+    const ids = sightsFromText(message).filter(id => !picked.value.includes(id))
+    const done = /^(?:好了|选好了|就这些|done|that'?s (?:it|all)|finished)[。.!！]*$/i.test(message) || /(?:选好了|就这些|done picking)/i.test(message)
+    if (ids.length || done) {
+      messages.value.push({ role: 'user', content: message })
+      const room = MAX_SIGHTS - picked.value.length
+      picked.value = [...picked.value, ...ids.slice(0, Math.max(0, room))]; if (ids.length) flash(['sights'])
+      const names = ids.slice(0, Math.max(0, room)).map(id => sightName(sightOptions.value.find(p => p.id === id)!)).join(t('、', ', '))
+      if (done) { if (names) say(t('已加入', 'Added ') + names + t('。', '.')); finishSights(); return }
+      say((locale.value === 'zh-CN' ? `已加入${names}，共 ${picked.value.length} 个，约 ${suggestedDays.value} 天。` : `Added ${names}. ${picked.value.length} picked, about ${suggestedDays.value} ${suggestedDays.value === 1 ? 'day' : 'days'}.`) + ' ' + t('还要加吗？选好了就说「选好了」。', 'Anything else? Say “done” when you are ready.'))
+      return
+    }
   }
   const history = messages.value.slice(-8).map(entry => ({ role: entry.role, content: entry.content.slice(0, 1200) }))
   messages.value.push({ role: 'user', content: message }); void scrollChat()
   thinking.value = true; controller = new AbortController()
   try {
-    const turn = await api<{ reply: string; fields: SetupFields }>('/setup/turn', { message: message.slice(0, 2000), currentDate: today.value, locale: locale.value, fields: currentFields(), next: step.value, history }, { signal: controller.signal, timeoutMs: 30000 })
+    const turn = await api<{ reply: string; fields: SetupFields; create?: boolean }>('/setup/turn', { message: message.slice(0, 2000), currentDate: today.value, locale: locale.value, fields: currentFields(), next: step.value === 'sights' ? 'dates' : step.value, history, traveller: await travellerContext() }, { signal: controller.signal, timeoutMs: 30000 })
     const { changed, problem } = await applyFields(turn.fields)
     if (changed.length) flash(changed)
+    if (turn.create && !problem && ready.value) { say(t('好的，正在创建旅行…', 'Creating your trip…')); void create(); return }
+    if (turn.create && !problem) { say(t('还差', 'I still need ') + missing.value.join(t('、', ', ')) + t('。', '. ') + question(step.value)); return }
     // Ask the deterministic next question when the reply did not move the conversation on.
     say(problem || (changed.length && step.value !== 'extras' && !/[？?]/.test(turn.reply) ? [turn.reply, question(step.value)].filter(Boolean).join(' ') : turn.reply || question(step.value)))
   } catch (cause) {
@@ -162,6 +284,8 @@ async function confirmCustomCity() {
   const problem = await applyCity(city, customCountry.value)
   if (problem) error.value = problem
 }
+// A city whose time zone could not be found needs the form to confirm it.
+watch(timeZoneMissing, missingZone => { if (missingZone) manual.value = true })
 watch(() => draft.startDate, start => { if (start && draft.endDate && draft.endDate < start) draft.endDate = '' })
 
 async function create() {
@@ -173,13 +297,31 @@ async function create() {
     form.travelerCount = draft.travelerCount!; form.pace = draft.pace; form.budget = draft.budget
     form.currency = draft.currency || destinationInfo[place.id].currency
     form.departure = draft.departure.trim().slice(0, 200); form.needs = draft.needs.trim().slice(0, 3000)
+    // Sights picked before the dates become must-sees in the new trip.
+    form.selected = Object.fromEntries(pickedPlaces.value.map(p => [p.id, 'must' as const]))
     if (place.id === 'custom') { form.timeZone = place.timeZone; form.customDestination = { city: place.city, country: place.country, timeZone: place.timeZone, latitude: place.latitude, longitude: place.longitude } }
     const trip = await saveTrip(form, null, draft.groupId)
-    await router.push('/travel/' + trip.id + '?tab=places')
+    // From onboarding, open the assistant so it keeps guiding the first trip.
+    const guided = String(route.query.from || '').startsWith('onboarding')
+    await router.push('/travel/' + trip.id + '?tab=places' + (guided ? '&assistant=open&guide=first' : ''))
   } catch (cause) { error.value = cause instanceof Error ? t(cause.message) : t('创建暂未完成，请重试。', 'The trip was not created. Try again.') }
   finally { busy.value = false }
 }
 
+/** Opening line: name only what is still missing, and say what was carried over from onboarding. */
+function greeting(destinationComing: boolean): string {
+  const zh = locale.value === 'zh-CN'
+  const carried = [draft.departure && (zh ? '从' + draft.departure.split(',')[0] + '出发' : 'leaving from ' + draft.departure.split(',')[0]),
+    known.pace && (zh ? '节奏' + { relaxed: '轻松', balanced: '均衡', active: '充实' }[draft.pace] : { relaxed: 'a relaxed', balanced: 'a balanced', active: 'a full' }[draft.pace] + ' pace'),
+    known.budget && t('控制花费', 'an eye on costs')].filter(Boolean) as string[]
+  const intro = carried.length ? (zh ? `已按你的引导资料带上：${carried.join('、')}。` : `I have carried over your setup: ${carried.join(', ')}.`) : ''
+  if (draft.place || destinationComing) {
+    const where = draft.place ? placeName(draft.place) : ''
+    const lead = zh ? `你好！我们来建${where ? '去' + where + '的' : '这次'}旅行。` : `Hi! Let's set up your ${where ? where + ' ' : ''}trip.`
+    return [lead, intro, destinationComing && !draft.place ? '' : question(step.value)].filter(Boolean).join(' ')
+  }
+  return [t('你好！我来帮你建好这次旅行，只需要三件事：去哪、什么时候、几个人。', 'Hi! I will set up this trip with you. I only need three things: where, when and how many people.'), intro, question(step.value)].filter(Boolean).join(' ')
+}
 onMounted(async () => {
   void groups.loadMyGroups().catch(() => undefined)
   const initial = String(route.query.destination || '')
@@ -194,10 +336,19 @@ onMounted(async () => {
     try { if (datesBetween(start, end).length) { draft.startDate = start; draft.endDate = end } } catch { /* User can still choose dates. */ }
   }
   draft.departure = textParam('departure').slice(0, 200)
-  if (draft.departure) moreOpen.value = true
-  say(t('你好！我来帮你建好这次旅行，只需要三件事：去哪、什么时候、几个人。', 'Hi! I will set up this trip with you. I only need three things: where, when and how many people.') + ' ' + question(step.value))
-  const first = String(route.query.q || '').trim()
-  if (first) { void router.replace({ query: { ...route.query, q: undefined } }); void send(first) }
+  // Preferences carried over from onboarding, so the user is not asked again.
+  const pace = textParam('pace'); if (pace === 'relaxed' || pace === 'balanced' || pace === 'active') draft.pace = pace
+  const currency = textParam('currency'); if (['CHF', 'EUR', 'CNY', 'GBP', 'USD'].includes(currency)) draft.currency = currency as Currency
+  const budget = Number(textParam('budget')); if (textParam('budget') && Number.isFinite(budget) && budget > 0) draft.budget = Math.round(budget)
+  const needs = textParam('needs'); if (needs) draft.needs = needs.slice(0, 3000)
+  if (draft.departure || draft.needs || draft.budget) moreOpen.value = true
+  known.pace = Boolean(pace)
+  known.interests = /^(Interests: |喜欢：)/.test(draft.needs) || /[;；] ?(Interests: |喜欢：)/.test(draft.needs)
+  known.budget = Boolean(draft.budget) || /Keep costs low|Comfort first|尽量省钱|舒适优先/.test(draft.needs)
+  if (textParam('order') === 'sights') { order.value = 'sights'; void loadSights() }
+  const first = takeWelcomeRequest(route.query.welcome) || String(route.query.q || '').trim()
+  say(greeting(Boolean(first)))
+  if (first) { void router.replace({ query: { ...route.query, welcome: undefined, q: undefined } }); void send(first) }
   else void nextTick(() => composer.value?.focus())
 })
 onBeforeUnmount(() => controller?.abort())
@@ -205,12 +356,12 @@ onBeforeUnmount(() => controller?.abort())
 
 <template>
   <div class="travel-page setup">
-    <RouterLink to="/home" class="back-link"><TravelIcon name="back" :size="15" />{{ t('我的旅行', 'My trips') }}</RouterLink>
-    <GuideTip tip="trip" icon="bag" :title="t('创建旅程的小提示', 'Tips for creating a trip')" :points="[
-      t('先告诉 AI 目的地、日期和人数，其余可以之后再补。', 'Start with a destination, dates and travelers; add the rest later.'),
-      t('想和同学一起去，就在「和小队同行」里选择你的小组，成员会收到邀请并一起排行程。', 'To travel together, choose your group under Travel with a group; members are invited to plan with you.'),
-      t('也可以在 Codex / Claude Desktop 里用 cems-travel Skill 创建旅程，回到这里确认。', 'You can also create trips from Codex or Claude Desktop with the cems-travel skill, then confirm here.'),
-    ]" />
+    <RouterLink v-if="!startGuide.state.value.firstRun" to="/home" class="back-link"><TravelIcon name="back" :size="15" />{{ t('我的旅行', 'My trips') }}</RouterLink>
+    <PageGuide id="trip-setup" :title="t('建一次旅行', 'Set up your trip')" :purpose="t('告诉 Agent 什么时候去、几个人，它会帮你填好右边的旅行卡片。', 'Tell the Agent when you go and how many people. It fills in the trip card on the right.')" :steps="[
+      t('在对话里回答，比如「下周六出发，玩 2 天，就我一个」。', 'Answer in the chat, e.g. “Next Saturday, 2 days, just me”.'),
+      t('想先挑景点？把「先定」切换到「景点」。', 'Want to choose sights first? Switch “Start with” to Sights.'),
+      t('卡片填好后，说「创建」或点下面的按钮。', 'When the card is complete, say “create it” or tap the button.'),
+    ]" :agent="t('从你的话里读出日期、人数和偏好，并帮你创建旅行。', 'Reads dates, travellers and preferences from what you say, and creates the trip for you.')" />
     <header class="setup-head">
       <span class="eyebrow">PLAN A TRIP</span>
       <h1>{{ t('和 AI 聊几句，旅行就建好了。', 'A few lines with AI, and your trip is ready.') }}</h1>
@@ -238,6 +389,10 @@ onBeforeUnmount(() => controller?.abort())
       <form class="draft panel" @submit.prevent="create">
         <div class="draft-photo"><img v-if="photo" :src="photo" :alt="placeName(draft.place) || t('欧洲', 'Europe')" width="650" height="300" /><input v-model.trim="draft.title" class="title-input" maxlength="120" :placeholder="autoTitle" :aria-label="t('旅行名称', 'Trip name')" /></div>
         <div class="draft-body">
+          <dl v-if="!manual" class="summary">
+            <div v-for="row in summaryRows" :key="row.key" :class="{ done: row.value, flash: flashed.includes(row.key) }"><dt>{{ row.label }}</dt><dd>{{ row.value || t('跟助手说一下', 'Tell the assistant') }}</dd></div>
+          </dl>
+          <template v-else>
           <div class="item" :class="{ done: draft.place, flash: flashed.includes('place') }">
             <span class="item-icon"><TravelIcon :name="draft.place ? 'check' : 'pin'" :size="15" /></span>
             <label class="item-field">{{ t('目的地', 'Destination') }}
@@ -254,6 +409,26 @@ onBeforeUnmount(() => controller?.abort())
             <label v-if="timeZoneMissing" class="tz">{{ t('没能自动识别时区，请确认：', 'Time zone not found. Please confirm:') }}<input v-model.trim="draft.place.timeZone" placeholder="Europe/Prague" @change="timeZoneMissing = !draft.place?.timeZone" /></label>
           </div>
 
+          </template>
+          <div v-if="draft.place" class="order" role="radiogroup" :aria-label="t('先定什么', 'What to choose first')">
+            <span>{{ t('先定', 'Start with') }}</span>
+            <button type="button" role="radio" :aria-checked="order === 'dates'" :class="{ on: order === 'dates' }" @click="setOrder('dates')">{{ t('日期', 'Dates') }}</button>
+            <button type="button" role="radio" :aria-checked="order === 'sights'" :class="{ on: order === 'sights' }" @click="setOrder('sights')">{{ t('景点', 'Sights') }}</button>
+          </div>
+          <div v-if="draft.place && (order === 'sights' || picked.length)" class="item sights" :class="{ done: sightsDone || (order === 'dates' && picked.length), flash: flashed.includes('sights') }">
+            <span class="item-icon"><TravelIcon :name="sightsDone || (order === 'dates' && picked.length) ? 'check' : 'pin'" :size="15" /></span>
+            <div class="item-field">{{ t('想去的景点', 'Sights you want') }}<span v-if="suggestedDays" class="days">{{ locale === 'zh-CN' ? `${picked.length} 个 · 约 ${suggestedDays} 天` : `${picked.length} picked · ~${suggestedDays} ${suggestedDays === 1 ? 'day' : 'days'}` }}</span>
+              <p v-if="sightsLoading" class="sight-note">{{ t('正在从 Google 地图查找景点…', 'Finding sights on Google Maps…') }}</p>
+              <p v-else-if="sightsError" class="sight-note error">{{ sightsError }} <button type="button" class="link" @click="loadSights">{{ t('重试', 'Retry') }}</button></p>
+              <p v-else-if="draft.place.id === 'custom' && !draft.place.timeZone" class="sight-note">{{ t('先确认城市，景点会自动出现。', 'Confirm the city first and sights will appear.') }}</p>
+              <div v-else class="sight-list">
+                <button v-for="p in (sightsDone ? pickedPlaces : sightOptions)" :key="p.id" type="button" class="sight" :class="{ on: picked.includes(p.id) }" :aria-pressed="picked.includes(p.id)" :disabled="sightsDone" @click="toggleSight(p.id)">{{ sightName(p) }}<small v-if="p.durationMinutes">{{ Math.round(p.durationMinutes / 30) / 2 }} h</small></button>
+              </div>
+              <button v-if="!sightsDone && order === 'sights' && picked.length" type="button" class="btn small" @click="finishSights(true)">{{ t('选好了，定日期', 'Done picking — choose dates') }}</button>
+              <button v-else-if="sightsDone" type="button" class="link" @click="sightsDone = false">{{ t('修改景点', 'Change sights') }}</button>
+            </div>
+          </div>
+          <template v-if="manual">
           <div class="item" :class="{ done: tripDays, flash: flashed.includes('dates') }">
             <span class="item-icon"><TravelIcon :name="tripDays ? 'check' : 'calendar'" :size="15" /></span>
             <div class="item-field">{{ t('日期', 'Dates') }}<span v-if="tripDays" class="days">{{ locale === 'zh-CN' ? `共 ${tripDays} 天` : `${tripDays} days` }}</span>
@@ -280,6 +455,8 @@ onBeforeUnmount(() => controller?.abort())
               <label class="field full" :class="{ flash: flashed.includes('needs') }">{{ t('兴趣与需要', 'Interests and needs') }}<textarea v-model.trim="draft.needs" maxlength="3000" rows="3" :placeholder="t('例如：喜欢湖山，一人希望少爬坡；住宿靠近车站。', 'e.g. we love lakes and mountains, one of us prefers less climbing.')" /></label>
             </div>
           </details>
+          </template>
+          <button type="button" class="link manual-toggle" @click="manual = !manual">{{ manual ? t('收起表单', 'Hide the form') : t('自己填写', 'Edit details yourself') }}</button>
 
           <p v-if="error" class="error" role="alert">{{ error }}</p>
           <button class="btn primary create" type="submit" :disabled="!ready || busy">{{ busy ? t('正在创建…', 'Creating…') : t('创建旅行，开始选地点', 'Create trip and pick places') }}<TravelIcon v-if="!busy" name="arrow" :size="17" /></button>
@@ -311,10 +488,10 @@ onBeforeUnmount(() => controller?.abort())
 .quick-chip:hover,.quick-chip:focus-visible{border-color:var(--tt-primary);background:var(--tt-surface-soft)}
 .composer{display:flex;gap:10px;align-items:flex-end;padding:12px 16px 16px;border-top:1px solid var(--tt-border)}
 .travel-page .composer textarea{flex:1;min-height:44px;max-height:120px;resize:none;border-radius:22px;padding:11px 16px;line-height:1.5;field-sizing:content}
-.send{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--tt-accent);color:#16284B;cursor:pointer}
+.send{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--tt-accent);color:var(--tt-ink);cursor:pointer}
 .draft{padding:0;overflow:hidden;position:sticky;top:90px}
 .draft-photo{position:relative;height:150px;background:var(--tt-story)}.draft-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.draft-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,rgb(16 31 58 / .75))}
+.draft-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,rgb(28 14 8 / .75))}
 .travel-page input.title-input{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;background:transparent;border:1px solid transparent;color:#fff;font:600 20px var(--tt-font-sans);padding:6px 8px;min-height:0}
 .travel-page input.title-input::placeholder{color:rgb(255 255 255 / .92)}.travel-page input.title-input:hover,.travel-page input.title-input:focus{border-color:rgb(255 255 255 / .45)}
 .draft-body{padding:18px 20px 20px}
@@ -329,9 +506,14 @@ onBeforeUnmount(() => controller?.abort())
 .more{margin-top:6px}.more summary{font-weight:600}.more summary small{color:var(--tt-text-secondary);font-weight:400;margin-left:4px}
 .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 0 8px}.more-grid .field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;border-radius:6px}.more-grid .full{grid-column:1/-1}
 .seg{display:flex;border:1px solid var(--tt-border);border-radius:6px;overflow:hidden}.seg button{flex:1;min-height:42px;border:0;background:var(--tt-surface);color:var(--tt-ink);font:500 12px var(--tt-font-sans);cursor:pointer}.seg button+button{border-left:1px solid var(--tt-border)}.seg button.on{background:var(--tt-primary);color:var(--tt-on-primary)}
+.order{display:flex;align-items:center;gap:6px;padding:12px 0 0;font-size:12px;color:var(--tt-text-secondary)}.order button{border:1px solid var(--tt-border);background:var(--tt-surface);color:var(--tt-ink);border-radius:999px;padding:5px 12px;font:500 12px var(--tt-font-sans);cursor:pointer}.order button.on{background:var(--tt-primary);border-color:var(--tt-primary);color:var(--tt-on-primary)}
+.sight-list{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow-y:auto}.sight{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--tt-border);background:var(--tt-surface);color:var(--tt-ink);border-radius:999px;padding:6px 11px;font:500 12px var(--tt-font-sans);cursor:pointer;text-align:left}.sight small{color:var(--tt-text-secondary);font-weight:400}.sight.on{background:var(--tt-primary);border-color:var(--tt-primary);color:var(--tt-on-primary)}.sight.on small{color:inherit;opacity:.8}.sight:disabled{cursor:default}
+.sight-note{margin:0;font-weight:400;color:var(--tt-text-secondary)}.link{border:0;background:none;padding:0;color:var(--tt-ink);font:600 12px var(--tt-font-sans);cursor:pointer;text-decoration:underline;align-self:flex-start}
 .budget{display:flex;gap:6px}.budget select{width:92px;flex:none}
 .flash{animation:flash 1.8s ease-out}
 @keyframes flash{0%,30%{background:color-mix(in srgb,var(--tt-accent) 22%,transparent)}100%{background:transparent}}
+.summary{margin:0;padding:4px 0}.summary>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--tt-border);font-size:13px;border-radius:6px}.summary dt{color:var(--tt-text-secondary)}.summary dd{margin:0;overflow-wrap:anywhere;color:var(--tt-text-secondary);font-style:italic}.summary .done dd{color:var(--tt-ink);font-style:normal;font-weight:600}
+.manual-toggle{margin-top:10px}
 .create{width:100%;margin-top:16px;min-height:48px;font-size:13px}.create-hint{text-align:center;margin:8px 0 0}
 @media(max-width:900px){.setup-grid{grid-template-columns:1fr}.draft{position:static}.panel.chat{height:auto;min-height:0}.chat-log{max-height:46vh;min-height:220px}}
 @media(max-width:430px){.more-grid,.custom-city{grid-template-columns:1fr}.custom-city{padding-left:0}.bubble{max-width:90%}.date-pair{flex-wrap:wrap}.date-pair input{flex:1 1 130px}}

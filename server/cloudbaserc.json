@@ -1,5 +1,5 @@
 {
-  "envId": "your-cloudbase-env-id",
+  "envId": "testing-traveling-d0d6rjcec95778",
   "cloudrun": {
     "name": "traveltime-api"
   }

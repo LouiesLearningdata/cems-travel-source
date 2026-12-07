@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {checkSpeechConnection} from '../src/utils/speechConnection.ts'
 
-const session={url:'wss://asr.cloud.tencent.com/asr/v2/YOUR_TENCENT_ASR_APP_ID?engine_model_type=16k_zh_en_2.0&voice_id=diagnostic&signature=private',maxSeconds:60}
+const session={url:'wss://asr.cloud.tencent.com/asr/v2/1380572506?engine_model_type=16k_zh_en_2.0&voice_id=diagnostic&signature=private',maxSeconds:60}
 async function flush(){for(let i=0;i<8;i++)await Promise.resolve()}
 function rig(overrides={}){
  const sockets=[],controller=new AbortController()

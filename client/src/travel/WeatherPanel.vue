@@ -67,7 +67,7 @@ function temperature(min:number|null,max:number|null) {
 .daily-weather h2{margin:0;font-size:1.25rem}
 .weather-list{margin-top:10px}
 .weather-row{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:9px;border:0;border-top:1px solid var(--tt-border);background:transparent;color:var(--tt-ink);font:inherit;text-align:left;cursor:pointer;padding:8px 0}
-.weather-row:hover{color:var(--tt-accent-dark,var(--tt-ink))}
+.weather-row:hover{color:var(--tt-accent-ink)}
 .weather-row time{flex:0 0 auto}
 .weather-value{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 10px;text-align:right;font-size:.875rem}
 .weather-value strong{white-space:nowrap}

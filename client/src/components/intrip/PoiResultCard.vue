@@ -87,8 +87,8 @@ function formatCount(n: number): string {
   display: flex;
   gap: 12px;
   padding: 12px;
-  border: 1px solid var(--tt-border, #ebe3e0);
-  border-radius: var(--tt-radius-md, 12px);
+  border: 1px solid var(--tt-border);
+  border-radius: var(--tt-radius-md);
   background: var(--tt-surface);
 }
 .poi-card.is-planned {
@@ -101,7 +101,7 @@ function formatCount(n: number): string {
   height: 76px;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--tt-surface-soft, #f7f5f3);
+  background: var(--tt-surface-soft);
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -137,7 +137,7 @@ function formatCount(n: number): string {
 }
 .badge.is-added {
   background: #ffe6ec;
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
 }
 .poi-meta {
   margin: 6px 0 0;
@@ -172,14 +172,14 @@ button,
   align-items: center;
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   cursor: pointer;
   text-decoration: none;
   color: inherit;
 }
 button.is-primary {
-  background: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary);
   border-color: transparent;
   color: var(--tt-on-primary);
 }

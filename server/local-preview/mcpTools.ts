@@ -5,12 +5,12 @@ import {newTrip,validateTrip,type TripRecord} from '../shared/travel.js'
 import {catalogFor} from '../shared/catalog.js'
 import {proposeConversationPlan} from '../shared/assistantPlanning.js'
 import type {openDatabase} from './database.js'
-import type {onboardingStore} from './onboarding.js'
+import type {onboardingStore} from '../src/onboarding/store.js'
 import {previewUid} from './database.js'
 type Database=Awaited<ReturnType<typeof openDatabase>>
 const id=z.string().uuid(),version=z.number().int().min(1),short=z.string().trim().min(1).max(120)
 const result=(v:unknown)=>({content:[{type:'text' as const,text:JSON.stringify(v)}]})
-export function createTravelMcp(database:Database,onboarding:Awaited<ReturnType<typeof onboardingStore>>,scopes:string[],uid:string,webOrigin:string){
+export function createTravelMcp(database:Database,onboarding:ReturnType<typeof onboardingStore>,scopes:string[],uid:string,webOrigin:string){
  if(uid!==previewUid)throw Error('ACCOUNT_DENIED')
  const server=new McpServer({name:'cems-travel',version:'0.1.0'}),has=(scope:string)=>scopes.includes(scope)
  async function trip(tripId:string,edit=false){return database.withUser(async tx=>{const row=(await tx.query<TripRecord>('SELECT * FROM cems_trip WHERE id=$1 AND cems_trip_access(id,$2)',[tripId,edit])).rows[0];if(!row)throw Error('旅行不存在或当前账号没有对应权限');return row})}

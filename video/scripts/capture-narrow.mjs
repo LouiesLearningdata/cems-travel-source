@@ -1,5 +1,5 @@
 // Re-capture the gear and classmates cards at a narrower window so their text reads larger in the video.
-import { chromium } from 'playwright'
+import { chromium } from 'file:///Users/johnchen/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs'
 import { readFileSync } from 'node:fs'
 const L = JSON.parse(readFileSync('video/.demo-data/links.json', 'utf8')), out = 'video/remotion/public/ui/'
 const b = await chromium.launch(), page = await (await b.newContext({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 2.5, locale: 'en-US' })).newPage()

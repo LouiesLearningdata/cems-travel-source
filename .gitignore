@@ -29,3 +29,12 @@ __pycache__/
 *.p12
 video/.demo-*/
 video/remotion/out/
+
+# Rendered videos and video working media stay out of the source repo.
+video/*.mp4
+video/*.png
+video/*.jpg
+video/recap-work/
+video/preview/
+video/assets/
+video/remotion/public/

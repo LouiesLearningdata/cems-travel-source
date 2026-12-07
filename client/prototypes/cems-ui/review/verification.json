@@ -1,0 +1,651 @@
+{
+  "checks": [
+    {
+      "variant": "A",
+      "screen": "map",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "把交换的日子，过成一段好旅程。"
+    },
+    {
+      "variant": "A",
+      "screen": "guide",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "A",
+      "screen": "planner",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "A",
+      "screen": "today",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "A",
+      "screen": "expenses",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "A",
+      "screen": "memories",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "A",
+      "screen": "brand",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "B",
+      "screen": "map",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "先去一趟巴塞罗那。"
+    },
+    {
+      "variant": "B",
+      "screen": "guide",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "B",
+      "screen": "planner",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "B",
+      "screen": "today",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "B",
+      "screen": "expenses",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "B",
+      "screen": "memories",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "B",
+      "screen": "brand",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "C",
+      "screen": "map",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "这次，和同学去哪里？"
+    },
+    {
+      "variant": "C",
+      "screen": "guide",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "C",
+      "screen": "planner",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "C",
+      "screen": "today",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "C",
+      "screen": "expenses",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "C",
+      "screen": "memories",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "C",
+      "screen": "brand",
+      "mode": "desktop",
+      "overflow": false,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "A",
+      "screen": "map",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "把交换的日子，过成一段好旅程。"
+    },
+    {
+      "variant": "A",
+      "screen": "guide",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "A",
+      "screen": "planner",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "A",
+      "screen": "today",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "A",
+      "screen": "expenses",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "A",
+      "screen": "memories",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "A",
+      "screen": "brand",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "B",
+      "screen": "map",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "先去一趟巴塞罗那。"
+    },
+    {
+      "variant": "B",
+      "screen": "guide",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "B",
+      "screen": "planner",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "B",
+      "screen": "today",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "B",
+      "screen": "expenses",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "B",
+      "screen": "memories",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "B",
+      "screen": "brand",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "C",
+      "screen": "map",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "这次，和同学去哪里？"
+    },
+    {
+      "variant": "C",
+      "screen": "guide",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "C",
+      "screen": "planner",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "C",
+      "screen": "today",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "C",
+      "screen": "expenses",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "C",
+      "screen": "memories",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "C",
+      "screen": "brand",
+      "mode": "mobile",
+      "overflow": false,
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "A",
+      "screen": "map",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "把交换的日子，过成一段好旅程。"
+    },
+    {
+      "variant": "A",
+      "screen": "guide",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "A",
+      "screen": "planner",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "A",
+      "screen": "today",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "A",
+      "screen": "expenses",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "A",
+      "screen": "memories",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "A",
+      "screen": "brand",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "B",
+      "screen": "map",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "先去一趟巴塞罗那。"
+    },
+    {
+      "variant": "B",
+      "screen": "guide",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "B",
+      "screen": "planner",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "B",
+      "screen": "today",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "B",
+      "screen": "expenses",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "B",
+      "screen": "memories",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "B",
+      "screen": "brand",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    },
+    {
+      "variant": "C",
+      "screen": "map",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "这次，和同学去哪里？"
+    },
+    {
+      "variant": "C",
+      "screen": "guide",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "巴塞罗那Barcelona"
+    },
+    {
+      "variant": "C",
+      "screen": "planner",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "巴塞罗那的三个日常"
+    },
+    {
+      "variant": "C",
+      "screen": "today",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "今天，让城市慢一点。"
+    },
+    {
+      "variant": "C",
+      "screen": "expenses",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "把花费记下来，把心思留给旅行。"
+    },
+    {
+      "variant": "C",
+      "screen": "memories",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "交换的日子，有迹可循。"
+    },
+    {
+      "variant": "C",
+      "screen": "brand",
+      "mode": "panel",
+      "overflow": false,
+      "width": 319,
+      "scrollWidth": 319,
+      "brokenImages": [],
+      "h1": "同一段旅程，三种表达。"
+    }
+  ],
+  "errors": [],
+  "interactions": {
+    "selectedSwiss": "把城市的节奏，换成山谷的风。",
+    "guideIsSwiss": "瑞士\nSwitzerland",
+    "day2Stops": [
+      "哥特区漫步",
+      "博物馆时光",
+      "海边看日落"
+    ],
+    "addedPlace": "旅行书店",
+    "adjusted": true,
+    "undone": true,
+    "totalBefore": "€104.80",
+    "totalAfter": "€129.60",
+    "diaryAdded": "我的旅行\n今天\n新的一页\n\n今天和同学一起看了风景。\n\n选择分享范围",
+    "keyboardVariant": "B"
+  }
+}

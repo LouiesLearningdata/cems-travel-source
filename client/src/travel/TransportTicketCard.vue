@@ -87,7 +87,7 @@ const dateText=(date:string)=>formatDate(date+'T12:00:00Z',{weekday:'short',mont
 
 <style scoped>
 .airport-options{padding:10px 13px;font-size:.82rem}.airport-options div{margin:.6rem 0}.airport-options span{display:block}.airport-options a{color:inherit}
-.transport-ticket{width:100%;box-sizing:border-box;border:1px solid #d9cbb1;border-radius:12px;background:#fffdf7;color:#16284b;text-align:left;overflow:hidden}
+.transport-ticket{width:100%;box-sizing:border-box;border:1px solid var(--tt-border-strong);border-radius:12px;background:var(--tt-surface);color:var(--tt-ink);text-align:left;overflow:hidden}
 .transport-ticket header,.transport-ticket footer{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .transport-ticket header{background:#ece5d5;font-size:.8rem}
 .transport-ticket header strong{display:flex;align-items:center;gap:6px;font-weight:700}
@@ -101,7 +101,7 @@ const dateText=(date:string)=>formatDate(date+'T12:00:00Z',{weekday:'short',mont
 .ticket-label,.ticket-route .ticket-label{display:block;color:#586477;font-size:.7rem;font-weight:600}
 .ticket-service,.ticket-window{padding:0 13px 9px;font-size:.73rem;color:#586477;overflow-wrap:anywhere}
 .ticket-window.missed{color:#913e19}
-.transport-ticket footer{border-top:1px dashed #d9cbb1;align-items:flex-start}
+.transport-ticket footer{border-top:1px dashed var(--tt-border-strong);align-items:flex-start}
 .transport-ticket footer strong{display:block;margin-top:3px;font-size:.92rem}
 .ticket-links{display:grid;justify-items:end;gap:4px;font-size:.72rem;text-align:right}
 .ticket-links a{color:#37567f;text-underline-offset:2px}

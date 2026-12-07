@@ -4,6 +4,8 @@ export interface TravelMedia {
   title: string
   source?: 'google'
   authors?: { name: string; url: string }[]
+  /** The encyclopedia page has map coordinates, so it is a real place (not, say, a snail genus sharing the name). */
+  place?: boolean
 }
 
 const aliases: [RegExp, string][] = [
@@ -74,7 +76,7 @@ export function getTravelMedia(name: string): Promise<TravelMedia | null> {
       const url = safeImageUrl(data.thumbnail?.source || data.originalimage?.source)
       const page = data.content_urls?.desktop?.page
       if (!url || typeof page !== 'string' || !page.startsWith('https://en.wikipedia.org/wiki/')) return null
-      return { url, page, title: String(data.title || title) }
+      return { url, page, title: String(data.title || title), place: Boolean(data.coordinates) }
     } catch { return null }
   })
   // Limit bursts of image lookup requests; a page can contain many cards.

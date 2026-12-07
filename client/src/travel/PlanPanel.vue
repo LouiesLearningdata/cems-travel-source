@@ -204,7 +204,7 @@ const stayFor=(date:string)=>props.modelValue.stays.find(s=>s.confirmed&&s.check
 <section v-for="date in (!modelValue.candidate || modelValue.itinerary.length ? visibleDates : [])" :key="date" class="day-section" :data-date="date" :class="{'on-map':date===mapDay}">
   <header>
     <span>{{ String(dates.indexOf(date)+1).padStart(2,'0') }}</span>
-    <div><h3>{{ t("第") }} {{ dates.indexOf(date)+1 }} {{ t("天") }}</h3><time :datetime="date">{{ dayLabel(date) }} · {{ weekday(date) }}</time></div>
+    <div><h3>{{ t('第','Day') }} {{ dates.indexOf(date)+1 }}{{ t(' 天','') }}</h3><time :datetime="date">{{ dayLabel(date) }} · {{ weekday(date) }}</time></div>
     <strong v-if="stayFor(date)" class="stay-note">{{ t("住宿固定：") }}{{ stayFor(date)?.name }}</strong>
   </header>
   <ScheduleDayNotes :trip="modelValue" :date="date" :forecast="forecastByDate.get(date)" :tickets="tickets" />
@@ -296,7 +296,7 @@ const stayFor=(date:string)=>props.modelValue.stays.find(s=>s.confirmed&&s.check
 .itinerary-dates button:hover{background:var(--tt-surface-hover)}
 .itinerary-dates button[aria-pressed="true"]{background:var(--tt-primary);color:var(--tt-on-primary)}
 .itinerary-dates button[aria-pressed="true"] small{color:inherit;opacity:.75}
-.itinerary-dates button:focus-visible{outline:2px solid var(--tt-accent);outline-offset:-2px}
+.itinerary-dates button:focus-visible{outline:2px solid var(--tt-primary);outline-offset:-2px}
 .itinerary-actions{display:flex;gap:8px;align-items:center;margin-left:auto}
 .btn.quiet{border-color:transparent;background:transparent;color:var(--tt-text-secondary);text-decoration:underline;text-underline-offset:3px}
 .btn.quiet:hover{color:var(--tt-ink)}
@@ -338,8 +338,8 @@ const stayFor=(date:string)=>props.modelValue.stays.find(s=>s.confirmed&&s.check
 .stop-photo{position:relative;align-self:start;aspect-ratio:4/3;max-width:100%;border-radius:6px;overflow:hidden;background:var(--tt-map-ground)}
 .stop-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .stop-photo-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--tt-text-secondary);font-size:11px;text-align:center;padding:8px}
-.stop-order{position:absolute;left:8px;top:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#16284B;color:#FAF8F1;border:2px solid #FAF8F1;font:700 12px 'DM Sans',sans-serif}
-.plan-item.hovered .stop-order{background:#C79235;color:#16284B}
+.stop-order{position:absolute;left:8px;top:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tt-ink);color:var(--tt-bg);border:2px solid var(--tt-bg);font:700 12px 'DM Sans',sans-serif}
+.plan-item.hovered .stop-order{background:var(--tt-accent);color:var(--tt-ink)}
 .stop-body{min-width:0;display:flex;flex-direction:column;gap:8px}
 .stop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .stop-title{min-width:0}
@@ -373,7 +373,7 @@ const stayFor=(date:string)=>props.modelValue.stays.find(s=>s.confirmed&&s.check
 .icon-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--tt-text-muted);font:600 16px var(--tt-font-sans);cursor:pointer}
 .icon-btn:hover:not(:disabled){background:var(--tt-surface-hover);color:var(--tt-ink)}
 .icon-btn:disabled{cursor:default;opacity:.5}
-.icon-btn:focus-visible,.intro-toggle:focus-visible,.day-add:focus-visible,.plan-notice button:focus-visible{outline:2px solid var(--tt-accent);outline-offset:2px}
+.icon-btn:focus-visible,.intro-toggle:focus-visible,.day-add:focus-visible,.plan-notice button:focus-visible{outline:2px solid var(--tt-primary);outline-offset:2px}
 .drag-handle{font-size:12px;letter-spacing:-2px;cursor:grab;touch-action:none}
 .drag-handle:disabled{cursor:default;opacity:.2}
 .lock-btn.on{color:var(--tt-accent-ink);background:var(--tt-accent-light)}
@@ -388,7 +388,7 @@ const stayFor=(date:string)=>props.modelValue.stays.find(s=>s.confirmed&&s.check
 .day-add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 4px;border:0;background:transparent;color:var(--tt-text-secondary);font:600 12px var(--tt-font-sans);cursor:pointer;border-radius:5px}
 .day-add:hover{color:var(--tt-ink)}
 .plan-notice{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1400;pointer-events:none;max-width:calc(100vw - 32px)}
-.plan-notice-inner{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;border-radius:9px;background:var(--tt-story,#16284B);color:var(--tt-story-text,#fff);border:1px solid var(--tt-border-strong);box-shadow:var(--tt-shadow-float);font-size:13px;animation:notice-in .18s ease-out}
+.plan-notice-inner{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;border-radius:9px;background:var(--tt-story);color:var(--tt-story-text);border:1px solid var(--tt-border-strong);box-shadow:var(--tt-shadow-float);font-size:13px;animation:notice-in .18s ease-out}
 .plan-notice-inner span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .plan-notice button{flex:none;border:0;background:transparent;color:var(--tt-accent);font:700 13px var(--tt-font-sans);cursor:pointer;padding:4px 6px;border-radius:5px}
 .plan-notice .plan-notice-close{color:inherit;opacity:.7;display:grid;place-items:center}

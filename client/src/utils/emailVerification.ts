@@ -1,31 +1,29 @@
-export type EmailPurpose = 'register' | 'login'
 type Reply = { error?: unknown }
 type Verify = (args: { token: string }) => Promise<Reply>
 type Reset = (args: { nonce: string; password: string }) => Promise<Reply>
 export interface EmailVerificationPorts {
   signUp(args: { email: string; nickname: string; password: string }): Promise<{ data?: { verifyOtp?: Verify } | null; error?: unknown }>
-  signInWithOtp(email: string): Promise<{ data?: { verifyOtp?: Verify } | null; error?: unknown }>
   resetPasswordForEmail(email: string): Promise<{ data?: { updateUser?: Reset } | null; error?: unknown }>
 }
-/** Code callbacks are bound to the email, purpose and latest request, not to mutable form fields. */
+/** Codes are sent only to create an account or reset a password. Callbacks are bound to the email and latest request, not to mutable form fields. */
 export class EmailVerificationFlow {
   private generation = 0
-  private pending: { email: string; nickname?: string; purpose: EmailPurpose; verify: Verify; generation: number } | null = null
+  private pending: { email: string; nickname?: string; verify: Verify; generation: number } | null = null
   private reset: { email: string; verify: Reset; generation: number } | null = null
   constructor(private ports: EmailVerificationPorts) {}
   cancel() { this.generation++; this.pending = null; this.reset = null }
   private current(generation: number) { if (generation !== this.generation) throw new DOMException('Email verification changed', 'AbortError') }
-  async send(email: string, purpose: EmailPurpose, nickname = '', password = '') {
+  async sendSignUp(email: string, nickname: string, password: string) {
     this.cancel(); const own = this.generation, address = email.trim().toLowerCase()
-    const result = purpose === 'register' ? await this.ports.signUp({ email: address, nickname, password }) : await this.ports.signInWithOtp(address)
+    const result = await this.ports.signUp({ email: address, nickname, password })
     this.current(own); if (result.error) throw result.error
     const verify = result.data?.verifyOtp
     if (typeof verify !== 'function') throw Error('EMAIL_CODE_UNAVAILABLE')
-    this.pending = { email: address, nickname, purpose, verify, generation: own }
+    this.pending = { email: address, nickname, verify, generation: own }
   }
-  async confirm(token: string, purpose: EmailPurpose) {
+  async confirmSignUp(token: string) {
     const pending = this.pending
-    if (!pending || pending.purpose !== purpose) throw Error('EMAIL_CODE_REQUIRED')
+    if (!pending) throw Error('EMAIL_CODE_REQUIRED')
     this.current(pending.generation)
     const result = await pending.verify({ token: token.trim() })
     this.current(pending.generation); if (result.error) throw result.error

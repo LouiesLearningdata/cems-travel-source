@@ -25,10 +25,10 @@ export type PlanningDestination =
   | { section:'stays'|'expenses' }
   | { section:'overview'; settings?:boolean }
 
-export const confirmItinerary = /^(?:确认(?:并)?保存(?:这版)?(?:为)?正式行程|确认保存这版行程|确认这版(?:正式)?行程|保存这版行程|confirm(?: and save)? (?:this |the )?(?:official )?itinerary)[。！!.\s]*$/i
-export const buildItinerary = /^(?:生成(?:日程|行程)草案|补齐(?:日程|行程)|generate (?:the )?itinerary draft|build (?:the )?itinerary draft)[。！!.\s]*$/i
+export const confirmItinerary = /^(?:确认(?:并)?保存(?:这版)?(?:为)?正式行程|确认保存这版行程|确认这版(?:正式)?行程|保存这版行程|confirm(?: and save)? (?:this |the )?(?:official )?itinerary|save this itinerary|(?:looks good,?\s*)?(?:save|confirm) (?:it|this (?:version|plan)))[。！!.\s]*$/i
+export const buildItinerary = /^(?:(?:请|帮我)?(?:生成(?:日程|行程)草案|补齐(?:日程|行程)|排(?:一下|一排)?(?:每天的)?行程)|(?:please\s+)?(?:generate|build|make) (?:the |my |an? )?(?:itinerary|schedule)(?: draft)?|(?:please\s+)?plan (?:my|the|our) (?:days|trip|itinerary))[。！!.\s]*$/i
 export const compareTransport = /^(?:比较火车(?:和|与)飞机|compare trains and flights)[。！!.\s]*$/i
-export const planningMessage = /规划|安排|编排|补齐|草案|改到|移到|改成|移除|取消|必去|想去|跳过|不去了|出发地|出发城市|从.{1,35}出发|预算|人数|两个人|\d+\s*人|住[在哪]|住区|住宿|费用|偏好|推荐.{0,10}景点|每日行程|(?:打开|查看|切到|带我去|回到).{1,80}|^.{1,25}(?:出发|号|日)$|\b(?:itinerary|schedule|must.see|move|remove|stay near|stay area|budget|expenses|depart(?:ing)? from|travellers?|recommend places|open|show|go to)\b/i
+export const planningMessage = /规划|安排|编排|补齐|草案|改到|移到|改成|移除|取消|必去|想去|跳过|不去了|出发地|出发城市|从.{1,35}出发|预算|人数|两个人|\d+\s*人|住[在哪]|住区|住宿|费用|偏好|推荐.{0,10}景点|每日行程|(?:打开|查看|切到|带我去|回到).{1,80}|^.{1,25}(?:出发|号|日)$|\b(?:itinerary|schedule|must.?sees?|mark|skip|move|remove|stay near|stay area|budget|expenses|depart(?:ing)? from|travellers?|recommend places|open|show|go to|fill (?:in|out|up)|draft|day[- ]by[- ]day|(?:each|every|all(?: the)?(?: \w+)?) days?|plan (?:the|my|our|each|every|all)|add .{1,60} to|put .{1,60} on|(?:on|for) (?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/i
 
 function placeKey(name: string) {
   return name.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
@@ -59,17 +59,26 @@ export function requestedPlanningPage(message:string,places:Place[]):PlanningDes
 export function directPlanningEdit(message:string,places:Place[]):JourneyTurn|undefined {
   const area=/^(?:请\s*)?(?:把住区设为|住区设为|住区设成|住宿区域设为|住区选)\s*(.{1,120}?)[。！!]*$/.exec(message)?.[1].trim()
   if(area&&!/[？?\r\n]/.test(area))return {reply:'',fields:{stayArea:area},choices:[],action:'continue'}
-  const english=/^mark (.{1,150}?) as a must-see[.!]*$/i.exec(message)
+  // One or several known places: "Mark A and B as must-sees", "Skip C", "把A和B标为必去".
+  const many=(target:string,choice:'must'|'want'|'skip'):JourneyTurn|undefined=>{
+    const whole=matchPlace(target.replace(/^the\s+/i,'').trim(),places,item=>[item.name,item.localName])
+    if(whole)return {reply:'',fields:{},choices:[{name:whole.name,choice}],action:'continue'}
+    const names=target.split(/\s*(?:,|，|、|\band\b|&|和|及)\s*/i).map(name=>name.replace(/^the\s+/i,'').trim()).filter(Boolean)
+    if(!names.length||names.length>8)return
+    const found=names.map(name=>matchPlace(name,places,item=>[item.name,item.localName]))
+    if(found.some(place=>!place))return
+    return {reply:'',fields:{},choices:found.map(place=>({name:place!.name,choice})),action:'continue'}
+  }
+  const english=/^(?:please\s+)?(?:mark|set|add|make)\s+(.{1,300}?)\s+(?:as\s+)?(?:an?\s+)?(must[- ]?sees?|interested|want(?:ed)? to go|skip(?:ped)?)[.!]*$/i.exec(message)
   if(english){
-    const place=matchPlace(english[1],places,item=>[item.name,item.localName])
-    if(place)return {reply:'',fields:{},choices:[{name:place.name,choice:'must'}],action:'continue'}
+    const kind=english[2].toLowerCase()
+    const result=many(english[1],kind.startsWith('must')?'must':kind.startsWith('skip')?'skip':'want')
+    if(result)return result
   }
-  const match=/^(?:请\s*)?(?:把|将)?\s*(.{1,150}?)\s*(?:标为|设为|设成|列为)?\s*(必去|想去|跳过)[。！!]*$/.exec(message)
-  const place=match?matchPlace(match[1],places,item=>[item.name,item.localName]):undefined
-  if(place&&match){
-    const choice=match[2]==='必去'?'must':match[2]==='想去'?'want':'skip'
-    return {reply:'',fields:{},choices:[{name:place.name,choice}],action:'continue'}
-  }
+  const skip=/^(?:please\s+)?skip\s+(.{1,300}?)[.!]*$/i.exec(message)
+  if(skip){const result=many(skip[1],'skip');if(result)return result}
+  const match=/^(?:请\s*)?(?:把|将)?\s*(.{1,300}?)\s*(?:标为|设为|设成|列为)?\s*(必去|想去|跳过)[。！!]*$/.exec(message)
+  if(match)return many(match[1],match[2]==='必去'?'must':match[2]==='想去'?'want':'skip')
 }
 
 export function journeyContext(trip: TripData): JourneyFields {
@@ -145,7 +154,9 @@ export async function reviseJourney(
     }
     const id = stop?.placeId ?? known?.id
     if(id)focusedPlaceId=id
-    const label = stop?.name ?? known!.name
+    const raw = stop?.name ?? known!.name
+    // Catalog names are authored in Chinese; show the English name on the receipt, never rewrite a user's own name.
+    const label = known && raw === known.name ? t(raw) : raw
     if (id && choice.choice !== 'keep') {
       if (choice.choice === 'remove') next.selected[id] = 'skip'
       else next.selected[id] = choice.choice

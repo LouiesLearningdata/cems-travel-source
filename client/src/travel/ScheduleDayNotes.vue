@@ -13,8 +13,10 @@ const travelMode=computed(()=>{
   const mode=props.trip.scheduleDetails?.transportMode
   return mode?names[mode]:''
 })
-const outward=computed(()=>props.date===props.trip.startDate?props.trip.departure.trim():'')
-const returning=computed(()=>props.date===props.trip.endDate?(props.trip.scheduleDetails?.returnTo?.trim()||props.trip.departure.trim()):'')
+/** A leg from or to the destination itself is no journey: a local traveller needs no outbound or return line. */
+const away=(city:string)=>city&&city.split(',')[0].trim().toLowerCase()!==destination.value.split(',')[0].trim().toLowerCase()?city:''
+const outward=computed(()=>props.date===props.trip.startDate?away(props.trip.departure.trim()):'')
+const returning=computed(()=>props.date===props.trip.endDate?away(props.trip.scheduleDetails?.returnTo?.trim()||props.trip.departure.trim()):'')
 const dayTickets=computed(()=>{
   const matches=props.tickets?.filter(ticket=>ticket.date===props.date&&ticket.depart&&ticket.arrive)??[]
   const mode=props.trip.scheduleDetails?.transportMode||matches[0]?.mode

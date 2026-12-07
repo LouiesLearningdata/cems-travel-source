@@ -15,6 +15,6 @@ const to = computed(() => navigationPath(props.target))
 </template>
 
 <style scoped>
-.directions-link{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 0;color:var(--tt-primary);font:600 12px var(--tt-font-sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
-.directions-link:hover{text-decoration-thickness:2px}.directions-link:focus-visible{outline:2px solid var(--tt-accent);outline-offset:4px;border-radius:2px}
+.directions-link{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 0;color:var(--tt-ink);font:600 12px var(--tt-font-sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.directions-link:hover{text-decoration-thickness:2px}.directions-link:focus-visible{outline:2px solid var(--tt-primary);outline-offset:4px;border-radius:2px}
 </style>

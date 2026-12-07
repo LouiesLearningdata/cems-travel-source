@@ -108,7 +108,8 @@ import { renderAssistantMarkdown } from '@/utils/markdown'
 import { ElMessage } from 'element-plus'
 import type { TripBooking } from '@/stores/trip'
 import { type ParsedBooking } from '@/utils/agentApi'
-import { BOOKING_TYPES, CURRENCY_OPTIONS, BOOKING_SOURCE } from '@/constants'
+import { BOOKING_TYPES, CURRENCY_OPTIONS, BOOKING_SOURCE, memberNickname, bookingTypeIcon as typeIcon, bookingTypeLabel as typeLabel } from '@/constants'
+import { fileToBase64 } from '@/utils/file'
 
 const props = defineProps<{
   scope?: 'team' | 'mine'
@@ -146,15 +147,7 @@ const form = reactive({
 })
 const detail = reactive<Record<string, string>>({})
 
-function nicknameOf(id: string) {
-  return props.members.find((m) => m.uid === id)?.nickname || tr('旅人')
-}
-function typeIcon(key: string) {
-  return BOOKING_TYPES.find((t) => t.key === key)?.label.split(' ')[0] || '📌'
-}
-function typeLabel(key: string) {
-  return tr(BOOKING_TYPES.find((t) => t.key === key)?.label || key)
-}
+const nicknameOf = (id: string) => memberNickname(props.members, id)
 function sourceLabel(s: string) {
   return tr(s === BOOKING_SOURCE.ai ? 'AI识别' : s === BOOKING_SOURCE.ctrip ? '携程' : '手动')
 }
@@ -237,14 +230,6 @@ function applyParsed(b: ParsedBooking, source: string) {
 
 const pendingSource = ref<string>(BOOKING_SOURCE.manual)
 
-function fileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(String(reader.result).split(',')[1] || '')
-    reader.onerror = reject
-    reader.readAsDataURL(file)
-  })
-}
 
 async function doSearch() {
   const q = searchQuery.value.trim()
@@ -367,10 +352,10 @@ onMounted(load)
   gap: 14px;
 }
 .card {
-  border: 1px solid var(--tt-border-light, #f5f0ee);
-  border-radius: var(--tt-radius-lg, 16px);
+  border: 1px solid var(--tt-border-light);
+  border-radius: var(--tt-radius-lg);
   padding: 16px;
-  background: var(--tt-surface, #fff);
+  background: var(--tt-surface);
 }
 .card-title {
   margin: 0 0 12px;
@@ -393,17 +378,17 @@ onMounted(load)
   padding-right: 6px;
   font-size: 13px;
   line-height: 1.7;
-  color: var(--tt-ink-soft, #364662);
+  color: var(--tt-ink-soft);
 }
-.search-md :deep(h1), .search-md :deep(h2) { font-size: 14px; margin: 12px 0 4px; color: var(--tt-ink, #16284b); }
-.search-md :deep(h3), .search-md :deep(h4) { font-size: 13.5px; margin: 10px 0 2px; color: var(--tt-ink, #16284b); }
+.search-md :deep(h1), .search-md :deep(h2) { font-size: 14px; margin: 12px 0 4px; color: var(--tt-ink); }
+.search-md :deep(h3), .search-md :deep(h4) { font-size: 13.5px; margin: 10px 0 2px; color: var(--tt-ink); }
 .search-md :deep(p) { margin: 4px 0; }
 .search-md :deep(ul), .search-md :deep(ol) { margin: 2px 0 6px; padding-left: 18px; }
 .search-md :deep(li) { margin: 2px 0; }
-.search-md :deep(a) { color: var(--tt-primary, #16284b); text-decoration: underline; text-underline-offset: 2px; }
+.search-md :deep(a) { color: var(--tt-ink); text-decoration: underline; text-underline-offset: 2px; }
 .search-md :deep(table) { border-collapse: collapse; margin: 6px 0; font-size: 12px; display: block; overflow-x: auto; }
-.search-md :deep(th), .search-md :deep(td) { border: 1px solid var(--tt-border, #dfdfd8); padding: 4px 8px; text-align: left; }
-.search-md :deep(hr) { border: 0; border-top: 1px solid var(--tt-border, #dfdfd8); margin: 10px 0; }
+.search-md :deep(th), .search-md :deep(td) { border: 1px solid var(--tt-border); padding: 4px 8px; text-align: left; }
+.search-md :deep(hr) { border: 0; border-top: 1px solid var(--tt-border); margin: 10px 0; }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -411,7 +396,7 @@ onMounted(load)
   margin-bottom: 12px;
 }
 .grid.detail {
-  background: var(--tt-surface-hover, #f2f0ee);
+  background: var(--tt-surface-hover);
   border-radius: 10px;
   padding: 10px;
 }
@@ -425,7 +410,7 @@ onMounted(load)
 }
 .item {
   padding: 8px 0;
-  border-bottom: 1px solid var(--tt-border-light, #f5f0ee);
+  border-bottom: 1px solid var(--tt-border-light);
 }
 .item-main {
   display: flex;
@@ -441,22 +426,22 @@ onMounted(load)
   font-size: 11px;
   border-radius: 9999px;
   padding: 2px 8px;
-  background: var(--tt-surface-hover, #f2f0ee);
-  color: var(--tt-text-secondary, #717171);
+  background: var(--tt-surface-hover);
+  color: var(--tt-text-secondary);
 }
 .item-src.ai {
-  background: var(--tt-primary-soft, rgba(255, 56, 92, 0.08));
-  color: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary-soft);
+  color: var(--tt-ink);
 }
 .item-src.ctrip {
-  background: var(--tt-info-bg, #ebf5ff);
-  color: var(--tt-info, #0066c0);
+  background: var(--tt-info-bg);
+  color: var(--tt-info);
 }
 .item-sub {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: var(--tt-text-muted, #b0b0b0);
+  color: var(--tt-text-muted);
   margin-top: 2px;
 }
 @media (max-width: 768px) {

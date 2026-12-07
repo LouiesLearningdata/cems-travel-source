@@ -102,6 +102,7 @@ import {
   type TileConfig,
   type TileProvider,
 } from '@/utils/mapTile'
+import { tileLayerOptions, drawMyLocation } from '@/utils/leafletMap'
 import { mapMarkerUrl } from '@/utils/mapLink'
 import { stayLabel } from '@/utils/lodging'
 import DirectionsLink from '@/components/common/DirectionsLink.vue'
@@ -236,13 +237,6 @@ function validPoints(day: MapDay): MapPoint[] {
  * 导致 subdomains.length 抛 TypeError（整层瓦片不渲染、连版权信息都不显示）、
  * zoomOffset 变 NaN（瓦片 URL 里的 {z} 变成 "NaN"，全部 404）。因此只传有值的键。
  */
-function tileLayerOptions(cfg: TileConfig): L.TileLayerOptions {
-  const options: L.TileLayerOptions = { attribution: cfg.attribution, maxZoom: cfg.maxZoom }
-  if (cfg.subdomains !== undefined) options.subdomains = cfg.subdomains
-  if (cfg.tileSize !== undefined) options.tileSize = cfg.tileSize
-  if (cfg.zoomOffset !== undefined) options.zoomOffset = cfg.zoomOffset
-  return options
-}
 
 /** Only English Google basemaps are eligible for fallback. */
 const FALLBACK_PROVIDERS: TileProvider[] = ['google-roadmap', 'google-satellite']
@@ -353,27 +347,7 @@ function drawMe(fix: { lat: number; lon: number; accuracy: number }) {
   if (!map) return
   if (meLayer) map.removeLayer(meLayer)
   meLayer = L.layerGroup().addTo(map)
-  L.circle([fix.lat, fix.lon], {
-    radius: Math.max(fix.accuracy, 60),
-    color: '#1d7afc',
-    weight: 1,
-    fillColor: '#1d7afc',
-    fillOpacity: 0.12,
-  }).addTo(meLayer)
-  L.marker([fix.lat, fix.lon], {
-    icon: L.divIcon({
-      className: 'tm-me-wrap',
-      html: '<div class="tm-me-dot"></div>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9],
-    }),
-    zIndexOffset: 1000,
-  })
-    .bindTooltip(fix.accuracy ? `My location (±${Math.round(fix.accuracy)} m)` : 'My location', {
-      direction: 'top',
-      offset: [0, -12],
-    })
-    .addTo(meLayer)
+  drawMyLocation(meLayer, fix, 'tm')
 }
 
 function onProviderChange() {
@@ -453,7 +427,7 @@ function render() {
     for (let i = 0; i < points.length - 1; i++) {
       const from = points[i], to = points[i + 1]
       const coordinates: L.LatLngTuple[] = [[from.lat, from.lon], [to.lat, to.lon]]
-      const color = dayIdx % 2 === 0 ? '#16284B' : '#B49A58'
+      const color = dayIdx % 2 === 0 ? '#D9392A' : '#F87808'
       L.polyline(coordinates, { color, weight: 3, opacity: 0.65, dashArray: '6 9', interactive: false }).addTo(layerGroup!)
       // A wider transparent stroke makes short segments easy to click and focus.
       const link = L.polyline(coordinates, { color, weight: 18, opacity: 0, className: 'tm-route-link' }).addTo(layerGroup!)
@@ -589,22 +563,22 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
 }
 .tm-tab {
-  border: 1px solid var(--tt-border, #e6e6e6);
-  background: var(--tt-surface, #fff);
+  border: 1px solid var(--tt-border);
+  background: var(--tt-surface);
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 12px;
   cursor: pointer;
-  color: var(--tt-text-secondary, #666);
+  color: var(--tt-text-secondary);
   font-family: inherit;
   transition: all 0.15s;
 }
 .tm-tab:hover {
-  border-color: var(--tt-primary, var(--tt-primary));
+  border-color: var(--tt-primary);
 }
 .tm-tab.on {
-  background: var(--tt-primary, var(--tt-primary));
-  border-color: var(--tt-primary, var(--tt-primary));
+  background: var(--tt-primary);
+  border-color: var(--tt-primary);
   color: #fff;
   font-weight: 700;
 }
@@ -622,9 +596,9 @@ onBeforeUnmount(() => {
 .tm-tool {
   font-family: inherit;
   font-size: 12px;
-  color: var(--tt-ink, #333);
-  background: var(--tt-surface, #fff);
-  border: 1px solid var(--tt-border, #e6e6e6);
+  color: var(--tt-ink);
+  background: var(--tt-surface);
+  border: 1px solid var(--tt-border);
   border-radius: 999px;
   padding: 3px 10px;
   cursor: pointer;
@@ -632,8 +606,8 @@ onBeforeUnmount(() => {
   transition: all 0.15s;
 }
 .tm-tool:hover:not(:disabled) {
-  border-color: var(--tt-primary, var(--tt-primary));
-  color: var(--tt-primary, var(--tt-primary));
+  border-color: var(--tt-primary);
+  color: var(--tt-ink);
 }
 .tm-tool:disabled {
   opacity: 0.6;
@@ -642,25 +616,25 @@ onBeforeUnmount(() => {
 .tm-base-select {
   font-family: inherit;
   font-size: 12px;
-  color: var(--tt-ink, #333);
-  background: var(--tt-surface, #fff);
-  border: 1px solid var(--tt-border, #e6e6e6);
+  color: var(--tt-ink);
+  background: var(--tt-surface);
+  border: 1px solid var(--tt-border);
   border-radius: 999px;
   padding: 3px 8px;
   cursor: pointer;
   max-width: 210px;
 }
 .tm-base-select:hover {
-  border-color: var(--tt-primary, var(--tt-primary));
+  border-color: var(--tt-primary);
 }
 .tm-body {
   position: relative;
   flex: 1;
   min-height: 200px;
-  border-radius: var(--tt-radius-lg, 16px);
+  border-radius: var(--tt-radius-lg);
   overflow: hidden;
 }
-.tm-leg-preview{position:absolute;left:12px;bottom:12px;z-index:500;width:280px;max-width:calc(100% - 24px);box-sizing:border-box;padding:12px 14px;border:1px solid var(--tt-border,#DFDFD8);border-radius:8px;background:var(--tt-surface,#FFFDF8);box-shadow:0 4px 16px rgb(22 40 75 / .12);color:var(--tt-ink,#16284B);pointer-events:none}
+.tm-leg-preview{position:absolute;left:12px;bottom:12px;z-index:500;width:280px;max-width:calc(100% - 24px);box-sizing:border-box;padding:12px 14px;border:1px solid var(--tt-border);border-radius:8px;background:var(--tt-surface);box-shadow:0 4px 16px rgb(28 14 8 / .12);color:var(--tt-ink);pointer-events:none}
 .tm-leg-row{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;margin:3px 0 9px}
 .tm-leg-row>span{font-size:11px;line-height:1.6;color:var(--tt-text-secondary)}
 .tm-leg-row>strong{font-size:13px;font-weight:600;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
@@ -691,12 +665,12 @@ onBeforeUnmount(() => {
   border-radius: 10px;
   padding: 5px 10px;
   font-size: 12px;
-  color: var(--tt-text-secondary, #717171);
+  color: var(--tt-text-secondary);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 .tm-empty-btn {
-  border: 1px solid var(--tt-primary, var(--tt-primary));
-  background: var(--tt-primary, var(--tt-primary));
+  border: 1px solid var(--tt-primary);
+  background: var(--tt-primary);
   color: #fff;
   border-radius: 999px;
   padding: 3px 10px;
@@ -718,7 +692,7 @@ onBeforeUnmount(() => {
   max-height: calc(100% - 16px);
   overflow-y: auto;
   background: rgba(255, 255, 255, 0.97);
-  border: 1px solid var(--tt-border-light, #eee);
+  border: 1px solid var(--tt-border-light);
   border-radius: 12px;
   padding: 10px 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
@@ -734,22 +708,22 @@ onBeforeUnmount(() => {
 .tm-card-name {
   font-weight: 800;
   font-size: 13px;
-  color: var(--tt-ink, #222);
+  color: var(--tt-ink);
 }
 .tm-card-close {
   border: none;
   background: none;
   cursor: pointer;
-  color: var(--tt-text-muted, #aaa);
+  color: var(--tt-text-muted);
   font-size: 12px;
   padding: 0;
 }
 .tm-card-line {
-  color: var(--tt-text-muted, #999);
+  color: var(--tt-text-muted);
   margin-top: 3px;
 }
 .tm-card-desc {
-  color: var(--tt-text-secondary, #666);
+  color: var(--tt-text-secondary);
   line-height: 1.6;
   margin: 5px 0 0;
 }
@@ -768,18 +742,18 @@ onBeforeUnmount(() => {
   margin-top: 8px;
 }
 .tm-card-btn {
-  border: 1px solid var(--tt-border, #e6e6e6);
+  border: 1px solid var(--tt-border);
   background: var(--tt-surface);
   border-radius: 999px;
   padding: 3px 9px;
   font-size: 11px;
   cursor: pointer;
   font-family: inherit;
-  color: var(--tt-ink, #333);
+  color: var(--tt-ink);
 }
 .tm-card-btn:hover:not(:disabled) {
-  border-color: var(--tt-primary, var(--tt-primary));
-  color: var(--tt-primary, var(--tt-primary));
+  border-color: var(--tt-primary);
+  color: var(--tt-ink);
 }
 .tm-card-btn:disabled {
   opacity: 0.45;
@@ -829,7 +803,7 @@ onBeforeUnmount(() => {
 /* One horizontal line; long names end with an ellipsis instead of wrapping letter by letter. */
 .tm-point-tooltip{max-width:min(260px,calc(100vw - 48px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;writing-mode:horizontal-tb}
 /* Draft stops: dashed outline until the plan is applied. */
-.tm-home{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #16284b;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tm-home{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--tt-ink);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .tm-pin.is-draft{background:#fffaf0;color:var(--pin);border:2px dashed var(--pin);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 /* 「我的位置」光点 */
 .tm-me-dot {

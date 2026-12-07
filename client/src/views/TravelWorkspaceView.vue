@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { t, locale, formatDate } from '@/i18n'
+import { travellerContext } from '@/onboarding/service'
+import { t, locale, formatDate, formatDateRange } from '@/i18n'
 import { computed,nextTick,onMounted,onUnmounted,ref,watch } from 'vue'
 import { useRoute,useRouter,onBeforeRouteLeave,onBeforeRouteUpdate } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -17,6 +18,8 @@ import MemoriesPanel from '@/travel/MemoriesPanel.vue'
 import WeatherPanel from '@/travel/WeatherPanel.vue'
 import TravelPlacesMap from '@/travel/TravelPlacesMap.vue'
 import TravelIcon from '@/components/common/TravelIcon.vue'
+import PageGuide from '@/onboarding/PageGuide.vue'
+import { useStartGuide } from '@/onboarding/startGuide'
 import DirectionsLink from '@/components/common/DirectionsLink.vue'
 import TravelCompanion from '@/travel/TravelCompanion.vue'
 import WeatherAlertCard from '@/travel/WeatherAlertCard.vue'
@@ -30,6 +33,11 @@ import { registerAssistantWorkspace,assistantTripSaved,publishAssistantTrip } fr
 import { buildItinerary,compareTransport,confirmItinerary,directPlanningEdit,journeyContext,requestedPlanningPage,reviseJourney,type PlanningDestination,type PlanningReply,type PlanningRequest } from '@/travel/workspacePlanning'
 import '@/travel/travel.css'
 const route=useRoute(),router=useRouter(),auth=useAuthStore(),record=ref<TripRecord|null>(null),draft=ref<TripData|null>(null),editable=ref(false),team=ref<Member[]>([]),loading=ref(true),saving=ref(false),error=ref(''),saved=ref(''),inviteUrl=ref(''),saveConflict=ref(false)
+/** First trip mode: only the plan and the assistant until the first itinerary is saved. */
+const startGuide=useStartGuide(),firstRun=computed(()=>startGuide.state.value.firstRun),fitOffer=computed(()=>startGuide.state.value.fitOffer)
+watch(()=>record.value?.data.itinerary.length||0,count=>{if(count&&firstRun.value){startGuide.setFirstRun(false);startGuide.setFitOffer(true)}})
+function leaveFirstRun(){startGuide.setFirstRun(false)}
+const optionalLink=(step:'timetable'|'group')=>({path:'/onboarding',query:{step,return:route.fullPath}})
 const tabs=[['overview','旅行概览','Overview'],['plan','行程','Itinerary']] as const
 const extraTabs=[['memories','旅行记忆','Trip memories'],['members','同行人','Travellers']] as const
 const itinerarySections=[['plan','每日行程','Daily itinerary'],['places','景点','Places'],['stays','住宿','Stay'],['expenses','费用','Expenses']] as const
@@ -119,7 +127,7 @@ watch(()=>[record.value?.id,draft.value?.destination,[...scheduledPlaces.value].
   const releases=unknown.some(placeId=>!placeId.startsWith('google:'))
     ? publishedPlaces().then(rows=>rows.filter(row=>row.data.destination===destination).map(releasedPlace)) : Promise.resolve([])
   const discovered=unknown.some(placeId=>placeId.startsWith('google:'))
-    ? api<{places:Place[]}>('/trips/'+id+'/discover',{query:''},{signal:controller.signal,timeoutMs:10000}).then(result=>result.places) : Promise.resolve([])
+    ? api<{places:Place[]}>('/trips/'+id+'/discover',{query:'',locale:locale.value},{signal:controller.signal,timeoutMs:10000}).then(result=>result.places) : Promise.resolve([])
   void Promise.allSettled([releases,discovered]).then(results=>{
     if(!controller.signal.aborted)resolvedPlaces.value=results.flatMap(result=>result.status==='fulfilled'?result.value:[])
   })
@@ -262,8 +270,19 @@ async function generatePlan(mode:'personalized'|'selected'='personalized',signal
     const nextData={...source.data,candidate:result.items,candidateReason:[result.reason,...result.warnings].join('\n'),
       scheduleDetails:{...source.data.scheduleDetails,
         ...(result.recommendedMode?{transportMode:result.recommendedMode}:{}),...(result.stayArea?{stayArea:result.stayArea}:{})}}
-    const text=t('日程草案已保存，可以在每日行程查看。','The draft is ready to review under Daily itinerary.')
-    await savePlanningData(source,nextData,text)
+    // Walk the user through the draft: each day's weather and stops, and what to watch out for.
+    const en=locale.value==='en-US',placeById=new Map(evidence.places.map(place=>[place.id,place]))
+    const dayLines=datesBetween(source.data.startDate,source.data.endDate).map(date=>{
+      const items=result.items.filter(item=>item.date===date).sort((a,b)=>a.start.localeCompare(b.start))
+      if(!items.length)return ''
+      const w=evidence.weather?.days.find(day=>day.date===date)
+      const weather=!w||w.kind==='missing'||w.min===null||w.max===null?t('天气待核实','weather to confirm'):Math.round(w.min)+'–'+Math.round(w.max)+'°C'+(w.rain!==null&&w.rain>=2?t('，有雨',', rain likely'):'')
+      const stops=items.map(item=>{const place=item.placeId?placeById.get(item.placeId):undefined;const hint=place?.indoor?t('室内','indoors'):place?.category==='culture'?t('核对开放时间','check opening hours'):w&&w.max!==null&&w.max<5?t('户外，注意保暖','outdoors, dress warmly'):w&&w.rain!==null&&w.rain>=2?t('户外，带雨具','outdoors, bring rain gear'):'';return item.start+' '+(place&&place.name===item.name?t(item.name):item.name)+(hint?' ('+hint+')':'')}).join(en?', ':'，')
+      return '- '+formatDate(date,{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})+' · '+weather+' · '+stops
+    }).filter(Boolean)
+    const tips=evidence.insights.map(item=>item.text).filter(Boolean).slice(0,2)
+    const text=[t('日程草案已保存在每日行程，先看一下安排：','Your draft is in Daily itinerary. Here is the plan:'),dayLines.join('\n'),...tips.map(tip=>(en?'Watch out: ':'注意：')+tip),t('满意就说「确认保存这版」；想调整，直接告诉我改哪一项。','If it looks good, say “save this itinerary”. To change something, tell me which stop.')].filter(Boolean).join('\n\n')
+    await savePlanningData(source,nextData,t('日程草案已保存，可以在每日行程查看。','The draft is ready to review under Daily itinerary.'))
     if(!signal)await goTab('plan',day?{day}:{})
     return {text,
       destination:{section:'plan',day,draft:true},
@@ -349,7 +368,7 @@ async function interpretPlanning({message,history,signal,progress}:PlanningReque
       fields:journeyContext(draft.value),history:history.slice(-6).map(entry=>({...entry,content:entry.content.trim().slice(0,1800)})).filter(entry=>entry.content),
       places:pool.slice(0,25).map(place=>({name:place.name.slice(0,150),choice:draft.value?.selected[place.id]})),
       itinerary:{day:activeDay.value||undefined,stops:scoped.slice(0,45).map(({name,date,start,locked})=>({name:name.slice(0,160),date,start,locked}))},
-      hasDraft:draft.value.candidate!==null,
+      hasDraft:draft.value.candidate!==null,traveller:await travellerContext(),
     },{signal,timeoutMs:33000}))
     relevant()
     if(record.value?.version!==source.version)throw new Error(t('旅行已有新编辑，请重新发送。','The trip changed. Send the request again.'))
@@ -360,7 +379,7 @@ async function interpretPlanning({message,history,signal,progress}:PlanningReque
     if(wantsEdits){
       ensurePlanningSource(source)
       const revisions=await reviseJourney(source.data,turn,pool,async name=>{
-        const result=await api<{places:Place[]}>('/trips/'+source.id+'/discover',{query:name.slice(0,100)},{signal,timeoutMs:20000})
+        const result=await api<{places:Place[]}>('/trips/'+source.id+'/discover',{query:name.slice(0,100),locale:locale.value},{signal,timeoutMs:20000})
         return result.places
       })
       relevant()
@@ -406,9 +425,19 @@ async function interpretPlanning({message,history,signal,progress}:PlanningReque
       if(turn.action==='recommend'){
         const picks=evidence.places.filter(place=>!trip.data.selected[place.id]).slice(0,3)
         const lead=picks[0]??evidence.places[0]
-        return {text:picks.length?t('想把哪个景点标为必去？','Which place should I mark as a must-see?'):t('可以在「景点」查看当前选择。','Review your choices under Places.'),
+        // Explain each pick and the weather it depends on, so a first-time user learns what to watch for.
+        const en=locale.value==='en-US'
+        const kind=(place:Place)=>place.indoor?t('室内，下雨也合适','indoor, fine in rain'):place.category==='nature'?t('户外，最好留给晴天','outdoors, best on a dry day'):place.category==='culture'?t('建筑与历史','architecture and history'):t('城市漫步','city walk')
+        const days=(evidence.weather?.days??[]).filter(day=>day.date>=trip.data.startDate&&day.date<=trip.data.endDate)
+        const dayWeather=(day:typeof days[number])=>day.kind==='missing'||day.min===null||day.max===null?t('天气待核实','weather to confirm'):Math.round(day.min)+'–'+Math.round(day.max)+'°C'+(day.rain!==null&&day.rain>=2?t('，有雨',', rain likely'):'')
+        const weatherLine=days.map(day=>day.date.slice(5)+' '+dayWeather(day)).join(en?'; ':'；')
+        const tips=evidence.insights.filter(item=>item.role==='weather'||item.role==='places').map(item=>item.text).slice(0,2)
+        const label=(place:Place)=>t(place.name)
+        const lines=picks.map((place,index)=>(index+1)+'. '+label(place)+' — '+kind(place))
+        const recommendation=[t('按你的偏好，先看看这几个：','Based on your preferences, start with these:'),lines.join('\n'),weatherLine?t('天气：','Weather: ')+weatherLine+(en?'. ':'。')+t('户外景点排在天气好的那天，雨天换成室内。','I will put outdoor stops on the drier day and swap in indoor ones if it rains.'):'',...tips,t('点一个标为必去，选好后说「排行程」，我按交通和天气排每天的安排。','Tap one to mark it as a must-see. When you are ready, say “plan my days” and I will arrange each day around transport and weather.')].filter(Boolean).join('\n\n')
+        return {text:picks.length?recommendation:t('可以在「景点」查看当前选择。','Review your choices under Places.'),
           destination:{section:'places',placeId:lead?.id},
-          choices:picks.map(place=>({label:place.name,message:locale.value==='en-US'?'Mark '+place.name+' as a must-see':place.name+'必去'}))}
+          choices:picks.map(place=>({label:label(place),message:locale.value==='en-US'?'Mark '+label(place)+' as a must-see':place.name+'必去'}))}
       }
       const area=trip.data.scheduleDetails?.stayArea||evidence.areas[0]?.name
       if(/住区|住宿|住哪|住在|stay area|where to stay/i.test(message))return {
@@ -514,15 +543,21 @@ watch(()=>auth.uid,()=>{record.value=null;draft.value=null;team.value=[];editabl
 <div class="travel-page">
 <div v-if="loading" class="loading" role="status">{{ t('正在打开旅行工作区…') }}</div>
 <template v-else-if="draft&&record">
-  <nav class="workspace-breadcrumb"><RouterLink to="/home">{{ t('我的旅行') }}</RouterLink><span>/</span><span>{{ draft.customDestination?.city||t(destinationInfo[draft.destination].name) }}</span></nav>
+  <nav v-if="!firstRun" class="workspace-breadcrumb"><RouterLink to="/home">{{ t('我的旅行') }}</RouterLink><span>/</span><span>{{ draft.customDestination?.city||t(destinationInfo[draft.destination].name) }}</span></nav>
   <header class="workspace-header">
     <h1>{{ draft.title }}</h1>
+    <PageGuide id="trip-workspace" :title="t('你的旅行方案', 'Your trip plan')" :purpose="t('方案在这里成形：景点、交通和天气，一天一天排好。', 'This is where the plan comes together: places, transport and weather, day by day.')" :steps="[
+      t('点底栏中间的 Sense，说「帮我推荐」。', 'Tap Sense in the middle of the tab bar and say “Recommend for me”.'),
+      t('把想去的地方标为必去，再说「帮我排每天的行程」。', 'Mark the places you want, then say “Plan my days”.'),
+      t('看一下草案，没问题就说「保存这个行程」。', 'Check the draft, then say “Save this itinerary”.'),
+    ]" :agent="t('推荐景点并说明理由，查火车和天气，排出每天的安排并在你确认后保存。', 'Recommends places with reasons, checks trains and weather, plans each day and saves it once you agree.')" />
     <div class="row workspace-actions">
       <button v-if="saveConflict" class="btn small" :disabled="saving" @click="load()">{{ t('重新加载') }}</button>
       <button v-if="dirty&&editable" class="btn primary small" :disabled="working||saveConflict" @click="saveClick">{{ saving?t('正在保存…'):t('保存修改') }}</button>
     </div>
   </header>
-  <nav class="workspace-tabs" :aria-label="t('旅行工作区')">
+  <p v-if="firstRun" class="first-run-bar" role="status"><span>{{ t('第一次旅行模式：先只显示行程和助手。', 'First trip mode: just your plan and the assistant for now.') }}</span><button type="button" class="link-button" @click="leaveFirstRun">{{ t('显示全部', 'Show everything') }}</button></p>
+  <nav v-else class="workspace-tabs" :aria-label="t('旅行工作区')">
     <button v-for="[key,label,en] in tabs" :key="key" :aria-current="tab===key?'page':undefined" :class="{active:tab===key}" @click="goTab(key)">{{ t(label,en) }}</button>
     <details ref="more" class="workspace-more">
       <summary :class="{active:extraTabs.some(([key])=>key===tab)}">{{ extraTabs.find(([key])=>key===tab)?t(extraTabs.find(([key])=>key===tab)![1],extraTabs.find(([key])=>key===tab)![2]):t('更多','More') }} <TravelIcon name="chevron" :size="12" /></summary>
@@ -532,7 +567,7 @@ watch(()=>auth.uid,()=>{record.value=null;draft.value=null;team.value=[];editabl
       </div>
     </details>
   </nav>
-  <nav v-if="tab==='plan'" class="itinerary-sections" :aria-label="t('行程内导航','Itinerary sections')">
+  <nav v-if="tab==='plan'&&!firstRun" class="itinerary-sections" :aria-label="t('行程内导航','Itinerary sections')">
     <div>
       <button v-for="[key,label,en] in itinerarySections" :key="key" type="button" :aria-current="section===key?'page':undefined" @click="goTab(key)">{{ t(label,en) }}</button>
     </div>
@@ -542,11 +577,17 @@ watch(()=>auth.uid,()=>{record.value=null;draft.value=null;team.value=[];editabl
   <p v-if="dirty" class="muted unsaved" role="status">{{ t('有待保存的修改','Unsaved changes') }}</p>
   <p v-else-if="saved" class="muted unsaved" role="status">{{ t(saved) }}</p>
 
+  <section v-if="fitOffer" class="panel fit-offer" aria-labelledby="fit-offer-title">
+    <div><h2 id="fit-offer-title">{{ t('第一份行程已保存。让下一次更贴合你：', 'Your first plan is saved. Make the next one fit you better:') }}</h2>
+    <div class="fit-offer-actions"><RouterLink class="btn small" :to="optionalLink('timetable')">{{ t('添加课表', 'Add your timetable') }}</RouterLink><RouterLink class="btn small" :to="optionalLink('group')">{{ t('加入旅行团', 'Join a travel group') }}</RouterLink><RouterLink class="btn small" to="/onboarding/case">{{ t('看一个团队示例', 'See a group example') }}</RouterLink></div>
+    <p class="muted">{{ t('课表让 Agent 避开上课和考试；旅行团让你和同学找共同空档。', 'A timetable lets the Agent avoid classes and exams. A travel group finds days you and classmates are all free.') }}</p></div>
+    <button type="button" class="link-button" @click="startGuide.setFitOffer(false)">{{ t('以后再说', 'Later') }}</button>
+  </section>
   <div class="workspace-main">
   <template v-if="tab==='overview'">
     <section class="panel overview-summary" aria-labelledby="overview-next">
       <div class="overview-facts">
-        <div><span>{{ t('旅行日期','Trip dates') }}</span><strong>{{ draft.startDate }} – {{ draft.endDate }}</strong></div>
+        <div><span>{{ t('旅行日期','Trip dates') }}</span><strong>{{ formatDateRange(draft.startDate, draft.endDate) }}</strong></div>
         <div><span>{{ t('出行人数','Travellers') }}</span><strong>{{ countPending?t('待确认','To confirm'):draft.travelerCount+' '+t('人','travellers') }}</strong></div>
       </div>
       <div class="overview-next">
@@ -606,7 +647,7 @@ watch(()=>auth.uid,()=>{record.value=null;draft.value=null;team.value=[];editabl
 <MemoriesPanel v-else-if="tab==='memories'" :trip-id="record.id" :trip="draft" :editable="editable&&!saving" />
 <section v-else-if="tab==='members'"><header class="section-head"><div><h2>{{ t('同行人','Travellers') }}</h2><p class="muted">{{ draft.travelerCount }} {{ t('人出行','travelling') }} · {{ registered }} {{ t('人已加入','joined') }}</p></div></header><div class="panel"><div class="list-row"><strong>{{ record.owner_id===auth.uid?t('我 · 旅行发起人'):record.owner_id+t(' · 发起人') }}</strong><p class="muted">{{ t("管理旅行、邀请与成员编辑权限") }}</p></div><div v-for="member in team.filter(m=>m.uid!==record?.owner_id)" :key="member.uid" class="list-row row between"><span>{{ member.uid===auth.uid?t('我'):member.uid }}</span><select v-if="record.owner_id===auth.uid" style="width:150px" :value="member.role" :aria-label="member.uid+t('的权限')" @change="role(member.uid,($event.target as HTMLSelectElement).value)"><option value="viewer">{{ t("只读成员") }}</option><option value="editor">{{ t("可编辑") }}</option><option value="remove">{{ t("移出旅行") }}</option></select><span v-else class="muted">{{ member.role==='editor'?t('可编辑'):t('只读') }}</span></div><div v-if="record.owner_id===auth.uid" style="margin-top:22px"><button class="btn primary" @click="createInvite">{{ t("生成新的同行邀请链接") }}</button><p class="muted">{{ t("七天有效。重新生成会替换旧邀请，不改变已加入成员。") }}</p><label v-if="inviteUrl" class="field">{{ t("发送给同行人的邀请链接") }}<input :value="inviteUrl" readonly @focus="($event.target as HTMLInputElement).select()" /></label></div></div><p class="notice">{{ t("旅行计划与费用字段按成员权限共享；收据默认仅上传者可见，日记和照片默认仅作者可见。作者明确选择后才分享给本旅行成员。") }}</p></section>
 </div>
-<TravelCompanion v-if="loadedUid===auth.uid" ref="assistant" :key="record.id+loadedUid" :trip="record" :day="activeDay" :view="section||tab" :editable="editable&&!working&&!saveConflict" :dirty="dirty||saveConflict" :apply-adjustment="applyCompanionAdjustment" :prepare-adjustment="prepareCompanionAdjustment" :plan-turn="interpretPlanning" @tickets="updateTickets" @navigate="guideTo" />
+<TravelCompanion v-if="loadedUid===auth.uid" ref="assistant" :key="record.id+loadedUid" :trip="record" :day="activeDay" :view="section||tab" :editable="editable&&!working&&!saveConflict" :dirty="dirty||saveConflict" :apply-adjustment="applyCompanionAdjustment" :prepare-adjustment="prepareCompanionAdjustment" :plan-turn="interpretPlanning" :first-trip="route.query.guide==='first'" @tickets="updateTickets" @navigate="guideTo" />
 <Teleport v-if="guide" to="body">
   <div :key="guide.id" class="assistant-guide-glow" :data-section="guide.destination.section" aria-hidden="true"></div>
   <div class="assistant-guide-status" role="status"><TravelIcon name="compass" :size="18" /><span>{{ guide.arrived?t('助手已打开','Assistant opened'):t('助手正在打开','Assistant is opening') }} {{ guide.label }}</span></div>
@@ -631,7 +672,7 @@ watch(()=>auth.uid,()=>{record.value=null;draft.value=null;team.value=[];editabl
 .assistant-guide-glow[data-section='places']{--guide-color:#57bca0}
 .assistant-guide-glow[data-section='stays']{--guide-color:#dfac59}
 .assistant-guide-status{position:fixed;z-index:2111;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 26px);padding:9px 14px;background:var(--tt-ink);color:var(--tt-on-primary);border-radius:24px;box-shadow:0 4px 15px #14275236;pointer-events:none;font:600 13px var(--tt-font-sans)}
-.workspace-main :deep(.assistant-focus-target){scroll-margin-top:98px;outline:2px solid var(--tt-accent);outline-offset:3px}
+.workspace-main :deep(.assistant-focus-target){scroll-margin-top:98px;outline:2px solid var(--tt-primary);outline-offset:3px}
 @keyframes assistant-guide-in{0%{opacity:0}18%,58%{opacity:1}100%{opacity:.12}}
 @media(prefers-reduced-motion:reduce){.assistant-guide-glow{animation:none;opacity:.65}}
 .workspace-more{position:relative}
@@ -668,6 +709,9 @@ watch(()=>auth.uid,()=>{record.value=null;draft.value=null;team.value=[];editabl
 .workspace-settings .btn{margin-top:14px}
 .workspace-settings summary,.workspace-map summary{color:var(--tt-ink);font-weight:650;cursor:pointer}
 .unsaved{margin:0 0 12px;font-size:.85rem}
-@media(max-width:740px){.overview-grid{grid-template-columns:1fr}.overview-next{align-items:flex-start;flex-direction:column}.overview-next .row{width:100%}.workspace-actions{justify-content:flex-end}.workspace-header{align-items:flex-start}.workspace-tabs{gap:clamp(7px,3vw,18px)}}
+@media(max-width:740px){.overview-grid{grid-template-columns:1fr}.overview-next{align-items:flex-start;flex-direction:column}.overview-next .row{width:100%}.workspace-actions{justify-content:flex-end}.workspace-header{align-items:flex-start;flex-wrap:wrap;gap:10px 16px}.workspace-header h1{flex:1 1 100%;font-size:clamp(1.55rem,7vw,2rem);line-height:1.15}.workspace-tabs{gap:clamp(7px,3vw,18px)}}
 @media(max-width:390px){.workspace-tabs>button,.workspace-more summary{font-size:.77rem}.workspace-header h1{font-size:1.55rem}}
+.first-run-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 16px;padding:10px 14px;border:1px solid var(--tt-border);border-radius:8px;font-size:13px;color:var(--tt-text-secondary)}
+.link-button{border:0;background:none;padding:0;color:var(--tt-ink);font:600 13px var(--tt-font-sans);text-decoration:underline;cursor:pointer}
+.fit-offer{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 18px}.fit-offer h2{font-size:16px;margin:0 0 10px}.fit-offer-actions{display:flex;flex-wrap:wrap;gap:8px}.fit-offer p{margin:10px 0 0;font-size:12px}
 </style>

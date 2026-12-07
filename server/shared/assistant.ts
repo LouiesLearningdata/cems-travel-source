@@ -1,5 +1,8 @@
+import type { TravellerContext } from './travellerContext.js'
 import {parseTripResearchArgs} from './tripResearch.js'
 import {parseKnowledgeArgs} from './knowledgeQuery.js'
+import {parsePartnerSearch} from './partnerSearch.js'
+import {parseDidaSearch} from './didaSearch.js'
 import {parseDayTourArgs} from './dayTours.js';
 /** The same capability boundary is enforced before model output and browser execution. */
 import { parsePlanningIntent, parsePlanningOptionsArgs, type PlanningDraft, type PlanningIntent } from './assistantPlanning.js'
@@ -31,7 +34,7 @@ export function assistantContextKey(context: PageContext): string {
 }
 export type PlannerStep = typeof plannerSteps[number]
 export type TripTab = typeof tripTabs[number]
-export const assistantTools = ['get_current_trip', 'get_itinerary', 'get_my_groups', 'get_my_schedule', 'show_trip_section', 'search_library', 'search_peer_routes', 'get_my_trips', 'search_travel_info', 'get_planning_options', 'search_day_tours','research_trip_plan','query_knowledge'] as const
+export const assistantTools = ['get_current_trip', 'get_itinerary', 'get_my_groups', 'get_my_schedule', 'show_trip_section', 'search_library', 'search_peer_routes', 'get_my_trips', 'search_travel_info', 'search_dida', 'search_partner', 'get_planning_options', 'search_day_tours','research_trip_plan','query_knowledge'] as const
 export type ToolName = typeof assistantTools[number]
 export interface ToolCall { tool: ToolName; args: Record<string, unknown> }
 export interface ToolResult { tool: ToolName; args?: Record<string, unknown>; ok: boolean; data?: unknown; error?: string }
@@ -68,6 +71,7 @@ export interface AssistantPayload {
   message: string; pageContext: PageContext
   history: { role: 'user' | 'assistant'; content: string }[]
   tool_results?: ToolResult[]
+  traveller?: TravellerContext
 }
 export function record(value: unknown): Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
@@ -161,6 +165,10 @@ export function validateTool(value: unknown): ToolCall {
   } else if(call.tool==='get_planning_options'){parsePlanningOptionsArgs(args)
   } else if (call.tool === 'search_travel_info') {
     parseTravelSearchArgs(args)
+  } else if (call.tool === 'search_dida') {
+    parseDidaSearch(args)
+  } else if (call.tool === 'search_partner') {
+    parsePartnerSearch(args)
   } else if(call.tool==='research_trip_plan'){parseTripResearchArgs(args)
   } else if(call.tool==='query_knowledge'){parseKnowledgeArgs(args)
   } else if (call.tool === 'search_day_tours') {

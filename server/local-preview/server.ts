@@ -1,28 +1,26 @@
 import express from 'express'
+import {appendTrace,traceEvent} from './companionTrace.js'
 import cors from 'cors'
 import {randomBytes,scryptSync,timingSafeEqual} from 'node:crypto'
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
 import {isLoopbackHost} from '../shared/localTest.js'
-import {planTeachingCase} from './onboardingCaseAgent.js'
-import {onboardingStore} from './onboarding.js'
-import {interpretOnboarding,recommendOnboarding,publicPlaces} from './onboardingAgent.js'
+import {onboardingStore} from '../src/onboarding/store.js'
 import {z} from 'zod'
 import {mcpAuthRouter} from '@modelcontextprotocol/sdk/server/auth/router.js'
 import {requireBearerAuth} from '@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js'
 import {StreamableHTTPServerTransport} from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import {localMcpAuth,mcpScopes} from './mcpAuth.js'
 import {createTravelMcp} from './mcpTools.js'
-import {parseOnboarding} from '../shared/onboarding.js'
 import {openDatabase,previewUid,type Step} from './database.js'
-import {getExchangeIdeas,ideasRequest,semesterIdeaRecord} from './exchange-ideas/index.js'
-import {lookupExchangeLocation} from './exchange-ideas/places.js'
-import type {SemesterRecord} from '../shared/semester.js'
+import {parsePartnerSearch} from '../shared/partnerSearch.js'
+import {searchPartner,PartnerSearchError} from './partnerSearch.js'
+import {combineSignals} from '../src/utils/abort.js'
 export async function startPreviewData(folder:string,expiresAt:string,port=8788){
  await mkdir(folder,{recursive:true,mode:0o700})
  const credentialsFile=join(folder,'credentials.json');let credentials:{username:string;salt:string;hash:string}
  try{credentials=JSON.parse(await readFile(credentialsFile,'utf8')) as typeof credentials}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;const salt=randomBytes(16).toString('hex');credentials={username:'local-test',salt,hash:scryptSync('password',salt,64).toString('hex')};await writeFile(credentialsFile,JSON.stringify(credentials),{mode:0o600})}
- const database=await openDatabase(folder,expiresAt),onboarding=await onboardingStore(database),sessions=new Map<string,number>(),app=express()
+ const database=await openDatabase(folder,expiresAt),onboarding=onboardingStore(<T>(name:string,args:Record<string,unknown>={})=>database.rpc(name,args) as Promise<T>),sessions=new Map<string,number>(),app=express()
  app.use((req,res,next)=>{let safe=false;try{safe=isLoopbackHost(new URL('http://'+req.headers.host).hostname)&&(!req.headers.origin||isLoopbackHost(new URL(req.headers.origin).hostname))}catch{}if(!safe||Date.now()>=Date.parse(expiresAt)){res.status(403).json({message:'本地预览已到期或请求不是来自本机'});return}res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');next()})
  app.use(cors({origin:(origin,cb)=>cb(null,!origin||/^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(origin))}))
  app.use(express.json({limit:'10mb'}))
@@ -33,7 +31,7 @@ export async function startPreviewData(folder:string,expiresAt:string,port=8788)
  // Initialize after listen so ephemeral test ports have the correct OAuth audience.
  app.use((req,res,next)=>{if(!authRouter)return next();return authRouter(req,res,next)})
  app.all('/mcp',(req,res,next)=>requireBearerAuth({verifier:mcp.provider,expectedResource:new URL('http://127.0.0.1:'+activePort+'/mcp'),resourceMetadataUrl:'http://127.0.0.1:'+activePort+'/.well-known/oauth-protected-resource/mcp'})(req,res,next),async(req,res,next)=>{const server=createTravelMcp(database,onboarding,req.auth!.scopes,String(req.auth!.extra!.uid),webOrigin),transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});res.once('close',()=>{void transport.close();void server.close()});try{await server.connect(transport);await transport.handleRequest(req,res,req.body)}catch(error){next(error)}})
- const user={id:previewUid,uid:previewUid,is_anonymous:false,email:'',username:credentials.username,user_metadata:{name:'本地测试'}}
+ const user={id:previewUid,uid:previewUid,is_anonymous:false,email:'',username:credentials.username,user_metadata:{name:'Test Student'}}
  const tokenFor=(req:express.Request)=>{const token=String(req.headers.authorization||'').replace(/^Bearer /,'');return sessions.has(token)&&sessions.get(token)!>Date.now()?token:''}
  app.get('/health',(_req,res)=>res.json({local:true,database:'local-postgresql',expiresAt}))
  const attempts:number[]=[]
@@ -46,39 +44,26 @@ export async function startPreviewData(folder:string,expiresAt:string,port=8788)
  app.post('/connect/revoke',(req,res)=>res.json(mcp.revoke(String(req.body.id||''),previewUid)))
  app.get('/auth/session',(_req,res)=>res.json({user}))
  const asyncRoute=(fn:(req:express.Request,res:express.Response)=>Promise<void>)=>(req:express.Request,res:express.Response,next:express.NextFunction)=>{void fn(req,res).catch(next)}
- app.get('/onboarding',asyncRoute(async(_req,res)=>{res.json(await onboarding.load())}))
- app.post('/onboarding/profile-semester',asyncRoute(async(req,res)=>{
-  const month=z.string().regex(/^(?:\d{4}-(?:0[1-9]|1[0-2]))?$/)
-  const body=z.object({
-   id:z.string().uuid(),version:z.number().int().nonnegative(),calendarVersion:z.number().int().nonnegative(),
-   submit:z.boolean(),data:z.unknown(),onboardingVersion:z.number().int().nonnegative(),homeSchool:z.string().trim().max(160).optional(),
-   months:z.object({start:month,end:month}).strict().optional(),
-  }).strict().parse(req.body)
-  res.json(await onboarding.saveProfileSemester({...body,data:body.data}))
+ app.post('/local-companion-trace',asyncRoute(async(req,res)=>{
+  const entry=traceEvent.safeParse(req.body)
+  if(!entry.success){res.status(400).end();return}
+  await appendTrace(folder,entry.data)
+  res.status(204).end()
  }))
- app.post('/onboarding/save',asyncRoute(async(req,res)=>{const body=z.object({profile:z.unknown(),step:z.number().int().min(0).max(4),version:z.number().int().min(0),confirm:z.boolean()}).strict().parse(req.body);res.json(await onboarding.save(body.profile,body.step,body.version,body.confirm))}))
- app.get('/onboarding/community',asyncRoute(async(_req,res)=>{res.json(await onboarding.community())}))
- app.post('/onboarding/community',asyncRoute(async(req,res)=>{const b=z.object({action:z.enum(['join','create']),version:z.number().int().min(0)}).strict().parse(req.body);res.json(await onboarding.decideCommunity(b.action,b.version))}))
- app.post('/onboarding/finish',asyncRoute(async(req,res)=>{const b=z.object({version:z.number().int().min(1)}).strict().parse(req.body);res.json(await onboarding.finish(b.version))}))
- app.post('/onboarding/interpret',asyncRoute(async(req,res)=>{const b=z.object({text:z.string().trim().min(1).max(4000),step:z.number().int().min(0).max(4),profile:z.unknown(),choices:z.array(z.object({id:z.string().max(80),label:z.string().max(160)}).strict()).max(12)}).strict().parse(req.body);const controller=new AbortController(),close=()=>controller.abort();res.once('close',close);try{const result=await interpretOnboarding(b.text,b.step,parseOnboarding(b.profile),b.choices,controller.signal);if(!res.destroyed)res.json(result)}finally{res.off('close',close)}}))
- app.post('/onboarding/recommend',asyncRoute(async(req,res)=>{const profile=parseOnboarding(req.body.profile);const controller=new AbortController(),close=()=>controller.abort();res.once('close',close);try{const results=await recommendOnboarding(profile,controller.signal,req.body.locale==='en-US'?'en-US':'zh-CN');if(!res.destroyed)res.json({items:results})}finally{res.off('close',close)}}))
- app.post('/onboarding/exchange-ideas',asyncRoute(async(req,res)=>{
-  const request=ideasRequest.parse(req.body),controller=new AbortController(),close=()=>controller.abort()
-  res.once('close',close)
-  try{
-   const record=await onboarding.load()
-   const semester=request.semesterId ? await database.rpc('cems_semester_context',{p_id:request.semesterId}) as SemesterRecord|null : null
-   if(request.semesterId&&semester?.ownerId!==previewUid){res.status(404).json({message:'没有找到这份学期资料'});return}
-   const ideas=await getExchangeIdeas(database,semester?semesterIdeaRecord(semester,record):record,request,controller.signal,new Date(),semester)
-   if(!res.destroyed)res.json(ideas)
-  }finally{res.off('close',close)}
+ app.post('/partners/search',asyncRoute(async(req,res)=>{
+  let query
+  try { query=parsePartnerSearch(req.body) }
+  catch(error) { res.status(400).json({message:(error as Error).message});return }
+  const controller=new AbortController()
+  const abort=()=>controller.abort()
+  res.once('close',abort)
+  try {
+   const result=await searchPartner(query,combineSignals(controller.signal,AbortSignal.timeout(40000))!)
+   if(!res.destroyed)res.json(result)
+  } catch(error) {
+   if(!res.destroyed)res.status(error instanceof PartnerSearchError?error.status:502).json({message:error instanceof PartnerSearchError?error.message:'供应商查询暂时无法完成。'})
+  } finally { res.off('close',abort) }
  }))
- app.post('/onboarding/exchange-location',asyncRoute(async(req,res)=>{
-  const {city,country}=z.object({city:z.string().trim().min(1).max(120),country:z.string().regex(/^[A-Z]{2}$/)}).strict().parse(req.body)
-  res.json(await lookupExchangeLocation(city,country,AbortSignal.timeout(12000)))
- }))
- app.post('/onboarding/case-plan',asyncRoute(async(req,res)=>{const controller=new AbortController(),close=()=>controller.abort();res.once('close',close);try{const result=await planTeachingCase(req.body,controller.signal);if(!res.destroyed)res.json(result)}finally{res.off('close',close)}}))
- app.post('/onboarding/place',asyncRoute(async(req,res)=>{const b=z.object({query:z.string().trim().min(1).max(200)}).strict().parse(req.body);res.json({items:await publicPlaces(b.query)})}))
  app.post('/query',asyncRoute(async(req,res)=>{if(!Array.isArray(req.body.steps)||req.body.steps.length>30)throw Error('Invalid query');res.json({data:await database.query(String(req.body.table),req.body.steps as Step[]),error:null})}))
  app.post('/rpc/:name',asyncRoute(async(req,res)=>{res.json({data:await database.rpc(req.params.name!,req.body||{}),error:null})}))
  app.use('/rest',asyncRoute(async(req,res)=>{

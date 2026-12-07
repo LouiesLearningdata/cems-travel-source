@@ -1,86 +1,5 @@
 // 旅行知识库（世界地图）静态数据模型与工具。不依赖 store。
 
-export const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-
-export const MONTH_LABELS = [
-  '1月', '2月', '3月', '4月', '5月', '6月',
-  '7月', '8月', '9月', '10月', '11月', '12月',
-]
-
-/** 目的地「最佳月份」文本（如 "5-9月"、"全年"、"3-5月、9-11月"）是否覆盖某个月 */
-export function isMonthCovered(text: string | null | undefined, month: number): boolean {
-  if (!text) return true
-  const t = text.trim()
-  if (t === '' || t === '全年' || t === '全季') return true
-  const tokens = t.split(/[、，,;；/]/).map((x) => x.trim())
-  for (const tok of tokens) {
-    if (!tok) continue
-    // 5-9月 / 9月-11月 / 10-次年4月
-    const m = tok.match(/^(\d{1,2})\s*[-–—至]?\s*(?:次年)?(\d{1,2})?\s*月$/)
-    if (m) {
-      const lo = Number(m[1])
-      const hi = m[2] ? Number(m[2]) : lo
-      if (lo <= hi) {
-        if (month >= lo && month <= hi) return true
-      } else {
-        // 跨年区间（如 10-次年4月）
-        if (month >= lo || month <= hi) return true
-      }
-      continue
-    }
-    if (tok === `${month}月` || tok.includes(`${month}月`)) return true
-  }
-  return false
-}
-
-export const CATEGORY_COLORS: Record<string, string> = {
-  城市: '#FF6B6B',
-  自然: '#4CB08A',
-  古迹: '#C08A3E',
-  小镇: '#8E7CC3',
-  岛屿: '#2AB7CA',
-  海岛: '#2AB7CA',
-  海岸: '#4FA8D8',
-  街区: '#E8739E',
-  地标: '#F58A42',
-  路线: '#9A7B6A',
-  博物馆: '#6C79C9',
-  地区: '#B0967F',
-  文化: '#D96C52',
-  艺术: '#E05AA5',
-  影视: '#8E61C4',
-  体验: '#6CB86A',
-  历史: '#7C6CC4',
-  体育: '#2FA49A',
-}
-export const CATEGORY_FALLBACK = '#9BA3AF'
-
-export function colorForCategory(category: string): string {
-  return CATEGORY_COLORS[category] || CATEGORY_FALLBACK
-}
-
-const CONTINENT_COLORS: Record<string, string> = {
-  欧洲: '#FF6B6B',
-  亚洲: '#F2A93B',
-  北美洲: '#4FA8D8',
-  南美洲: '#6CB86A',
-  非洲: '#E88C4A',
-  大洋洲: '#5ABFA8',
-}
-export function colorForContinent(c: string): string {
-  return CONTINENT_COLORS[c] || '#8E8EA0'
-}
-export const CONTINENT_EMOJI: Record<string, string> = {
-  欧洲: '🏰', 亚洲: '🏯', 北美洲: '🗽', 南美洲: '🗿', 非洲: '🦁', 大洋洲: '🦘',
-}
-
-export interface DataInfo {
-  placeCount: number
-  countryCount: number
-  festivalCount: number
-  loadedAt: string
-}
-
 /** 加载 /data/travel 下的静态 JSON（生产环境打包后同样由静态托管提供） */
 export async function loadJSON<T>(name: string): Promise<T> {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
@@ -111,53 +30,6 @@ export interface TravelPlace {
   lon: number | null
   /** 坐标为近似值（回退到国家中心） */
   approx?: boolean
-}
-
-export interface TravelFestival {
-  id: string
-  continent: string
-  country: string
-  countryEn: string
-  city: string
-  national: boolean
-  name: string
-  type: string
-  month: string
-  timeText: string
-  intro: string
-  tags: string[]
-  heat: number
-  months: number[]
-  lat: number | null
-  lon: number | null
-}
-
-export interface CountryWarning {
-  scope: string
-  period: string
-  level: string
-  reason: string
-  better: string
-}
-
-export interface TravelCountry {
-  id: string
-  continent: string
-  name: string
-  nameEn: string
-  placeCount: number
-  festivalCount: number
-  cityCount: number
-  cities: string[]
-  topTags: string[]
-  topFestivals: { name: string; heat: number; month: string; where: string }[]
-  bestSeason: string
-  highlights: string
-  avoidNotes: string
-  note: string
-  warnings: CountryWarning[]
-  lat: number | null
-  lon: number | null
 }
 
 /**
@@ -275,25 +147,4 @@ export function simplifyGeoJson(geo: any, precision = 3, epsilon = 0.05): any {
     }
   }
   return geo
-}
-
-export interface CountryBubble {
-  name: string
-  nameEn: string
-  continent: string
-  lat: number
-  lon: number
-  count: number
-  cityCount: number
-}
-
-export interface CitySpot {
-  country: string
-  countryEn: string
-  continent: string
-  city: string
-  lat: number
-  lon: number
-  count: number
-  categories: string[]
 }

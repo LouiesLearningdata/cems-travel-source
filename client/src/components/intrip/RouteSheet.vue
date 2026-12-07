@@ -104,7 +104,7 @@ header {
   display: block;
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
   font-weight: 800;
 }
 header strong {
@@ -139,7 +139,7 @@ li button {
   align-items: center;
   gap: 12px;
   padding: 12px;
-  border: 1px solid var(--tt-border, #ebe3e0);
+  border: 1px solid var(--tt-border);
   border-radius: 12px;
   background: var(--tt-surface);
   cursor: pointer;
@@ -147,7 +147,7 @@ li button {
   min-height: 64px;
 }
 li.active button {
-  border-color: var(--tt-primary, var(--tt-primary));
+  border-color: var(--tt-primary);
   background: var(--tt-primary-soft);
 }
 .rs-emoji {
@@ -167,7 +167,7 @@ li.active button {
 .rs-label em {
   font-style: normal;
   font-size: 11px;
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
 }
 .rs-meta {
   display: flex;
@@ -189,7 +189,7 @@ li.active button {
   overflow-wrap: anywhere;
 }
 .rs-check {
-  color: var(--tt-primary, var(--tt-primary));
+  color: var(--tt-ink);
   font-weight: 800;
   width: 20px;
   text-align: center;
@@ -199,7 +199,7 @@ li.active button {
   font-size: 13px;
   color: var(--tt-text-secondary);
 }
-.route-sheet li>a, .rs-fallback a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--tt-primary); font-size: 13px; text-decoration: underline; }
+.route-sheet li>a, .rs-fallback a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--tt-ink); font-size: 13px; text-decoration: underline; }
 .rs-fallback { margin-top: 10px; color: var(--tt-ink); font-size: 13px; }
 .rs-fallback div { display: flex; flex-wrap: wrap; gap: 7px; }
 .rs-fallback a { border: 1px solid var(--tt-border); border-radius: 8px; text-decoration: none; }

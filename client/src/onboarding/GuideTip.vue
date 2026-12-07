@@ -24,9 +24,9 @@ const iconName = props.icon as IconName
 
 <style scoped>
 .guide-tip{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;margin:0 0 16px;padding:16px 18px;border:1px solid var(--tt-primary-border);border-radius:var(--tt-radius-lg);background:var(--tt-primary-soft);color:var(--tt-text)}
-.guide-tip-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tt-surface);color:var(--tt-primary)}
+.guide-tip-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--tt-surface);color:var(--tt-ink)}
 .guide-tip-eyebrow{font-size:11px;letter-spacing:.06em;color:var(--tt-accent-ink);font-weight:650}
-.guide-tip h2{font-size:16px;margin:2px 0 8px;color:var(--tt-primary)}
+.guide-tip h2{font-size:16px;margin:2px 0 8px;color:var(--tt-ink)}
 :slotted(.guide-tip-actions){display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .guide-tip ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.7;color:var(--tt-text-secondary)}
 @media(max-width:600px){.guide-tip{grid-template-columns:1fr;gap:10px}.guide-tip-icon{display:none}.guide-tip>.btn{justify-self:start}}

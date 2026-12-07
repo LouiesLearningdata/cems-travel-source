@@ -20,7 +20,7 @@ export interface MemberView {
 
 export interface TravelProposal {
   id: number
-  /** 群组提案为群 id；个人提案为 null（见 SPEC-PersonalTrip.md） */
+  /** 群组提案为群 id；个人提案为 null（见 docs/archive/SPEC-PersonalTrip.md） */
   group_id: number | null
   proposer_id: string
   destination: string

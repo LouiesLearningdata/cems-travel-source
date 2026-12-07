@@ -19,7 +19,7 @@ function draw(){
   const bounds=L.latLngBounds([])
   if(props.connectPoints){
     const path=props.points.flatMap(({latitude,longitude})=>latitude!==null&&longitude!==null&&Number.isFinite(latitude)&&Number.isFinite(longitude)?[L.latLng(latitude,longitude)]:[])
-    if(path.length>1)L.polyline(path,{color:'#C79235',weight:3,opacity:.82,dashArray:'5 5',interactive:false}).addTo(layer)
+    if(path.length>1)L.polyline(path,{color:'#F87808',weight:3,opacity:.82,dashArray:'5 5',interactive:false}).addTo(layer)
   }
   let focused:L.CircleMarker|undefined
   for(const point of props.points){
@@ -41,8 +41,8 @@ function draw(){
     }
     const marker=L.circleMarker(position,{
       radius:active?11:point.selected?8:5,
-      color:active?'#16284B':categoryColor?'#FAF8F1':point.selected?'#C79235':'#16284B',
-      fillColor:categoryColor||(active||point.selected?'#C79235':'#FAF8F1'),
+      color:active?'#D9392A':categoryColor?'#FFF8F3':point.selected?'#F87808':'#D9392A',
+      fillColor:categoryColor||(active||point.selected?'#F87808':'#FFF8F3'),
       fillOpacity:1,
       weight:active?3:2,
       className:active?'place-pin-focused':'',
@@ -66,5 +66,5 @@ onBeforeUnmount(()=>{map?.remove();map=null})
 defineExpose({refocus:draw})
 </script>
 <template><div><div ref="host" class="places-map" :class="{tall}" :aria-label="pickable?t('欧洲选点地图，点击填入坐标'):t('所选地点地图')" /><p v-if="error" class="muted" role="status">{{ t(error) }}</p><p v-if="pickable" class="muted">{{ t("点击地图设置位置，也可以在下方直接填写经纬度。") }}</p></div></template>
-<style>.route-pin{display:grid;place-items:center}.route-pin span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#16284B;color:#FAF8F1;border:2px solid #FAF8F1;box-shadow:0 2px 6px rgb(22 40 75 / .35);font:700 12px 'DM Sans',sans-serif}.route-pin.is-highlighted span{width:32px;height:32px;margin:-2px;background:#C79235;color:#16284B}</style>
-<style scoped>.places-map.tall{height:100%;min-height:320px}.places-map{height:330px;width:100%;border-radius:6px;background:#E9EEF0;position:relative;z-index:0;border:1px solid var(--tt-border)}@media(max-width:600px){.places-map{height:280px}}</style>
+<style>.route-pin{display:grid;place-items:center}.route-pin span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tt-ink);color:var(--tt-bg);border:2px solid var(--tt-bg);box-shadow:0 2px 6px rgb(28 14 8 / .35);font:700 12px 'DM Sans',sans-serif}.route-pin.is-highlighted span{width:32px;height:32px;margin:-2px;background:var(--tt-accent);color:var(--tt-ink)}</style>
+<style scoped>.places-map.tall{height:100%;min-height:320px}.places-map{height:330px;width:100%;border-radius:6px;background:var(--tt-map-ground);position:relative;z-index:0;border:1px solid var(--tt-border)}@media(max-width:600px){.places-map{height:280px}}</style>

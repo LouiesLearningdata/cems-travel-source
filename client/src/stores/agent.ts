@@ -60,8 +60,6 @@ export const useAgentStore = defineStore('agent', {
   state: () => ({
     /** 行程规划器（跨组件打开：提案按钮 / 成团自动 / 全局助手动作） */
     plannerProposalId: null as number | null,
-    /** 全局助手面板 */
-    assistantOpen: false,
     assistantRevision: { proposalId: 0, at: 0 },
   }),
   actions: {
